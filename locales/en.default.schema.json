@@ -917,6 +917,10 @@
           "label": "Plans list",
           "info": "The Data List that holds one entry per plan. Each entry's title is the plan's name; put one feature per line."
         },
+        "highlight_label": {
+          "label": "Highlighted plan label",
+          "info": "The badge on the plan marked Highlighted. Leave it empty for no badge."
+        },
         "scroll_rise": {
           "label": "Rise with the scroll",
           "info": "The plans rise as the row scrolls in and are level when it is fully on screen. Wide screens only."

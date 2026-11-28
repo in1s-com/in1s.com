@@ -11,12 +11,10 @@
         "email": "info@in1s.com",
         "copyright_text": "All rights reserved.",
         "show_built_with": true,
-        "built_with_text": "in1s is a product of",
+        "built_with_text": "This website is built with in1s — the same builder you can use.",
         "color_scheme": "scheme-3",
         "heading_accent": "Live today.",
-        "scroll_fill": true,
-        "built_with_link_label": "EvoKey",
-        "built_with_link": "https://evokey.tech"
+        "scroll_fill": true
       },
       "blocks": {
         "legal": {

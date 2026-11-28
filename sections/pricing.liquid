@@ -1,6 +1,9 @@
 {%- comment -%}
   One card per entry of the chosen Data List (the theme's `pricing` list), in the list's order. The list is kept by hand:
-  nothing reads the platform's plans for it. Each entry's title is the plan's name; `features` holds one line per item.
+  nothing reads the platform's plans for it. Each entry's title is the plan's name; `features` holds one line per item, each drawn with a check mark.
+  A `highlighted` entry is the dark card, with the "Highlighted plan label" badge and the accent button. Each card is a
+  subgrid of four rows (name and description, price, features, button), so prices and buttons line up across the row
+  whatever each plan's text length.
   "Rise with the scroll" lifts the cards as the row scrolls in, the later columns faster, so all of them are level exactly
   when the row is fully on screen (assets/scroll-story.js); on phones, where they stack, and under reduced motion they
   stay put.
@@ -16,28 +19,39 @@
   <div class="band__inner">
     {%- render 'section-head', heading: section.settings.heading, text: section.settings.text -%}
     {%- assign plans = source.entries -%}
+    {%- assign highlight_label = section.settings.highlight_label | strip -%}
     {%- if source and plans.size > 0 -%}
       {%- assign plan_columns = plans.size -%}{%- if plan_columns > 3 -%}{%- assign plan_columns = 3 -%}{%- endif -%}
       <div class="plans{% if section.settings.scroll_rise %} plans--sx{% endif %}" style="--plan-columns: {{ plan_columns }}"{% if section.settings.scroll_rise %} data-sx-p="enter"{% endif %}>
         {%- for plan in plans -%}
           <article class="plan{% if plan.highlighted %} plan--highlighted{% endif %}"{% if section.settings.scroll_rise %} style="--sx-d: {{ forloop.index0 | modulo: plan_columns | times: 0.15 }}"{% endif %}>
-            <h3 class="plan__name">{{ plan.title | escape }}</h3>
-            {%- if plan.description != blank -%}<p class="plan__desc">{{ plan.description | escape }}</p>{%- endif -%}
-            {%- if plan.price != blank -%}
-              <p class="plan__price">{{ plan.price | escape }}{%- if plan.period != blank -%}<span class="plan__period"> {{ plan.period | escape }}</span>{%- endif -%}</p>
-            {%- endif -%}
-            {%- if plan.features != blank -%}
-              {%- assign plan_lines = plan.features | newline_to_br | split: '<br />' -%}
-              <ul class="plan__features">
-                {%- for line in plan_lines -%}
-                  {%- assign plan_line = line | strip -%}
-                  {%- if plan_line != blank -%}<li>{{ plan_line | escape }}</li>{%- endif -%}
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-            {%- if plan.cta_label != blank and plan.cta_url != blank -%}
-              <a href="{{ plan.cta_url | escape }}" class="btn btn--primary btn--full">{{ plan.cta_label | escape }}</a>
-            {%- endif -%}
+            <div class="plan__top">
+              <div class="plan__head">
+                <h3 class="plan__name">{{ plan.title | escape }}</h3>
+                {%- if plan.highlighted and highlight_label != blank -%}<span class="plan__badge">{{ highlight_label | escape }}</span>{%- endif -%}
+              </div>
+              {%- if plan.description != blank -%}<p class="plan__desc">{{ plan.description | escape }}</p>{%- endif -%}
+            </div>
+            <p class="plan__price">
+              {%- if plan.price != blank -%}<span class="plan__amount">{{ plan.price | escape }}</span>{%- endif -%}
+              {%- if plan.period != blank -%}{% if plan.price != blank %} {% endif %}<span class="plan__period">{{ plan.period | escape }}</span>{%- endif -%}
+            </p>
+            <div class="plan__body">
+              {%- if plan.features != blank -%}
+                {%- assign plan_lines = plan.features | newline_to_br | split: '<br />' -%}
+                <ul class="plan__features">
+                  {%- for line in plan_lines -%}
+                    {%- assign plan_line = line | strip -%}
+                    {%- if plan_line != blank -%}<li><span class="plan__check">{%- render 'icon', icon: 'check' -%}</span><span>{{ plan_line | escape }}</span></li>{%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+            <div class="plan__action">
+              {%- if plan.cta_label != blank and plan.cta_url != blank -%}
+                <a href="{{ plan.cta_url | escape }}" class="btn btn--full {% if plan.highlighted %}btn--accent{% else %}btn--primary{% endif %}">{{ plan.cta_label | escape }}{%- render 'icon', icon: 'arrow-end' -%}</a>
+              {%- endif -%}
+            </div>
           </article>
         {%- endfor -%}
       </div>
@@ -76,6 +90,13 @@
       "id": "data_source",
       "label": "t:sections.pricing.settings.data_source.label",
       "info": "t:sections.pricing.settings.data_source.info"
+    },
+    {
+      "type": "text",
+      "id": "highlight_label",
+      "default": "Most popular",
+      "label": "t:sections.pricing.settings.highlight_label.label",
+      "info": "t:sections.pricing.settings.highlight_label.info"
     },
     {
       "type": "checkbox",

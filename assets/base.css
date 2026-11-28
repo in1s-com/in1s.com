@@ -554,23 +554,6 @@ figure.block { margin: 0; }
   text-underline-offset: 2px;
 }
 
-/* The legal pages' draft notice and the values still to be filled in, as on the panel's legal pages. */
-.rte .legal-draft {
-  margin-block-end: 24px;
-  padding: 16px 20px;
-  border: 2px solid #000;
-  border-radius: var(--radius-card, 20px);
-  background: #ffe3f8;
-  color: #000;
-}
-
-.rte .placeholder {
-  padding: 0 0.25em;
-  border-radius: 4px;
-  background: #fff4e5;
-  color: #000;
-}
-
 /* A table in prose (the cookie policy's): scrolls inside its own box on a narrow screen, never the page. */
 .rte .legal-table {
   margin: 0 0 24px;
@@ -832,73 +815,153 @@ figure.block { margin: 0; }
   paint-order: stroke fill;
 }
 
+/* Pricing: each card is a subgrid of the row's four tracks (name and description, price, features, button), so prices,
+   lists and buttons line up across cards of different text lengths. The highlighted plan is the inverted card: the
+   page's ink as its fill, the accent only as fills behind dark text (its badge, its checks, its button). */
 .plans {
   display: grid;
   grid-template-columns: repeat(var(--plan-columns, 3), minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .plan {
-  display: flex;
-  flex-direction: column;
-  padding: 30px;
-  border: 1.5px solid var(--color-text);
+  --plan-ink: var(--color-text);
+  --plan-paper: var(--color-background);
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 32px;
+  border: 1.5px solid var(--plan-ink);
   border-radius: var(--radius-card, 20px);
-  background: var(--color-background);
+  background: var(--plan-paper);
+  color: var(--plan-ink);
+  box-shadow: 0 0 0 0 var(--plan-ink);
+  transition: translate 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan:hover {
+    translate: -4px -4px;
+    box-shadow: 8px 8px 0 0 var(--plan-ink);
+  }
 }
 
 .plan--highlighted {
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  --color-text-secondary: var(--color-accent-text);
-  --color-border: rgba(0, 0, 0, 0.2);
+  --plan-ink: var(--color-background);
+  --plan-paper: var(--color-text);
+  --color-text-secondary: color-mix(in srgb, var(--color-background) 68%, var(--color-text));
+  border-color: var(--color-text);
+  box-shadow: 8px 8px 0 0 var(--color-accent);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan--highlighted:hover { box-shadow: 12px 12px 0 0 var(--color-accent); }
+}
+
+.plan__top { margin-block-end: 28px; }
+
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-block-end: 8px;
 }
 
 .plan__name {
-  margin-block-end: 4px;
-  font-size: 1.25rem;
-  letter-spacing: 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.plan__badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .plan__desc {
-  margin-block-end: 16px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--color-text-secondary);
 }
 
 .plan__price {
-  margin-block-end: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-block-end: 28px;
+  padding-block-end: 28px;
+  border-block-end: 1px solid color-mix(in srgb, var(--plan-ink) 16%, transparent);
+}
+
+.plan__amount {
   font-family: var(--font-heading);
-  font-size: 3.5rem;
+  font-size: 4rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.05em;
 }
 
-/* The period sits inside the price, whose tight tracking is an em of the BIG size: inherited, it is a fixed length that
-   crushes these small letters, so the period sets its own. */
+/* The period has its own size and tracking: the amount's tight tracking is an em of the big size. */
 .plan__period {
-  font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
   color: var(--color-text-secondary);
 }
 
 .plan__features {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   margin: 0 0 32px;
   padding: 0;
   list-style: none;
   font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .plan__features li {
-  padding: 6px 0;
-  border-block-end: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
 
-.plan__features li:last-child { border-block-end: 0; }
+.plan__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--plan-ink);
+  color: var(--plan-paper);
+}
+
+.plan--highlighted .plan__check {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.plan__check svg { width: 13px; height: 13px; }
+
+.plan__action { align-self: end; }
+
+.plan .btn { min-height: 52px; }
+.plan .btn svg { width: 18px; height: 18px; transition: translate 0.2s ease; }
+.plan .btn:hover svg { translate: 3px 0; }
+[dir="rtl"] .plan .btn svg { transform: scaleX(-1); }
+[dir="rtl"] .plan .btn:hover svg { translate: -3px 0; }
+
+.plan--highlighted .btn--accent:hover { background: color-mix(in srgb, var(--color-accent) 85%, #fff); }
 
 .faq {
   display: flex;

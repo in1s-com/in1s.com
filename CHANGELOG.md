@@ -3,6 +3,14 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.1.0 - 2026-11-28
+
+- Pricing cards redesigned: prices, lists and buttons line up across cards, check marks on every feature, the
+  highlighted plan as a dark card with a badge (its label is a section setting) and an accent button.
+- The feature rows link to their own documentation pages.
+- The footer says the site is built with in1s.
+- The terms, privacy and cookie pages are final: dated, with the company's address and every value filled in.
+
 ## 1.0.0 - 2026-11-28
 
 The first public release: the theme that runs [in1s.com](https://in1s.com) today.

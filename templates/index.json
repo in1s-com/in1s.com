@@ -378,7 +378,7 @@
           "settings": {
             "title": "Live theme editor",
             "text": "Click any text, drag sections, and watch the real page change. Undo anything. Your agent edits the same sections and settings.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/theme-editor"
           }
         },
         "row-2": {
@@ -386,7 +386,7 @@
           "settings": {
             "title": "Content lists",
             "text": "Services, posts, team, products. Typed fields, filters and their own pages. Your agent can define a list and fill it.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/data-lists"
           }
         },
         "row-3": {
@@ -394,7 +394,7 @@
           "settings": {
             "title": "Forms",
             "text": "Conditional fields, uploads, CAPTCHA, multi-step. Every answer lands in your inbox. Your agent can build the form and read the answers you allow.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/forms"
           }
         },
         "row-4": {
@@ -402,7 +402,7 @@
           "settings": {
             "title": "Automation",
             "text": "When someone submits, in1s emails you, updates content, sets a status or calls another service: nine actions your agent can wire together.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/workflows"
           }
         },
         "row-5": {
@@ -410,7 +410,7 @@
           "settings": {
             "title": "Media and search",
             "text": "Images and video served fast, and a search box that finds anything on your site. Your agent can upload and place media.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/media"
           }
         },
         "row-6": {
@@ -418,7 +418,7 @@
           "settings": {
             "title": "Your domain, your team",
             "text": "On a paid plan, connect a domain with its certificate and invite people with the right role.",
-            "link": "https://docs.in1s.com/docs/introduction"
+            "link": "https://docs.in1s.com/docs/custom-domains"
           }
         }
       },
@@ -544,7 +544,7 @@
       "type": "pricing",
       "settings": {
         "heading": "Pricing",
-        "text": "Every account starts on the free plan. Paid plans open at launch; nothing is charged until you choose one.",
+        "text": "Every account starts on the free plan. Upgrade when your websites need more; nothing is charged until you choose a paid plan.",
         "data_source": "pricing",
         "anchor": "pricing",
         "scroll_rise": true
