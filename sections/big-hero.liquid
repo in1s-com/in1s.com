@@ -1,0 +1,225 @@
+{%- comment -%}
+  The opening of a page set very large: the headline is a stack of lines (each a block: plain, outlined, or marked
+  with an accent bar), with a sentence, buttons, an optional caption under the buttons (what the first one covers), an
+  optional "works with" line, and an optional note beside it. Short lines sit beside the text (layout "side"); long
+  lines take the full width with the text and buttons beneath them (layout "stacked"). The note carries a moving orb
+  (assets/thinking-orbs.js), which is decoration: the note's text is its link's name.
+{%- endcomment -%}
+<section class="kx kx-hero{% if section.settings.layout == 'stacked' %} kx-hero--stacked{% endif %}{% if section.settings.scroll_motion %} kx-hero--sx{% endif %} color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-kx{% if section.settings.scroll_motion %} data-sx data-sx-p="exit"{% endif %}>
+  {%- if section.settings.scroll_motion -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  <div class="kx__in kx-hero__grid">
+    <h1 class="kx-hero__title">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'line' and block.settings.text != blank -%}
+          <span class="kx-hero__line kx-hero__line--{{ block.settings.style }}" {{ block.in1s_attributes }} data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </h1>
+    <div class="kx-hero__side">
+      {%- if section.settings.text != blank -%}
+        <p class="kx-lead" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="kx-actions">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'button' and block.settings.label != blank and block.settings.link != blank -%}
+            <a href="{{ block.settings.link | escape }}" class="btn btn--{{ block.settings.style }} btn--large" {{ block.in1s_attributes }} data-setting-id="label" data-setting-type="text">{{ block.settings.label | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.button_caption != blank -%}
+        <p class="kx-hero__caption" data-setting-id="button_caption" data-setting-type="text">{{ section.settings.button_caption | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.works_with != blank -%}
+        <p class="kx-hero__works" data-setting-id="works_with" data-setting-type="text">{{ section.settings.works_with | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.note_text != blank and section.settings.note_link != blank -%}
+        <a class="kx-note" href="{{ section.settings.note_link | escape }}">
+          <span class="kx-note__orb" data-kx-orb="{{ section.settings.note_orb | escape }}" data-kx-orb-size="64" aria-hidden="true"></span>
+          <span data-setting-id="note_text" data-setting-type="text">{{ section.settings.note_text | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.note_text != blank and section.settings.note_link != blank -%}
+    <script src="{{ 'thinking-orbs.js' | asset_url }}" defer></script>
+  {%- endif -%}
+  <script src="{{ 'kinetic.js' | asset_url }}" defer></script>
+  {%- if section.settings.scroll_motion -%}
+    <script src="{{ 'scroll-story.js' | asset_url }}" defer></script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.big-hero.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "limit": 1,
+  "max_blocks": 8,
+  "enabled_on": {
+    "templates": [
+      "index",
+      "route"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "default": "side",
+      "label": "t:sections.big-hero.settings.layout.label",
+      "info": "t:sections.big-hero.settings.layout.info",
+      "options": [
+        { "value": "side", "label": "t:sections.big-hero.settings.layout.options__1.label" },
+        { "value": "stacked", "label": "t:sections.big-hero.settings.layout.options__2.label" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.big-hero.settings.text.label",
+      "info": "t:sections.big-hero.settings.text.info"
+    },
+    {
+      "type": "text",
+      "id": "button_caption",
+      "label": "t:sections.big-hero.settings.button_caption.label",
+      "info": "t:sections.big-hero.settings.button_caption.info"
+    },
+    {
+      "type": "text",
+      "id": "works_with",
+      "label": "t:sections.big-hero.settings.works_with.label",
+      "info": "t:sections.big-hero.settings.works_with.info"
+    },
+    {
+      "type": "text",
+      "id": "note_text",
+      "label": "t:sections.big-hero.settings.note_text.label",
+      "info": "t:sections.big-hero.settings.note_text.info"
+    },
+    {
+      "type": "url",
+      "id": "note_link",
+      "label": "t:sections.big-hero.settings.note_link.label"
+    },
+    {
+      "type": "select",
+      "id": "note_orb",
+      "default": "weaving",
+      "label": "t:sections.big-hero.settings.note_orb.label",
+      "options": [
+        { "value": "working", "label": "t:sections.big-hero.settings.note_orb.options__1.label" },
+        { "value": "searching", "label": "t:sections.big-hero.settings.note_orb.options__2.label" },
+        { "value": "connecting", "label": "t:sections.big-hero.settings.note_orb.options__3.label" },
+        { "value": "shaping", "label": "t:sections.big-hero.settings.note_orb.options__4.label" },
+        { "value": "composing", "label": "t:sections.big-hero.settings.note_orb.options__5.label" },
+        { "value": "weaving", "label": "t:sections.big-hero.settings.note_orb.options__6.label" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_motion",
+      "default": false,
+      "label": "t:sections.big-hero.settings.scroll_motion.label",
+      "info": "t:sections.big-hero.settings.scroll_motion.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 56,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 40,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "t:sections.big-hero.blocks.line.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Say it big.",
+          "label": "t:sections.big-hero.blocks.line.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "default": "plain",
+          "label": "t:sections.big-hero.blocks.line.settings.style.label",
+          "options": [
+            { "value": "plain", "label": "t:sections.big-hero.blocks.line.settings.style.options__1.label" },
+            { "value": "outline", "label": "t:sections.big-hero.blocks.line.settings.style.options__2.label" },
+            { "value": "mark", "label": "t:sections.big-hero.blocks.line.settings.style.options__3.label" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.hero.blocks.button.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Get started",
+          "label": "t:sections.hero.blocks.button.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.hero.blocks.button.settings.link.label",
+          "info": "t:sections.hero.blocks.button.settings.link.info"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "default": "primary",
+          "label": "t:sections.hero.blocks.button.settings.style.label",
+          "options": [
+            { "value": "primary", "label": "t:sections.hero.blocks.button.settings.style.options__1.label" },
+            { "value": "accent", "label": "t:sections.hero.blocks.button.settings.style.options__2.label" },
+            { "value": "outline", "label": "t:sections.hero.blocks.button.settings.style.options__3.label" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.big-hero.presets.preset_1",
+      "blocks": [
+        { "type": "line", "settings": { "text": "Build with AI.", "style": "plain" } },
+        { "type": "line", "settings": { "text": "Own your website.", "style": "outline" } },
+        { "type": "line", "settings": { "text": "Manage it with any AI agent.", "style": "mark" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

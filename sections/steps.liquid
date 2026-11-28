@@ -1,0 +1,184 @@
+{%- comment -%}
+  Numbered steps. "Grid" sets them side by side. "Scroll" pins the band on wide screens while the cards slide sideways
+  (one pixel of scroll moves them one pixel, assets/scroll-story.js); on phones, under reduced motion, without the
+  script and in the theme editor, the same cards simply sit in a grid. Each step can carry a small drawn scene
+  (snippets/step-illustration.liquid).
+{%- endcomment -%}
+{%- assign steps_scroll = false -%}{%- if section.settings.layout == 'scroll' -%}{%- assign steps_scroll = true -%}{%- endif -%}
+{%- assign steps_art = false -%}{%- for block in section.blocks -%}{%- if block.settings.illustration != blank and block.settings.illustration != 'none' -%}{%- assign steps_art = true -%}{%- endif -%}{%- endfor -%}
+<section class="section band color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}{% if steps_scroll %} data-sx="steps-scroll"{% endif %}>
+  {%- if steps_scroll or steps_art -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  {%- if steps_scroll -%}
+    <div class="sx-steps{% unless is_editing or section.blocks.size == 0 %} sx-steps--pin{% endunless %}">
+      <div class="sx-steps__stage">
+        {%- render 'section-head', heading: section.settings.heading, text: section.settings.text -%}
+        {%- if section.blocks.size > 0 -%}
+          <ol class="sx-steps__track">
+            {%- for block in section.blocks -%}
+              <li class="sx-card" {{ block.in1s_attributes }}>
+                <div class="sx-card__top">
+                  <span class="sx-card__number" aria-hidden="true">{{ forloop.index }}</span>
+                  {%- render 'step-illustration', kind: block.settings.illustration -%}
+                </div>
+                <div>
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="sx-card__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <p class="sx-card__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+      </div>
+    </div>
+    <script src="{{ 'scroll-story.js' | asset_url }}" defer></script>
+  {%- else -%}
+    <div class="band__inner">
+      {%- render 'section-head', heading: section.settings.heading, text: section.settings.text -%}
+      {%- if section.blocks.size > 0 -%}
+        <ol class="steps">
+          {%- for block in section.blocks -%}
+            <li class="step" {{ block.in1s_attributes }}>
+              {%- render 'step-illustration', kind: block.settings.illustration -%}
+              <span class="step__number" aria-hidden="true">{{ forloop.index }}</span>
+              {%- if block.settings.title != blank -%}
+                <h3 class="step__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="step__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.steps.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "How it works",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "default": "grid",
+      "label": "t:sections.steps.settings.layout.label",
+      "info": "t:sections.steps.settings.layout.info",
+      "options": [
+        { "value": "grid", "label": "t:sections.steps.settings.layout.options__1.label" },
+        { "value": "scroll", "label": "t:sections.steps.settings.layout.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.all.anchor.label",
+      "info": "t:sections.all.anchor.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.steps.blocks.step.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "A step",
+          "label": "t:sections.steps.blocks.step.settings.title.label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "default": "What happens in this step.",
+          "label": "t:sections.steps.blocks.step.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "default": "none",
+          "label": "t:sections.steps.blocks.step.settings.illustration.label",
+          "options": [
+            { "value": "none", "label": "t:sections.steps.blocks.step.settings.illustration.options__1.label" },
+            { "value": "theme", "label": "t:sections.steps.blocks.step.settings.illustration.options__2.label" },
+            { "value": "editor", "label": "t:sections.steps.blocks.step.settings.illustration.options__3.label" },
+            { "value": "content", "label": "t:sections.steps.blocks.step.settings.illustration.options__4.label" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.steps.presets.preset_1",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

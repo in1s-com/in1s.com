@@ -1,0 +1,14 @@
+{%- comment -%}
+  iso-date.liquid
+  A date as ISO 8601 (2026-11-10T13:04:49+00:00), for metadata a machine reads. The `T` is joined on rather than written in
+  the format, so no engine reads it as a format letter; the offset's colon is put in by hand, as `%z` prints +0000.
+  Usage: {%- capture published -%}{%- render 'iso-date', date: entry.published_at -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- if date != blank -%}
+  {%- assign iso_day = date | date: '%Y-%m-%d' -%}
+  {%- assign iso_time = date | date: '%H:%M:%S' -%}
+  {%- assign iso_zone = date | date: '%z' -%}
+  {%- assign iso_zone_hours = iso_zone | slice: 0, 3 -%}
+  {%- assign iso_zone_minutes = iso_zone | slice: 3, 2 -%}
+  {{- iso_day | append: 'T' | append: iso_time | append: iso_zone_hours | append: ':' | append: iso_zone_minutes -}}
+{%- endif -%}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  A small drawn scene for a step card, made of plain shapes (assets/scroll-story.css). Decoration only: hidden from
+  assistive technology, its few words come from the theme's own strings. In the sideways steps layout its parts appear
+  as the card slides in (`.is-in`, assets/scroll-story.js); everywhere else, and under reduced motion, it is complete.
+  Usage: render 'step-illustration', kind: block.settings.illustration   (theme | editor | content; anything else: nothing)
+{%- endcomment -%}
+{%- case kind -%}
+  {%- when 'theme' -%}
+    <div class="sx-ill" aria-hidden="true">
+      <span class="sx-ill__theme sx-pop"><i></i><i></i><i></i></span>
+      <span class="sx-ill__theme sx-pop" style="--sx-delay: 0.12s"><i></i><i></i><i></i></span>
+      <span class="sx-ill__theme sx-pop" style="--sx-delay: 0.24s"><i></i><i></i><i></i></span>
+      <span class="sx-ill__pick sx-pop" style="--sx-delay: 0.9s">✓</span>
+      <span class="sx-ill__url sx-pop" style="--sx-delay: 1.2s"><span>{{ 'sections.steps.illustration.address' | t }}</span><b>● {{ 'sections.steps.illustration.online' | t }}</b></span>
+    </div>
+  {%- when 'editor' -%}
+    <div class="sx-ill" aria-hidden="true">
+      <div class="sx-ill__page sx-pop">
+        <span class="sx-ill__title">{{ 'sections.steps.illustration.headline' | t }}</span>
+        <span class="sx-ill__block sx-ill__block--b">{{ 'sections.steps.illustration.block_b' | t }}</span>
+        <span class="sx-ill__block sx-ill__block--a">{{ 'sections.steps.illustration.block_a' | t }}</span>
+      </div>
+    </div>
+  {%- when 'content' -%}
+    {%- assign ill_rows = 'sections.steps.illustration.rows' | t | split: '|' -%}
+    <div class="sx-ill" aria-hidden="true">
+      <span class="sx-ill__list">
+        {%- for row in ill_rows limit: 3 -%}<span class="sx-ill__row">{{ row | strip }}</span>{%- endfor -%}
+      </span>
+      <span class="sx-ill__form sx-pop" style="--sx-delay: 0.6s"><i></i><i></i><i></i></span>
+      <span class="sx-ill__domain sx-pop" style="--sx-delay: 1s"><span>🔒 {{ 'sections.steps.illustration.domain' | t }}</span><b>{{ 'sections.steps.illustration.connected' | t }}</b></span>
+    </div>
+{%- endcase -%}

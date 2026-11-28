@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-route",
+      "settings": {},
+      "blocks": {
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Add blocks or sections to build this page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

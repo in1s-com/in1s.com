@@ -1,0 +1,24 @@
+{%- comment -%}
+  The entries of the list the header shows as a menu (at most 8), each its icon (the entry's `icon` field, or the plain
+  `tool` icon), title (`card_title`, else the entry's title) and summary, then one link to the list's page. An entry or a
+  list with no page (no URL) is left out. Used by the header's disclosure and by its phone drawer.
+  Usage: render 'header-list-menu', entries: menu_list_entries, all_url: menu_list_url, all_label: section.settings.menu_list_all_label
+{%- endcomment -%}
+<ul class="list-menu">
+  {%- for entry in entries limit: 8 -%}
+    {%- if entry.url == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign entry_icon = entry.icon | default: 'tool' -%}
+    <li>
+      <a class="list-menu__item" href="{{ entry.url | escape }}">
+        <span class="list-menu__icon">{%- render 'icon', icon: entry_icon -%}</span>
+        <span class="list-menu__body">
+          <span class="list-menu__title">{{ entry.card_title | default: entry.title | escape }}</span>
+          {%- if entry.summary != blank -%}<span class="list-menu__text">{{ entry.summary | escape }}</span>{%- endif -%}
+        </span>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>
+{%- if all_url != blank and all_label != blank -%}
+  <a class="list-menu__all" href="{{ all_url | escape }}">{{ all_label | escape }}{%- render 'icon', icon: 'arrow-end' -%}</a>
+{%- endif -%}

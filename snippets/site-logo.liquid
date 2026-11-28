@@ -1,0 +1,11 @@
+{%- comment -%}
+  The site's mark inside the header's or the password page's home link. An uploaded logo stands alone (it
+  carries the name, so its alt is the site name). No logo: the in1s mark this theme ships (`assets/in1s-logo.svg`), named
+  by the site name, so the link reads as the name once.
+  Usage: render 'site-logo', logo: section.settings.logo, image_class: 'brand__image', sizes: '200px', loading: 'eager'
+{%- endcomment -%}
+{%- if logo != blank -%}
+  {{ logo | image_url: width: 400 | image_tag: width: logo.width, height: logo.height, class: image_class, widths: '140,200,280,400', sizes: sizes, alt: shop.name, loading: loading }}
+{%- else -%}
+  <img src="{{ 'in1s-logo.svg' | asset_url }}" class="{{ image_class }}" width="54" height="28" alt="{{ shop.name | escape }}" loading="{{ loading | default: 'lazy' }}">
+{%- endif -%}

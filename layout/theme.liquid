@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}" dir="{{ request.locale.text_direction | default: 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.page_background | default: '#eef0f3' }}">
+  {%- unless template == '404' -%}
+    <link rel="canonical" href="{{ canonical_url | escape }}">
+  {%- endunless -%}
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" href="{{ settings.favicon | image_url: width: 32 }}" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+  {%- else -%}
+    {%- comment -%} No favicon uploaded: the in1s set the panel uses (an ICO with 16, 32 and 48, an SVG with its own dark variant, a 180px touch icon). {%- endcomment -%}
+    <link rel="icon" href="{{ 'favicon.ico' | asset_url }}" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="{{ 'in1s-favicon.svg' | asset_url }}">
+    <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+  {%- endif -%}
+
+  {%- render 'meta-tags' -%}
+
+  <title>
+    {{ page_title | escape }}
+    {%- unless page_title contains shop.name %} - {{ shop.name | escape }}{% endunless -%}
+  </title>
+
+  {%- render 'font-stylesheets' -%}
+
+  {{ content_for_header }}
+
+  {%- render 'structured-data' -%}
+
+  {%- render 'theme-styles' -%}
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  {%- if settings.custom_css != blank -%}
+    <style>{{ settings.custom_css }}</style>
+  {%- endif -%}
+</head>
+
+<body class="template-{{ template | replace: '.', '-' }}{% if is_editing %} is-editing{% endif %}">
+  <a class="skip-link" href="#main-content">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="main-content" class="site-main" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <script src="{{ 'base.js' | asset_url }}" defer="defer"></script>
+</body>
+</html>

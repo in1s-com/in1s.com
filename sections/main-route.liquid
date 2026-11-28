@@ -1,0 +1,80 @@
+<section class="section main-page color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  <div class="main-page__inner width--{{ section.settings.width }}">
+    {%- if section.settings.show_title and route.title != blank -%}<h1 class="page-title">{{ route.title | escape }}</h1>{%- endif -%}
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main-route.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "default": true,
+      "label": "t:sections.main-route.settings.show_title.label"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "default": "narrow",
+      "label": "t:sections.all.width.label",
+      "info": "t:sections.all.width.info",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:sections.all.width.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.width.options__2.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.all.width.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ]
+}
+{% endschema %}

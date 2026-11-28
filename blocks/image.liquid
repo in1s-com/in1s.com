@@ -1,0 +1,74 @@
+<figure class="block" {{ block.in1s_attributes }}>
+  {%- if block.settings.link != blank -%}<a href="{{ block.settings.link | escape }}">{%- endif -%}
+  {%- if block.settings.image != blank -%}
+    <div class="block-image media media--{{ block.settings.ratio }}" style="max-width: {{ block.settings.max_width }}%;">{{ block.settings.image | image_url: width: 1200 | image_tag: width: block.settings.image.width, height: block.settings.image.height, widths: '400,800,1200', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: block.settings.image.alt }}</div>
+  {%- else -%}
+    <div class="block-image media media--{{ block.settings.ratio }} media--empty" style="max-width: {{ block.settings.max_width }}%;" aria-hidden="true"></div>
+  {%- endif -%}
+  {%- if block.settings.link != blank -%}</a>{%- endif -%}
+  {%- if block.settings.caption != blank -%}<figcaption class="block-image__caption" data-setting-id="caption" data-setting-type="text">{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
+</figure>
+
+{% schema %}
+{
+  "name": "t:blocks.image.name",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"m3 16 5-5 4 4 3-3 6 6\"/></svg>",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.image.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "default": "landscape",
+      "label": "t:blocks.image.settings.ratio.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:blocks.image.settings.ratio.options__1.label"
+        },
+        {
+          "value": "square",
+          "label": "t:blocks.image.settings.ratio.options__2.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:blocks.image.settings.ratio.options__3.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:blocks.image.settings.ratio.options__4.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "label": "t:blocks.image.settings.max_width.label"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:blocks.image.settings.caption.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:blocks.image.settings.link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image",
+      "category": "Media"
+    }
+  ]
+}
+{% endschema %}

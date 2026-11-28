@@ -1,0 +1,181 @@
+{%- comment -%}
+  A tool, shown working. On the start side: a large head, a sentence, the button that opens the tool, a second link and
+  short points (one per line). On the end side: a played demo of a store-link tool (assets/kinetic.js): a pointer pastes
+  a link and presses Build, the steps run with the orb of each step (assets/thinking-orbs.js) while a website for the app
+  assembles in a laptop and a phone, and the result glows (assets/border-beam.js). Each sample app is a block.
+  The demo is decoration (`inert`, `aria-hidden`), described in one visually hidden sentence; the button is the action.
+  Without the scripts, or under reduced motion, the demo shows its finished state, still.
+{%- endcomment -%}
+{%- assign kx_first = section.blocks | where: 'type', 'sample' | first -%}
+<section class="kx kx-tool color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-kx>
+  {{ 'border-beam.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in kx-tool__grid">
+    <div class="kx-tool__copy">
+      {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
+      <div class="kx-actions">
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link | escape }}" class="btn btn--accent btn--large" data-setting-id="button_label" data-setting-type="text">{{ section.settings.button_label | escape }}{%- render 'icon', icon: 'arrow-end' -%}</a>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+          <a href="{{ section.settings.link_url | escape }}" class="btn btn--outline btn--large" data-setting-id="link_label" data-setting-type="text">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- assign kx_points = section.settings.points | newline_to_br | split: '<br />' -%}
+      {%- if section.settings.points != blank -%}
+        <ul class="kx-points" data-setting-id="points" data-setting-type="textarea">
+          {%- for point in kx_points -%}{%- assign point_text = point | strip -%}{%- if point_text != blank -%}<li>{{ point_text | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if kx_first -%}
+      {%- if section.settings.demo_description != blank -%}<p class="visually-hidden" data-setting-id="demo_description" data-setting-type="text">{{ section.settings.demo_description | escape }}</p>{%- endif -%}
+      <div class="kx-demo" aria-hidden="true" inert data-kx-demo>
+        <svg class="kx-demo__pointer" viewBox="0 0 22 22"><path d="M3 2l15 8.5-6.5 1.6L8.6 19z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div class="kx-demo__tool" data-kx-tool>
+          <div class="kx-demo__form">
+            <div class="kx-demo__tabs"><span data-setting-id="tab_link_label" data-setting-type="text">{{ section.settings.tab_link_label | escape }}</span><span data-setting-id="tab_new_label" data-setting-type="text">{{ section.settings.tab_new_label | escape }}</span></div>
+            <p class="kx-demo__label" data-setting-id="field_label" data-setting-type="text">{{ section.settings.field_label | escape }}</p>
+            <div class="kx-demo__field" data-kx-field><span data-kx-typed><span class="kx-demo__ph" data-setting-id="field_placeholder" data-setting-type="text">{{ section.settings.field_placeholder | escape }}</span></span></div>
+            <div class="kx-demo__chips">
+              {%- assign kx_chips = section.settings.chips | split: ',' -%}
+              {%- for chip in kx_chips -%}<span{% if forloop.index <= 3 %} class="is-on"{% endif %}>{{ chip | strip | escape }}</span>{%- endfor -%}
+            </div>
+            <span class="kx-demo__build" data-kx-build><span class="kx-demo__slot" data-kx-build-orb></span><span data-kx-build-text data-setting-id="build_label" data-setting-type="text">{{ section.settings.build_label | escape }}</span></span>
+          </div>
+          <div class="kx-demo__run">
+            <div class="kx-demo__runhead"><span data-setting-id="progress_label" data-setting-type="text">{{ section.settings.progress_label | escape }}</span><span data-kx-pct>0%</span></div>
+            <div class="kx-demo__bar"><i data-kx-bar></i></div>
+            <ol class="kx-demo__steps" data-kx-steps>
+              {%- assign kx_steps = 'find_app,gather,read,design,writing,building,checking' | split: ',' -%}
+              {%- for step in kx_steps -%}
+                {%- assign step_key = 'step_' | append: step -%}
+                <li data-kx-step="{{ step }}"><span class="kx-demo__mark"></span><span>{{ section.settings[step_key] | escape }}</span></li>
+              {%- endfor -%}
+            </ol>
+          </div>
+        </div>
+        <div class="kx-demo__stage">
+          <div class="kx-demo__palette" data-kx-palette></div>
+          <div class="kx-demo__tags" data-kx-tags></div>
+          <div class="kx-demo__laptop" data-kx-laptop>
+            <div class="kx-demo__screen">
+              <div class="kx-demo__chrome"><i></i><i></i><i></i><span class="kx-demo__url" data-kx-url></span></div>
+              <div class="kx-demo__viewport" data-kx-viewport>
+                <div class="kx-demo__site" data-kx-site>
+                  <div class="kx-site__nav"><span class="kx-site__icon"></span><span data-kx-name></span><span class="kx-site__links"><span></span><span></span><span></span></span><span class="kx-site__get"></span></div>
+                  <div class="kx-site__hero"><div><p class="kx-site__h" data-kx-head></p><p class="kx-site__sub" data-kx-sub></p><span class="kx-site__sk"></span><span class="kx-site__sk kx-site__sk--short"></span><div class="kx-site__stores"><span></span><span></span></div></div><div class="kx-site__phone"><span></span></div></div>
+                  <div class="kx-site__feats kx-site__blk" data-kx-feats></div>
+                  <div class="kx-site__quote kx-site__blk"><i></i><span data-kx-quote></span></div>
+                  <div class="kx-site__faq kx-site__blk" data-kx-faq></div>
+                  <div class="kx-site__foot kx-site__blk"><span data-kx-foot></span><span></span></div>
+                </div>
+              </div>
+              <div class="kx-demo__scan"></div>
+            </div>
+          </div>
+          <div class="kx-demo__phone"><div class="kx-demo__phonescreen"><span class="kx-demo__phoneh" data-kx-phone-head></span><span class="kx-demo__phoneim"></span><span class="kx-demo__phoneln"></span><span class="kx-demo__phoneln kx-demo__phoneln--short"></span><span class="kx-demo__phonebt"></span></div></div>
+          <div class="kx-demo__ready"><span data-kx-ready></span><b data-setting-id="open_label" data-setting-type="text">{{ section.settings.open_label | escape }}</b></div>
+        </div>
+        <script type="application/json" data-kx-samples>
+          {
+            "ready": {{ section.settings.ready_text | json }},
+            "building": {{ section.settings.building_label | json }},
+            "samples": [
+              {%- for block in section.blocks -%}{%- if block.type == 'sample' -%}
+                {%- unless forloop.first -%},{%- endunless -%}
+                {
+                  "name": {{ block.settings.name | json }},
+                  "link": {{ block.settings.link | json }},
+                  "host": {{ block.settings.host | json }},
+                  "colors": [{{ block.settings.color_1 | json }}, {{ block.settings.color_2 | json }}, {{ block.settings.color_3 | json }}],
+                  "headline": {{ block.settings.headline | json }},
+                  "text": {{ block.settings.text | json }},
+                  "tags": {{ block.settings.tags | json }},
+                  "features": {{ block.settings.features | json }},
+                  "quote": {{ block.settings.quote | json }},
+                  "questions": {{ block.settings.questions | json }}
+                }
+              {%- endif -%}{%- endfor -%}
+            ]
+          }
+        </script>
+      </div>
+    {%- endif -%}
+  </div>
+  <script src="{{ 'thinking-orbs.js' | asset_url }}" defer></script>
+  <script src="{{ 'border-beam.js' | asset_url }}" defer></script>
+  <script src="{{ 'kinetic.js' | asset_url }}" defer></script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.tool-showcase.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+    { "type": "text", "id": "heading", "default": "Paste a link.", "label": "t:sections.all.heading.label" },
+    { "type": "text", "id": "heading_outline", "default": "Get a website.", "label": "t:sections.kx.heading_outline.label", "info": "t:sections.kx.heading_outline.info" },
+    { "type": "textarea", "id": "text", "label": "t:sections.all.subheading.label" },
+    { "type": "text", "id": "button_label", "default": "Try it with your app", "label": "t:sections.tool-showcase.settings.button_label.label" },
+    { "type": "url", "id": "button_link", "default": "/tools/app", "label": "t:sections.tool-showcase.settings.button_link.label" },
+    { "type": "text", "id": "link_label", "label": "t:sections.tool-showcase.settings.link_label.label", "info": "t:sections.tool-showcase.settings.link_label.info" },
+    { "type": "url", "id": "link_url", "label": "t:sections.tool-showcase.settings.link_url.label" },
+    { "type": "textarea", "id": "points", "label": "t:sections.tool-showcase.settings.points.label", "info": "t:sections.tool-showcase.settings.points.info" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
+    { "type": "header", "content": "t:sections.tool-showcase.settings.demo_header" },
+    { "type": "text", "id": "demo_description", "default": "An animation of the tool: a store link is pasted, the tool works through its steps, and a website for the app is built.", "label": "t:sections.tool-showcase.settings.demo_description.label", "info": "t:sections.tool-showcase.settings.demo_description.info" },
+    { "type": "text", "id": "tab_link_label", "default": "I have a store link", "label": "t:sections.tool-showcase.settings.tab_link_label.label" },
+    { "type": "text", "id": "tab_new_label", "default": "Not published yet", "label": "t:sections.tool-showcase.settings.tab_new_label.label" },
+    { "type": "text", "id": "field_label", "default": "Your app's store link", "label": "t:sections.tool-showcase.settings.field_label.label" },
+    { "type": "text", "id": "field_placeholder", "default": "https://apps.apple.com/app/…", "label": "t:sections.tool-showcase.settings.field_placeholder.label" },
+    { "type": "text", "id": "chips", "default": "Blog, Contact form, FAQ, Testimonials, Search", "label": "t:sections.tool-showcase.settings.chips.label", "info": "t:sections.tool-showcase.settings.chips.info" },
+    { "type": "text", "id": "build_label", "default": "Build my website", "label": "t:sections.tool-showcase.settings.build_label.label" },
+    { "type": "text", "id": "building_label", "default": "Building", "label": "t:sections.tool-showcase.settings.building_label.label" },
+    { "type": "text", "id": "progress_label", "default": "Progress", "label": "t:sections.tool-showcase.settings.progress_label.label" },
+    { "type": "text", "id": "step_find_app", "default": "Finding your app", "label": "t:sections.tool-showcase.settings.step_find_app.label" },
+    { "type": "text", "id": "step_gather", "default": "Reading the store listing", "label": "t:sections.tool-showcase.settings.step_gather.label" },
+    { "type": "text", "id": "step_read", "default": "Understanding your app", "label": "t:sections.tool-showcase.settings.step_read.label" },
+    { "type": "text", "id": "step_design", "default": "Choosing a design", "label": "t:sections.tool-showcase.settings.step_design.label" },
+    { "type": "text", "id": "step_writing", "default": "Writing the pages", "label": "t:sections.tool-showcase.settings.step_writing.label" },
+    { "type": "text", "id": "step_building", "default": "Building the website", "label": "t:sections.tool-showcase.settings.step_building.label" },
+    { "type": "text", "id": "step_checking", "default": "Checking that everything works", "label": "t:sections.tool-showcase.settings.step_checking.label" },
+    { "type": "text", "id": "ready_text", "default": "is ready", "label": "t:sections.tool-showcase.settings.ready_text.label", "info": "t:sections.tool-showcase.settings.ready_text.info" },
+    { "type": "text", "id": "open_label", "default": "Open it", "label": "t:sections.tool-showcase.settings.open_label.label" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-3", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
+    { "type": "header", "content": "t:sections.all.text.spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 80, "label": "t:sections.all.padding_top.label", "info": "t:sections.all.padding_top.info" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 80, "label": "t:sections.all.padding_bottom.label" }
+  ],
+  "blocks": [
+    {
+      "type": "sample",
+      "name": "t:sections.tool-showcase.blocks.sample.name",
+      "settings": [
+        { "type": "text", "id": "name", "default": "Sample app", "label": "t:sections.tool-showcase.blocks.sample.settings.name.label" },
+        { "type": "text", "id": "link", "default": "https://apps.apple.com/app/sample/id0000000000", "label": "t:sections.tool-showcase.blocks.sample.settings.link.label" },
+        { "type": "text", "id": "host", "default": "sample-app", "label": "t:sections.tool-showcase.blocks.sample.settings.host.label", "info": "t:sections.tool-showcase.blocks.sample.settings.host.info" },
+        { "type": "color", "id": "color_1", "default": "#2c9a6a", "label": "t:sections.tool-showcase.blocks.sample.settings.color_1.label" },
+        { "type": "color", "id": "color_2", "default": "#7ad7a1", "label": "t:sections.tool-showcase.blocks.sample.settings.color_2.label" },
+        { "type": "color", "id": "color_3", "default": "#e9fbf1", "label": "t:sections.tool-showcase.blocks.sample.settings.color_3.label" },
+        { "type": "text", "id": "headline", "default": "A headline for the app.", "label": "t:sections.tool-showcase.blocks.sample.settings.headline.label" },
+        { "type": "text", "id": "text", "label": "t:sections.tool-showcase.blocks.sample.settings.text.label" },
+        { "type": "text", "id": "tags", "label": "t:sections.tool-showcase.blocks.sample.settings.tags.label", "info": "t:sections.tool-showcase.settings.chips.info" },
+        { "type": "text", "id": "features", "label": "t:sections.tool-showcase.blocks.sample.settings.features.label", "info": "t:sections.tool-showcase.settings.chips.info" },
+        { "type": "text", "id": "quote", "label": "t:sections.tool-showcase.blocks.sample.settings.quote.label" },
+        { "type": "textarea", "id": "questions", "label": "t:sections.tool-showcase.blocks.sample.settings.questions.label", "info": "t:sections.tool-showcase.settings.points.info" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.tool-showcase.presets.preset_1",
+      "blocks": [
+        { "type": "sample" }
+      ]
+    }
+  ]
+}
+{% endschema %}

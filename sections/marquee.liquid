@@ -1,0 +1,104 @@
+{%- comment -%}
+  A band of words that scrolls on its own. The words are blocks; they are repeated in the markup until one half holds
+  at least twelve, then the half is repeated once, so the loop (the track moves by half its width) never shows a gap.
+  Only the first copy carries the blocks' editor attributes and reaches assistive technology; the rest is aria-hidden.
+  It pauses on hover and stands still under reduced motion.
+{%- endcomment -%}
+{%- assign kx_count = section.blocks.size -%}
+{%- if kx_count > 0 -%}
+  {%- assign kx_reps = 12 | divided_by: kx_count | plus: 1 -%}
+  {%- assign kx_sx = false -%}{%- if section.settings.tilt and section.settings.scroll_tilt -%}{%- assign kx_sx = true -%}{%- endif -%}
+  <section class="kx-marquee{% if section.settings.tilt %} kx-marquee--tilt{% endif %}{% if kx_sx %} kx-marquee--sx{% endif %}" {{ section.in1s_attributes }}{% if kx_sx %} data-sx data-sx-p="view"{% endif %}>
+    {%- if kx_sx -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    <div class="kx-marquee__row color-{{ section.settings.color_scheme }}{% if section.settings.reverse %} is-reverse{% endif %}" style="--kx-speed: {{ section.settings.speed }}s;">
+      <div class="kx-marquee__track">
+        <div class="kx-marquee__half">
+          {%- for block in section.blocks -%}
+            <span class="kx-marquee__item" {{ block.in1s_attributes }} data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</span><span class="kx-marquee__sep" aria-hidden="true">✦</span>
+          {%- endfor -%}
+          {%- if kx_reps > 1 -%}
+            <span class="kx-marquee__more" aria-hidden="true">
+              {%- for i in (2..kx_reps) -%}{%- for block in section.blocks -%}<span class="kx-marquee__item">{{ block.settings.text | escape }}</span><span class="kx-marquee__sep">✦</span>{%- endfor -%}{%- endfor -%}
+            </span>
+          {%- endif -%}
+        </div>
+        <div class="kx-marquee__half" aria-hidden="true">
+          {%- for i in (1..kx_reps) -%}{%- for block in section.blocks -%}<span class="kx-marquee__item">{{ block.settings.text | escape }}</span><span class="kx-marquee__sep">✦</span>{%- endfor -%}{%- endfor -%}
+        </div>
+      </div>
+    </div>
+    {%- if kx_sx -%}<script src="{{ 'scroll-story.js' | asset_url }}" defer></script>{%- endif -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "default": false,
+      "label": "t:sections.marquee.settings.reverse.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "tilt",
+      "default": true,
+      "label": "t:sections.marquee.settings.tilt.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_tilt",
+      "default": false,
+      "label": "t:sections.marquee.settings.scroll_tilt.label",
+      "info": "t:sections.marquee.settings.scroll_tilt.info"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 90,
+      "step": 2,
+      "unit": "s",
+      "default": 40,
+      "label": "t:sections.marquee.settings.speed.label",
+      "info": "t:sections.marquee.settings.speed.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-3",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.marquee.blocks.item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Word",
+          "label": "t:sections.marquee.blocks.item.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.presets.preset_1",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Blogs" } },
+        { "type": "item", "settings": { "text": "Portfolios" } },
+        { "type": "item", "settings": { "text": "Company sites" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

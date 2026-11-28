@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+
+# Repository files, not theme files: shown on GitHub, left out of the download ZIP so it imports as a theme.
+/README.md export-ignore
+/LICENSE export-ignore
+/CHANGELOG.md export-ignore
+/THIRD_PARTY_NOTICES.md export-ignore
+/.gitattributes export-ignore
+/.github export-ignore
+/theme.meta.json export-ignore
+/previews export-ignore

@@ -1,0 +1,108 @@
+{
+  "handle": "pricing",
+  "name": "Pricing",
+  "description": "The plans the home page's pricing section shows, one entry per plan in display order. Kept by hand: change it when the plans change.",
+  "page_config": "none",
+  "default_sort_field": null,
+  "default_sort_direction": "asc",
+  "entries_per_page": 12,
+  "fields": [
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": "Short description",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "label": "Price",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "period",
+      "type": "text",
+      "label": "Period",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "features",
+      "type": "textarea",
+      "label": "Features, one per line",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Button label",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "cta_url",
+      "type": "url",
+      "label": "Button link",
+      "required": false,
+      "translatable": false,
+      "filterable": false
+    },
+    {
+      "id": "highlighted",
+      "type": "checkbox",
+      "label": "Highlighted",
+      "required": false,
+      "translatable": false,
+      "filterable": false
+    }
+  ],
+  "seed_entries": [
+    {
+      "title": "Free",
+      "is_published": true,
+      "data": {
+        "description": "Build a site with your agent, or by hand, at no cost.",
+        "price": "Free",
+        "period": "",
+        "features": "1 website\n1 language\nin1s subdomain\nAI agent access (MCP)\nLive editor, content lists, forms and workflows",
+        "cta_label": "Start free",
+        "cta_url": "https://accounts.in1s.com",
+        "highlighted": false
+      }
+    },
+    {
+      "title": "Pro",
+      "is_published": true,
+      "data": {
+        "description": "For professionals who need custom domains and multiple languages.",
+        "price": "$19",
+        "period": "/ month",
+        "features": "Up to 3 websites\nUnlimited languages\nCustom domain\nAI agent access (MCP)\nLive editor, content lists, forms and workflows",
+        "cta_label": "Start free, upgrade later",
+        "cta_url": "https://accounts.in1s.com",
+        "highlighted": true
+      }
+    },
+    {
+      "title": "Business",
+      "is_published": true,
+      "data": {
+        "description": "For teams and agencies running several websites.",
+        "price": "$49",
+        "period": "/ month",
+        "features": "Up to 10 websites\nUnlimited languages\nCustom domain\nAI agent access (MCP)\nLive editor, content lists, forms and workflows",
+        "cta_label": "Start free, upgrade later",
+        "cta_url": "https://accounts.in1s.com",
+        "highlighted": false
+      }
+    }
+  ]
+}

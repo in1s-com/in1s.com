@@ -1,0 +1,137 @@
+<section class="section band color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  <div class="band__inner">
+    {%- render 'section-head', heading: section.settings.heading, text: section.settings.text -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="card-grid">
+        {%- for block in section.blocks -%}
+          <div class="info-card info-card--{{ section.settings.card_style }}" {{ block.in1s_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h3 class="info-card__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="info-card__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.card-grid.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "What we offer",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "default": "outlined",
+      "label": "t:sections.card-grid.settings.card_style.label",
+      "options": [
+        {
+          "value": "outlined",
+          "label": "t:sections.card-grid.settings.card_style.options__1.label"
+        },
+        {
+          "value": "tinted",
+          "label": "t:sections.card-grid.settings.card_style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.all.anchor.label",
+      "info": "t:sections.all.anchor.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "t:sections.card-grid.blocks.card.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "A short title",
+          "label": "t:sections.card-grid.blocks.card.settings.title.label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "default": "One or two sentences about it.",
+          "label": "t:sections.card-grid.blocks.card.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.card-grid.presets.preset_1",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

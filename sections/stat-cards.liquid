@@ -1,0 +1,68 @@
+{%- comment -%}
+  A large head over up to four cards, each a big number with a title and a sentence. The number counts up once the card
+  comes into view (assets/kinetic.js), or, with "Count with the scroll", counts as the row scrolls in and arrives when it
+  is fully on screen (assets/scroll-story.js). Without the script, or under reduced motion, it simply shows its value.
+{%- endcomment -%}
+<section class="kx color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-kx{% if section.settings.count_with_scroll %} data-sx="count-scrub"{% endif %}>
+  {%- if section.settings.count_with_scroll -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  <div class="kx__in">
+    {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="kx-stats"{% if section.settings.count_with_scroll %} data-sx-p="enter"{% endif %}>
+        {%- for block in section.blocks -%}
+          <div class="kx-stat" {{ block.in1s_attributes }}>
+            <p class="kx-stat__value"><span {% if section.settings.count_with_scroll %}data-sx-count="{{ block.settings.value }}" data-sx-prefix="{{ block.settings.prefix | escape }}" data-sx-suffix="{{ block.settings.suffix | escape }}"{% else %}data-kx-count="{{ block.settings.value }}" data-kx-prefix="{{ block.settings.prefix | escape }}" data-kx-suffix="{{ block.settings.suffix | escape }}"{% endif %}>{{ block.settings.prefix | escape }}{{ block.settings.value }}{{ block.settings.suffix | escape }}</span></p>
+            {%- if block.settings.title != blank -%}<h3 class="kx-stat__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="kx-stat__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <script src="{{ 'kinetic.js' | asset_url }}" defer></script>
+  {%- if section.settings.count_with_scroll -%}<script src="{{ 'scroll-story.js' | asset_url }}" defer></script>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.stat-cards.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label" },
+    { "type": "text", "id": "heading_outline", "label": "t:sections.kx.heading_outline.label", "info": "t:sections.kx.heading_outline.info" },
+    { "type": "textarea", "id": "text", "label": "t:sections.all.subheading.label" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
+    { "type": "checkbox", "id": "count_with_scroll", "default": false, "label": "t:sections.stat-cards.settings.count_with_scroll.label", "info": "t:sections.stat-cards.settings.count_with_scroll.info" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
+    { "type": "header", "content": "t:sections.all.text.spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96, "label": "t:sections.all.padding_top.label", "info": "t:sections.all.padding_top.info" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 0, "label": "t:sections.all.padding_bottom.label" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "t:sections.stat-cards.blocks.stat.name",
+      "settings": [
+        { "type": "number", "id": "value", "default": 10, "label": "t:sections.stat-cards.blocks.stat.settings.value.label" },
+        { "type": "text", "id": "prefix", "label": "t:sections.stat-cards.blocks.stat.settings.prefix.label", "info": "t:sections.stat-cards.blocks.stat.settings.prefix.info" },
+        { "type": "text", "id": "suffix", "label": "t:sections.stat-cards.blocks.stat.settings.suffix.label" },
+        { "type": "text", "id": "title", "default": "What it counts", "label": "t:sections.stat-cards.blocks.stat.settings.title.label" },
+        { "type": "textarea", "id": "text", "label": "t:sections.stat-cards.blocks.stat.settings.text.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.stat-cards.presets.preset_1",
+      "blocks": [
+        { "type": "stat" },
+        { "type": "stat" },
+        { "type": "stat" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,284 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "in1s",
+    "theme_version": "1.0.0",
+    "theme_author": "in1s",
+    "theme_documentation_url": "#",
+    "theme_support_url": "#",
+    "theme_supports": {
+      "menu_depth": 1
+    }
+  },
+  {
+    "name": "Colour schemes",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient",
+            "info": "Optional gradient drawn over the background."
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "text_secondary",
+            "label": "Secondary text",
+            "default": "#6e6e73"
+          },
+          {
+            "type": "color",
+            "id": "primary_button",
+            "label": "Primary button",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_label",
+            "label": "Primary button text",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button",
+            "label": "Secondary button",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_label",
+            "label": "Secondary button text",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent fill",
+            "default": "#ff90e8",
+            "info": "A fill behind dark text: the main call to action and the focus halo. Never used for text."
+          },
+          {
+            "type": "color",
+            "id": "accent_label",
+            "label": "Text on the accent",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Lines",
+            "default": "#d6d6d6"
+          },
+          {
+            "type": "color",
+            "id": "card_background",
+            "label": "Panels",
+            "default": "#f5f5f7"
+          },
+          {
+            "type": "color",
+            "id": "error",
+            "label": "Form errors",
+            "default": "#c62828"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "links": "text",
+          "icons": "text",
+          "primary_button": "primary_button",
+          "on_primary_button": "primary_button_label",
+          "primary_button_border": "primary_button",
+          "secondary_button": "secondary_button",
+          "on_secondary_button": "secondary_button_label",
+          "secondary_button_border": "border"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Page",
+    "settings": [
+      {
+        "type": "color",
+        "id": "page_background",
+        "label": "Page background",
+        "default": "#eef0f3",
+        "info": "Behind the rounded panels every section sits in."
+      },
+      {
+        "type": "color",
+        "id": "page_glow",
+        "label": "Glow at the top of the page",
+        "default": "#ffe3f8",
+        "info": "A soft wash of colour at the top of the page background."
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "outfit_n4"
+      },
+      {
+        "type": "select",
+        "id": "font_heading_weight",
+        "label": "Heading weight",
+        "options": [
+          {
+            "value": "300",
+            "label": "Light"
+          },
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi-bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          }
+        ],
+        "default": "600"
+      },
+      {
+        "type": "range",
+        "id": "heading_tracking",
+        "label": "Heading letter spacing",
+        "min": -60,
+        "max": 20,
+        "step": 5,
+        "default": -20,
+        "info": "Tighter suits very large type."
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "outfit_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_scale",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "default": 100,
+        "unit": "%",
+        "label": "Body text size"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1400,
+        "step": 20,
+        "default": 1200,
+        "unit": "px",
+        "label": "Page width"
+      },
+      {
+        "type": "range",
+        "id": "border_radius",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "default": 28,
+        "unit": "px",
+        "label": "Panel corner roundness",
+        "info": "The rounded panels each section sits in. Buttons stay fully round."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_twitter",
+        "label": "X (Twitter)"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      }
+    ]
+  },
+  {
+    "name": "Custom code",
+    "settings": [
+      {
+        "type": "html",
+        "id": "custom_css",
+        "label": "Custom CSS",
+        "info": "CSS applied to every page. Do not include <style> tags."
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{%- comment -%}
+  What the copyright line prints after "© year Site name": the owner's own words, less the site name when they begin with
+  it (the line has already said it), or else the developer's name from the site profile when it is not the site's own.
+  Prints nothing when there is nothing else to say, so the name is never said twice.
+  Usage: render 'copyright-extra', text: section.settings.copyright_text
+{%- endcomment -%}
+{%- assign copyright_name = shop.name | strip -%}
+{%- assign copyright_name_key = copyright_name | downcase -%}
+{%- assign copyright_text = text | remove: '©' | remove: '&copy;' | strip -%}
+{%- if copyright_name != blank -%}
+  {%- assign copyright_head = copyright_text | slice: 0, copyright_name.size | downcase -%}
+  {%- assign copyright_next = copyright_text | slice: copyright_name.size, 1 -%}
+  {%- assign copyright_breaks = ' .,;:|-–—' -%}
+  {%- if copyright_head == copyright_name_key -%}
+    {%- if copyright_next == '' or copyright_breaks contains copyright_next -%}
+      {%- assign copyright_text = copyright_text | slice: copyright_name.size, copyright_text.size | strip -%}
+      {%- assign copyright_first = copyright_text | slice: 0, 1 -%}
+      {%- if copyright_first != '' and copyright_breaks contains copyright_first -%}
+        {%- assign copyright_text = copyright_text | slice: 1, copyright_text.size | strip -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if copyright_text == '' -%}
+  {%- assign copyright_developer = site.profile.developer_name | strip -%}
+  {%- assign copyright_developer_key = copyright_developer | downcase -%}
+  {%- if copyright_developer != '' and copyright_developer_key != copyright_name_key -%}
+    {%- assign copyright_text = copyright_developer -%}
+  {%- endif -%}
+{%- endif -%}
+{{- copyright_text | escape -}}

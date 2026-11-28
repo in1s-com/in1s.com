@@ -1,0 +1,47 @@
+{%- comment -%}
+  Language switcher.
+
+  Rendered from the header rather than declared as a section: a section is per-template and would
+  have to be added to every template and every section group, and a switcher belongs on every page.
+  It takes no settings, which is the other thing a section is for.
+
+  A native select rather than a custom dropdown. The browser owns keyboard access, screen-reader
+  semantics and RTL rendering for free, and the control needs JavaScript only to be CONVENIENT --
+  the noscript submit is what makes the no-JS path real rather than notional. This is also Shopify
+  Dawn's shape: a localization form around an input named language_code, which is what the
+  platform reads.
+
+  Options are labelled with endonym_name -- the language's own name, not its English one --
+  because THE PERSON WHO NEEDS A SWITCHER IS THE ONE WHO CANNOT READ THE CURRENT LANGUAGE.
+
+  Nothing renders on a single-locale site: a control with one option is noise on every page.
+
+  NOTE FOR EDITORS: everything inside this comment must be PARSEABLE Liquid. A comment's body is
+  parsed and only its output discarded, so an unmatched opener, an unknown tag or a malformed tag in
+  here is a parse error, and the section holding it is skipped: the whole header disappears with no
+  error anywhere. A balanced example is fine; an unbalanced one is not.
+{%- endcomment -%}
+
+{%- if localization.available_languages.size > 1 -%}
+  <div class="language-switcher">
+    {%- form 'localization' -%}
+      <label class="language-switcher__label" for="language-switcher-select">{{ 'accessibility.language' | t }}</label>
+      <select
+        id="language-switcher-select"
+        name="language_code"
+        class="language-switcher__select"
+        onchange="this.form.submit()"
+      >
+        {%- for language in localization.available_languages -%}
+          <option
+            value="{{ language.iso_code }}"
+            {%- if language.iso_code == localization.language.iso_code %} selected{% endif -%}
+          >{{ language.endonym_name }}</option>
+        {%- endfor -%}
+      </select>
+      <noscript>
+        <button type="submit" class="language-switcher__submit">{{ 'accessibility.language_change' | t }}</button>
+      </noscript>
+    {%- endform -%}
+  </div>
+{%- endif -%}

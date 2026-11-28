@@ -1,0 +1,433 @@
+{%- comment -%}
+  structured-data.liquid
+  Outputs JSON-LD structured data for Schema.org rich results. Every value goes through `json`.
+
+  Tier 1 — Always: WebSite
+  Tier 2 — Profile-driven, the SITE's identity with the site's own description: MobileApplication, LocalBusiness, Store,
+           Organization, NGO, Person. An Organization is named by the site and states its legal name apart
+           (`legalName`), so a brand run by a company keeps its own name; with no favicon its logo is the in1s mark
+           this theme ships. A price and a store link are printed only when the profile states them: an
+           offer only for a price written as a number (0 for free) in a
+           currency the profile states or a euro or pound sign names (a dollar sign names no one currency), so a price
+           such as 'Free' prints none. No rating is marked up (no aggregateRating): an app's is the store's, gathered
+           on another site, and a business's is its own rating of itself, both of which Google's review-snippet rules
+           do not allow; the page still shows it.
+  Tier 3 — The page: BlogPosting on a blog post, WebPage on any other entry or page; BreadcrumbList on every page but the
+           home, the 404 and search.
+           A page is named by its own title (the entry's, the route's or the list's), never its SEO title.
+{%- endcomment -%}
+
+{%- capture seo_description -%}{%- render 'seo-description' -%}{%- endcapture -%}
+{%- liquid
+  assign site_name = site.name | default: shop.name
+  assign site_url  = site.url  | default: request.origin
+  assign home_url  = site_url | append: routes.root_url
+  assign site_type = site.profile.type | default: site.type
+  assign site_description = shop.description | default: site_name
+  assign site_language = request.locale.iso_code | default: 'en'
+  assign page_url = canonical_url | default: site_url
+  assign page_name = entry.title | default: route.title | default: data_list.title | default: page_title
+  assign site_image = 'in1s-logo.svg' | asset_url
+  if settings.favicon != blank
+    assign site_image = settings.favicon | image_url: width: 512
+  endif
+-%}
+
+{%- comment -%}─────────────────────────────────────────
+  TIER 1: WebSite (always present)
+─────────────────────────────────────────{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site_name | json }},
+  "url": {{ site_url | json }},
+  "inLanguage": {{ site_language | json }}
+}
+</script>
+
+{%- comment -%}─────────────────────────────────────────
+  TIER 2: Type-specific identity schema
+─────────────────────────────────────────{%- endcomment -%}
+
+{%- if site_type == 'mobile_app' -%}
+  {%- liquid
+    assign profile   = site.profile
+    assign price_text = profile.price | default: '' | strip
+    assign sign_currency = ''
+    if price_text contains '€'
+      assign sign_currency = 'EUR'
+    elsif price_text contains '£'
+      assign sign_currency = 'GBP'
+    endif
+    assign price_text = price_text | remove: '€' | remove: '£' | remove: '$' | strip
+    assign offer_currency = profile.price_currency | default: sign_currency
+    if sign_currency != blank and offer_currency != sign_currency
+      assign offer_currency = ''
+    endif
+    assign price_rest = price_text | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+    assign price_parts = price_text | split: '.'
+    assign price_numeric = false
+    if price_text != blank and price_rest == ''
+      assign price_numeric = true
+    elsif price_rest == '.' and price_parts.size == 2 and price_parts.first != blank and price_parts.last != blank
+      assign price_numeric = true
+    endif
+    assign has_offer = false
+    if price_numeric and offer_currency != blank
+      assign has_offer = true
+    endif
+    assign app_os = profile.operating_system | default: '' | replace: 'ANDROID', 'Android' | replace: 'MACOS', 'macOS' | replace: 'IOS', 'iOS' | replace: 'WINDOWS', 'Windows' | replace: ',', ', '
+    assign store_text = profile.app_store_url | append: '|' | append: profile.play_store_url | append: '|' | append: profile.huawei_store_url
+    assign store_urls = store_text | split: '|'
+    assign first_store = profile.app_store_url | default: profile.play_store_url | default: profile.huawei_store_url
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": {{ profile.app_name | default: site_name | json }},
+    "url": {{ site_url | json }},
+    "description": {{ site_description | json }},
+    "inLanguage": {{ site_language | json }}
+    {%- if site_image != blank -%}
+    ,"image": {{ site_image | json }}
+    {%- endif -%}
+    {%- if profile.app_category != blank -%}
+    ,"applicationCategory": {{ profile.app_category | json }}
+    {%- endif -%}
+    {%- if app_os != blank -%}
+    ,"operatingSystem": {{ app_os | json }}
+    {%- endif -%}
+    {%- if first_store != blank -%}
+    ,"downloadUrl": {{ first_store | json }}
+    ,"installUrl": {{ first_store | json }}
+    ,"sameAs": [
+      {%- assign store_written = false -%}
+      {%- for store_url in store_urls -%}
+        {%- if store_url != blank -%}
+          {%- if store_written -%},{%- endif -%}
+          {{ store_url | json }}
+          {%- assign store_written = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+    {%- endif -%}
+    {%- if profile.developer_name != blank -%}
+    ,"author": { "@type": "Organization", "name": {{ profile.developer_name | json }} }
+    ,"publisher": { "@type": "Organization", "name": {{ profile.developer_name | json }} }
+    {%- endif -%}
+    {%- if has_offer -%}
+    ,"offers": {
+      "@type": "Offer",
+      "price": {{ price_text | json }},
+      "priceCurrency": {{ offer_currency | json }}
+    }
+    {%- endif -%}
+  }
+  </script>
+
+{%- elsif site_type == 'local_business' or site_type == 'shop' -%}
+  {%- liquid
+    assign profile    = site.profile
+    assign default_biz_type = 'LocalBusiness'
+    if site_type == 'shop'
+      assign default_biz_type = 'Store'
+    endif
+    assign biz_type   = profile.business_type | default: default_biz_type
+    assign has_address = false
+    if profile.street_address != blank or profile.city != blank
+      assign has_address = true
+    endif
+    assign geo_latitude = profile.geo_latitude | append: '' | strip
+    assign geo_longitude = profile.geo_longitude | append: '' | strip
+    assign geo_parts = geo_latitude | append: '|' | append: geo_longitude | split: '|'
+    assign has_geo = false
+    if geo_parts.size == 2 and biz_type != 'OnlineStore'
+      assign has_geo = true
+      for geo_part in geo_parts
+        assign geo_digits = geo_part
+        assign geo_sign = geo_part | slice: 0
+        if geo_sign == '-'
+          assign geo_digits = geo_part | slice: 1, 64
+        endif
+        assign geo_rest = geo_digits | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+        assign geo_halves = geo_digits | split: '.'
+        if geo_digits == blank
+          assign has_geo = false
+        elsif geo_rest == '.'
+          if geo_halves.size != 2 or geo_halves.first == blank or geo_halves.last == blank
+            assign has_geo = false
+          endif
+        elsif geo_rest != ''
+          assign has_geo = false
+        endif
+      endfor
+    endif
+    assign has_hours = false
+    if profile.opening_hours != blank and biz_type != 'OnlineStore'
+      assign hours_array  = profile.opening_hours | newline_to_br | split: '<br />'
+      for spec in hours_array
+        assign spec_clean = spec | strip
+        if spec_clean != blank
+          assign has_hours = true
+        endif
+      endfor
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ biz_type | json }},
+    "name": {{ profile.legal_name | default: site_name | json }},
+    "url": {{ site_url | json }},
+    "description": {{ site_description | json }}
+    {%- if site_image != blank -%}
+    ,"image": {{ site_image | json }}
+    {%- endif -%}
+    {%- if site.phone != blank -%}
+    ,"telephone": {{ site.phone | json }}
+    {%- endif -%}
+    {%- if site.email != blank -%}
+    ,"email": {{ site.email | json }}
+    {%- endif -%}
+    {%- if has_address -%}
+    ,"address": {
+      "@type": "PostalAddress"
+      {%- if profile.street_address != blank -%},"streetAddress": {{ profile.street_address | json }}{%- endif -%}
+      {%- if profile.city != blank -%},"addressLocality": {{ profile.city | json }}{%- endif -%}
+      {%- if profile.region != blank -%},"addressRegion": {{ profile.region | json }}{%- endif -%}
+      {%- if profile.postal_code != blank -%},"postalCode": {{ profile.postal_code | json }}{%- endif -%}
+      {%- if profile.country_code != blank -%},"addressCountry": {{ profile.country_code | json }}{%- endif -%}
+    }
+    {%- endif -%}
+    {%- comment -%}
+      A coordinate is free text, printed only when both are decimal numbers (an optional minus, digits, at most one
+      point with digits on each side): `times` turns any other text into 0, a place off Africa.
+    {%- endcomment -%}
+    {%- if has_geo -%}
+    ,"geo": {
+      "@type": "GeoCoordinates",
+      "latitude": {{ geo_latitude | times: 1.0 }},
+      "longitude": {{ geo_longitude | times: 1.0 }}
+    }
+    {%- endif -%}
+    {%- if has_hours -%}
+    ,"openingHoursSpecification": [
+      {%- assign hours_written = false -%}
+      {%- for spec in hours_array -%}
+        {%- assign spec_clean = spec | strip -%}
+        {%- if spec_clean != blank -%}
+          {%- if hours_written -%},{%- endif -%}
+          { "@type": "OpeningHoursSpecification", "description": {{ spec_clean | json }} }
+          {%- assign hours_written = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+    {%- endif -%}
+    {%- if profile.founding_year != blank -%}
+    ,"foundingDate": {{ profile.founding_year | json }}
+    {%- endif -%}
+    {%- if profile.parent_organization != blank -%}
+    ,"parentOrganization": {
+      "@type": "Organization",
+      "name": {{ profile.parent_organization | json }}
+      {%- if profile.parent_organization_url != blank -%},"url": {{ profile.parent_organization_url | json }}{%- endif -%}
+    }
+    {%- endif -%}
+  }
+  </script>
+
+{%- elsif site_type == 'organization' or site_type == 'ngo' -%}
+  {%- liquid
+    assign profile  = site.profile
+    assign org_type = 'Organization'
+    if site_type == 'ngo'
+      assign org_type = 'NGO'
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ org_type | json }},
+    "name": {{ site_name | json }},
+    "url": {{ site_url | json }},
+    "description": {{ site_description | json }}
+    {%- if profile.legal_name != blank -%}
+    ,"legalName": {{ profile.legal_name | json }}
+    {%- endif -%}
+    {%- if site_image != blank -%}
+    ,"logo": {{ site_image | json }}
+    {%- endif -%}
+    {%- if site.email != blank -%}
+    ,"email": {{ site.email | json }}
+    {%- endif -%}
+    {%- if site.phone != blank -%}
+    ,"telephone": {{ site.phone | json }}
+    {%- endif -%}
+    {%- if profile.founding_year != blank -%}
+    ,"foundingDate": {{ profile.founding_year | json }}
+    {%- endif -%}
+    {%- if profile.parent_organization != blank -%}
+    ,"parentOrganization": {
+      "@type": "Organization",
+      "name": {{ profile.parent_organization | json }}
+      {%- if profile.parent_organization_url != blank -%},"url": {{ profile.parent_organization_url | json }}{%- endif -%}
+    }
+    {%- endif -%}
+    {%- if profile.num_employees != blank -%}
+    ,"numberOfEmployees": {
+      "@type": "QuantitativeValue",
+      "value": {{ profile.num_employees | times: 1 }}
+    }
+    {%- endif -%}
+    {%- if profile.same_as != blank -%}
+    ,"sameAs": {{ profile.same_as | json }}
+    {%- endif -%}
+    {%- if profile.street_address != blank or profile.city != blank -%}
+    ,"address": {
+      "@type": "PostalAddress"
+      {%- if profile.street_address != blank -%},"streetAddress": {{ profile.street_address | json }}{%- endif -%}
+      {%- if profile.city != blank -%},"addressLocality": {{ profile.city | json }}{%- endif -%}
+      {%- if profile.country_code != blank -%},"addressCountry": {{ profile.country_code | json }}{%- endif -%}
+    }
+    {%- endif -%}
+  }
+  </script>
+
+{%- elsif site_type == 'person' or site_type == 'portfolio' -%}
+  {%- assign profile = site.profile -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ profile.full_name | default: site_name | json }},
+    "url": {{ site_url | json }}
+    {%- if profile.job_title != blank or profile.profession != blank -%}
+    ,"jobTitle": {{ profile.job_title | default: profile.profession | json }}
+    {%- endif -%}
+    {%- if profile.description != blank -%}
+    ,"description": {{ profile.description | json }}
+    {%- endif -%}
+    {%- if site.email != blank -%}
+    ,"email": {{ site.email | json }}
+    {%- endif -%}
+    {%- if profile.nationality != blank -%}
+    ,"nationality": {{ profile.nationality | json }}
+    {%- endif -%}
+    {%- if profile.birth_date != blank -%}
+    ,"birthDate": {{ profile.birth_date | json }}
+    {%- endif -%}
+    {%- if profile.same_as != blank -%}
+    ,"sameAs": {{ profile.same_as | json }}
+    {%- endif -%}
+    {%- if profile.city != blank or profile.country_code != blank -%}
+    ,"address": {
+      "@type": "PostalAddress"
+      {%- if profile.city != blank -%},"addressLocality": {{ profile.city | json }}{%- endif -%}
+      {%- if profile.country_code != blank -%},"addressCountry": {{ profile.country_code | json }}{%- endif -%}
+    }
+    {%- endif -%}
+  }
+  </script>
+
+{%- endif -%}
+
+{%- comment -%}─────────────────────────────────────────
+  TIER 3A: the page — BlogPosting on a blog post, WebPage on any other entry or page
+─────────────────────────────────────────{%- endcomment -%}
+
+{%- if template contains 'entry.blog-posts' -%}
+  {%- capture published_time -%}{%- render 'iso-date', date: entry.published_at -%}{%- endcapture -%}
+  {%- capture modified_time -%}{%- render 'iso-date', date: entry.updated_at -%}{%- endcapture -%}
+  {%- liquid
+    assign post_image = page_image | default: site_image
+    if entry.featured_image != blank
+      assign post_image = entry.featured_image | image_url: width: 1200
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ entry.title | default: page_title | truncate: 110 | json }},
+    "description": {{ seo_description | json }},
+    "url": {{ page_url | json }},
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page_url | json }} },
+    "inLanguage": {{ site_language | json }},
+    "datePublished": {{ published_time | json }},
+    "dateModified": {{ modified_time | json }}
+    {%- if post_image != blank -%}
+    ,"image": {{ post_image | json }}
+    {%- endif -%}
+    {%- if entry.author != blank -%}
+    ,"author": { "@type": "Person", "name": {{ entry.author | json }} }
+    {%- else -%}
+    ,"author": { "@type": "Organization", "name": {{ site_name | json }}, "url": {{ site_url | json }} }
+    {%- endif -%}
+    ,"publisher": {
+      "@type": "Organization",
+      "name": {{ site_name | json }},
+      "url": {{ site_url | json }}
+      {%- if site_image != blank -%}
+      ,"logo": { "@type": "ImageObject", "url": {{ site_image | json }} }
+      {%- endif -%}
+    }
+  }
+  </script>
+{%- elsif template contains 'entry.' or template == 'route' or template contains 'route.' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page_name | default: site_name | json }},
+    "description": {{ seo_description | json }},
+    "url": {{ page_url | json }},
+    "inLanguage": {{ site_language | json }},
+    "isPartOf": { "@type": "WebSite", "name": {{ site_name | json }}, "url": {{ site_url | json }} }
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%}─────────────────────────────────────────
+  TIER 3B: BreadcrumbList (every page but the home, the 404 and search); a blog post sits under its blog
+─────────────────────────────────────────{%- endcomment -%}
+
+{%- unless template == 'index' or template == '404' or template == 'search' or template contains 'search.' -%}
+  {%- liquid
+    assign crumb_position = 2
+    assign list_url = ''
+    if template contains 'entry.blog-posts' and data_list.url != blank
+      assign list_url = site_url | append: data_list.url
+      assign crumb_position = 3
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": {{ site_name | json }},
+        "item": {{ home_url | json }}
+      },
+      {%- if list_url != blank -%}
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ data_list.title | json }},
+        "item": {{ list_url | json }}
+      },
+      {%- endif -%}
+      {
+        "@type": "ListItem",
+        "position": {{ crumb_position }},
+        "name": {{ page_name | default: template | json }},
+        "item": {{ page_url | json }}
+      }
+    ]
+  }
+  </script>
+{%- endunless -%}

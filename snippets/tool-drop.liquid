@@ -1,0 +1,19 @@
+{%- comment -%}
+  An image field of the app-link page's "not published yet" form (sections/tool-store-link.liquid): a drop zone that is
+  the label of a real file input (so it opens the picker by click, tap, Enter or Space), and the list the page script
+  fills with a preview and a Remove button per image. `logo` takes one image, `screenshots` several; the page script
+  checks type, size and count before anything is sent. The field's visible name and hint carry the ids
+  `tool-{field}-label` and `tool-{field}-hint`.
+  Usage: render 'tool-drop', field: 'logo', choose: section.settings.logo_choose, drop: section.settings.drop_label
+{%- endcomment -%}
+<div class="tool-drop" data-tool-drop="{{ field }}">
+  <input type="file" id="tool-{{ field }}" class="tool-drop__input" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"{% if field == 'screenshots' %} multiple{% endif %} aria-labelledby="tool-{{ field }}-label tool-{{ field }}-choose" aria-describedby="tool-{{ field }}-hint tool-form-message" data-tool-file="{{ field }}">
+  <label for="tool-{{ field }}" class="tool-drop__zone" data-tool-zone>
+    <svg class="tool-drop__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    <span class="tool-drop__choose" id="tool-{{ field }}-choose">{{ choose | escape }}</span>
+    {%- if drop != blank -%}
+      <span class="tool-drop__or">{{ drop | escape }}</span>
+    {%- endif -%}
+  </label>
+  <ul class="tool-files tool-files--{{ field }}" data-tool-files="{{ field }}" hidden></ul>
+</div>

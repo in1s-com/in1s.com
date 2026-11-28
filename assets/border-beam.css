@@ -1,0 +1,463 @@
+/**
+ * Border Beam, as plain CSS: the glow that travels along an element's border. `border-beam.js` switches it on and off.
+ *
+ * Generated from Border Beam (https://github.com/Jakubantalik/Libraries.dev, packages/border-beam, commit 371b324a) by
+ * `generateBeamCSS()` with the light tuning and the colorful palette, for this theme's two beams:
+ *   tool-start   size md           the tool section while its start screen shows; radius var(--radius-shell)
+ *   tool-result  size pulse-inner  the result's frame when a website is ready;     radius var(--radius-card)
+ * The only edit is the radius: the generator writes pixels, here it reads the theme's radius setting.
+ * To change a beam, regenerate it; do not edit the rules by hand.
+ *
+ * MIT License, Copyright (c) 2026 Jakub Antalik. Permission is hereby granted, free of charge, to any person
+ * obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software
+ * without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute,
+ * sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+ * subject to the following conditions: The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+ */
+
+@property --beam-angle-tool-start {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+@property --beam-opacity-tool-start {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+[data-beam="tool-start"] {
+  position: relative;
+  border-radius: var(--radius-shell, 28px);
+  overflow: hidden;
+}
+
+[data-beam="tool-start"][data-active] {
+  animation:
+    beam-spin-tool-start 1.96s linear infinite,
+    beam-fade-in-tool-start 0.6s ease forwards;
+}
+
+[data-beam="tool-start"][data-fading] {
+  animation:
+    beam-spin-tool-start 1.96s linear infinite,
+    beam-fade-out-tool-start 0.5s ease forwards;
+}
+
+[data-beam="tool-start"][data-active]::after,
+[data-beam="tool-start"][data-fading]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius-shell, 28px) - 1px);
+  padding: 1px;
+  clip-path: inset(0 round var(--radius-shell, 28px));
+  background: conic-gradient(
+        from var(--beam-angle-tool-start),
+        transparent 0%, transparent 54%,
+        rgba(0, 0, 0, 0.08) 57%,
+        rgba(0, 0, 0, 0.2) 60%,
+        rgba(0, 0, 0, 0.4) 63%,
+        rgba(0, 0, 0, 0.55) 66%,
+        rgba(0, 0, 0, 0.4) 69%,
+        rgba(0, 0, 0, 0.2) 72%,
+        rgba(0, 0, 0, 0.08) 75%,
+        transparent 78%, transparent 100%
+      ),radial-gradient(ellipse 70px 40px at 33% -7.4%, rgb(255, 50, 100), transparent),
+    radial-gradient(ellipse 60px 35px at 12% -5%, rgb(40, 140, 255), transparent),
+    radial-gradient(ellipse 40px 70px at 2.1% 68.3%, rgb(50, 200, 80), transparent),
+    radial-gradient(ellipse 20px 35px at 2.1% 68.3%, rgb(30, 185, 170), transparent),
+    radial-gradient(ellipse 180px 32px at 74.4% 100%, rgb(100, 70, 255), transparent),
+    radial-gradient(ellipse 85px 26px at 55% 100%, rgb(40, 140, 255), transparent),
+    radial-gradient(ellipse 74px 32px at 93.9% 0%, rgb(255, 120, 40), transparent),
+    radial-gradient(ellipse 26px 42px at 100% 27.1%, rgb(240, 50, 180), transparent),
+    radial-gradient(ellipse 52px 48px at 100% 27.1%, rgb(180, 40, 240), transparent);
+  -webkit-mask:
+    conic-gradient(
+      from var(--beam-angle-tool-start),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      white 52%, white 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%
+    ),
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask:
+    conic-gradient(
+      from var(--beam-angle-tool-start),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      white 52%, white 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%
+    ),
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: intersect, exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: calc(var(--beam-opacity-tool-start) * 0.12 * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
+  animation: beam-hue-shift-tool-start 12s ease-in-out infinite;
+}
+
+[data-beam="tool-start"][data-active]::before,
+[data-beam="tool-start"][data-fading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-shell, 28px);
+  background: radial-gradient(ellipse 63px 36px at 33% -7.4%, rgba(255, 50, 100, 0.45), transparent),
+    radial-gradient(ellipse 54px 32px at 12% -5%, rgba(40, 140, 255, 0.45), transparent),
+    radial-gradient(ellipse 36px 63px at 2.1% 68.3%, rgba(50, 200, 80, 0.45), transparent),
+    radial-gradient(ellipse 18px 32px at 2.1% 68.3%, rgba(30, 185, 170, 0.45), transparent),
+    radial-gradient(ellipse 162px 29px at 74.4% 100%, rgba(100, 70, 255, 0.45), transparent),
+    radial-gradient(ellipse 77px 23px at 55% 100%, rgba(40, 140, 255, 0.45), transparent),
+    radial-gradient(ellipse 67px 29px at 93.9% 0%, rgba(255, 120, 40, 0.45), transparent),
+    radial-gradient(ellipse 23px 38px at 100% 27.1%, rgba(240, 50, 180, 0.45), transparent),
+    radial-gradient(ellipse 47px 43px at 100% 27.1%, rgba(180, 40, 240, 0.45), transparent);
+  box-shadow: inset 0 0 9px 1px rgba(0, 0, 0, 0.14);
+  -webkit-mask-image:
+    conic-gradient(
+      from var(--beam-angle-tool-start),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      white 52%, white 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%
+    ),
+    linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white),
+    linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white);
+  -webkit-mask-composite: source-in, source-over;
+  mask-image:
+    conic-gradient(
+      from var(--beam-angle-tool-start),
+      transparent 0%, transparent 30%,
+      rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%,
+      white 52%, white 80%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%,
+      transparent 95%, transparent 100%
+    ),
+    linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white),
+    linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white);
+  mask-composite: intersect, add;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(var(--beam-opacity-tool-start) * 0.26 * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  clip-path: inset(0 round var(--radius-shell, 28px));
+  animation: beam-hue-shift-tool-start 12s ease-in-out infinite;
+}
+
+[data-beam="tool-start"] [data-beam-bloom] {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--radius-shell, 28px) - 1px);
+  clip-path: inset(0 round var(--radius-shell, 28px));
+  background: conic-gradient(
+        from var(--beam-angle-tool-start),
+        transparent 0%, transparent 58%,
+        rgba(0, 0, 0, 0.02) 62%,
+        rgba(0, 0, 0, 0.08) 65%,
+        rgba(0, 0, 0, 0.2) 67%,
+        rgba(0, 0, 0, 0.4) 69%,
+        rgba(0, 0, 0, 0.6) 70%,
+        rgba(0, 0, 0, 0.6) 70.5%,
+        rgba(0, 0, 0, 0.4) 71.5%,
+        rgba(0, 0, 0, 0.2) 73%,
+        rgba(0, 0, 0, 0.08) 75%,
+        rgba(0, 0, 0, 0.02) 78%,
+        transparent 82%
+      );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  filter: blur(8px) brightness(1.30) saturate(1.50);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+}
+
+[data-beam="tool-start"][data-active] [data-beam-bloom],
+[data-beam="tool-start"][data-fading] [data-beam-bloom] {
+  display: block;
+  opacity: calc(var(--beam-opacity-tool-start) * 0.34 * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
+}
+
+@keyframes beam-spin-tool-start {
+  to { --beam-angle-tool-start: 360deg; }
+}
+
+@keyframes beam-fade-in-tool-start {
+  to { --beam-opacity-tool-start: 1; }
+}
+
+@keyframes beam-fade-out-tool-start {
+  from { --beam-opacity-tool-start: 1; }
+  to { --beam-opacity-tool-start: 0; }
+}
+
+@keyframes beam-hue-shift-tool-start {
+  0% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - 30deg)) brightness(1.30) saturate(1.50); }
+  50% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + 30deg)) brightness(1.30) saturate(1.50); }
+  100% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - 30deg)) brightness(1.30) saturate(1.50); }
+}
+
+[data-beam="tool-start"][data-paused],
+[data-beam="tool-start"][data-paused]::after,
+[data-beam="tool-start"][data-paused]::before,
+[data-beam="tool-start"][data-paused] [data-beam-bloom] {
+  animation-play-state: paused !important;
+}
+
+
+@property --bw1-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bh1-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bw2-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bh2-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bw3-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bh3-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bgh-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bop-tl-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bop-tr-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bop-bl-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bop-br-tool-result {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --bx1-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --by1-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --bx2-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --by2-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --bx3-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --by3-tool-result {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+@property --beam-opacity-tool-result {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+@property --beam-hue-tool-result {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+[data-beam="tool-result"] {
+  position: relative;
+  border-radius: var(--radius-card, 20px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-beam="tool-result"][data-active] {
+  animation: beam-fade-in-tool-result 0.6s ease forwards;
+}
+
+[data-beam="tool-result"][data-fading] {
+  animation: beam-fade-out-tool-result 0.5s ease forwards;
+}
+
+[data-beam="tool-result"][data-active]::after,
+[data-beam="tool-result"][data-fading]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card, 20px);
+  padding: 1px;
+  clip-path: inset(0 round var(--radius-card, 20px));
+  background: radial-gradient(ellipse calc(70px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(40px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(33% + var(--bx1-tool-result)) calc(-7.4% + var(--by1-tool-result)), rgba(255, 50, 100, var(--bop-tl-tool-result)), transparent),
+    radial-gradient(ellipse calc(60px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(35px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(12% + var(--bx2-tool-result)) calc(-5% + var(--by2-tool-result)), rgba(40, 140, 255, var(--bop-tl-tool-result)), transparent),
+    radial-gradient(ellipse calc(40px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(70px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(2.1% + var(--bx3-tool-result)) calc(68.3% + var(--by3-tool-result)), rgba(50, 200, 80, var(--bop-bl-tool-result)), transparent),
+    radial-gradient(ellipse calc(20px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(35px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(2.1% + var(--bx1-tool-result)) calc(68.3% + var(--by1-tool-result)), rgba(30, 185, 170, var(--bop-bl-tool-result)), transparent),
+    radial-gradient(ellipse calc(180px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(32px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(74.4% + var(--bx2-tool-result)) calc(100% + var(--by2-tool-result)), rgba(100, 70, 255, var(--bop-br-tool-result)), transparent),
+    radial-gradient(ellipse calc(85px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(26px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(55% + var(--bx3-tool-result)) calc(100% + var(--by3-tool-result)), rgba(40, 140, 255, var(--bop-br-tool-result)), transparent),
+    radial-gradient(ellipse calc(74px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(32px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(93.9% + var(--bx1-tool-result)) calc(0% + var(--by1-tool-result)), rgba(255, 120, 40, var(--bop-tr-tool-result)), transparent),
+    radial-gradient(ellipse calc(26px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(42px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(100% + var(--bx2-tool-result)) calc(27.1% + var(--by2-tool-result)), rgba(240, 50, 180, var(--bop-tr-tool-result)), transparent),
+    radial-gradient(ellipse calc(52px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(48px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(100% + var(--bx3-tool-result)) calc(27.1% + var(--by3-tool-result)), rgba(180, 40, 240, var(--bop-tr-tool-result)), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  will-change: opacity, filter;
+  opacity: calc(var(--beam-opacity-tool-result) * 0.32 * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
+  filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-tool-result))) brightness(1.30) saturate(0.75);
+}
+
+[data-beam="tool-result"][data-active]::before,
+[data-beam="tool-result"][data-fading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card, 20px);
+  clip-path: inset(0 round var(--radius-card, 20px));
+  background: radial-gradient(ellipse calc(65px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(35px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(33% + var(--bx1-tool-result)) calc(-7.4% + var(--by1-tool-result)), rgba(255, 50, 100, var(--bop-tl-tool-result)), transparent),
+    radial-gradient(ellipse calc(55px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(30px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(12% + var(--bx2-tool-result)) calc(-5% + var(--by2-tool-result)), rgba(40, 140, 255, var(--bop-tl-tool-result)), transparent),
+    radial-gradient(ellipse calc(35px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(65px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(2.1% + var(--bx3-tool-result)) calc(68.3% + var(--by3-tool-result)), rgba(50, 200, 80, var(--bop-bl-tool-result)), transparent),
+    radial-gradient(ellipse calc(15px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(30px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(2.1% + var(--bx1-tool-result)) calc(68.3% + var(--by1-tool-result)), rgba(30, 185, 170, var(--bop-bl-tool-result)), transparent),
+    radial-gradient(ellipse calc(173px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(28px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(74.4% + var(--bx2-tool-result)) calc(100% + var(--by2-tool-result)), rgba(100, 70, 255, var(--bop-br-tool-result)), transparent),
+    radial-gradient(ellipse calc(80px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(22px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(55% + var(--bx3-tool-result)) calc(100% + var(--by3-tool-result)), rgba(40, 140, 255, var(--bop-br-tool-result)), transparent),
+    radial-gradient(ellipse calc(69px * var(--bw1-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(28px * var(--bh1-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(93.9% + var(--bx1-tool-result)) calc(0% + var(--by1-tool-result)), rgba(255, 120, 40, var(--bop-tr-tool-result)), transparent),
+    radial-gradient(ellipse calc(22px * var(--bw2-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(38px * var(--bh2-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(100% + var(--bx2-tool-result)) calc(27.1% + var(--by2-tool-result)), rgba(240, 50, 180, var(--bop-tr-tool-result)), transparent),
+    radial-gradient(ellipse calc(47px * var(--bw3-tool-result) * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(44px * var(--bh3-tool-result) * var(--bgh-tool-result) * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at calc(100% + var(--bx3-tool-result)) calc(27.1% + var(--by3-tool-result)), rgba(180, 40, 240, var(--bop-tr-tool-result)), transparent),
+    radial-gradient(ellipse 60px 60px at 0% 0%, rgba(0, 0, 0, calc(0.08 * var(--bop-tl-tool-result))), transparent 70%),
+    radial-gradient(ellipse 60px 60px at 100% 0%, rgba(0, 0, 0, calc(0.08 * var(--bop-tr-tool-result))), transparent 70%),
+    radial-gradient(ellipse 60px 60px at 0% 100%, rgba(0, 0, 0, calc(0.08 * var(--bop-bl-tool-result))), transparent 70%),
+    radial-gradient(ellipse 60px 60px at 100% 100%, rgba(0, 0, 0, calc(0.08 * var(--bop-br-tool-result))), transparent 70%);
+  -webkit-mask-image:
+    linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white),
+    linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white);
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white),
+    linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white);
+  mask-composite: add;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity, filter;
+  opacity: calc(var(--beam-opacity-tool-result) * 0.40 * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-tool-result))) brightness(1.30) saturate(0.75);
+}
+
+[data-beam="tool-result"] [data-beam-bloom] {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card, 20px);
+  clip-path: inset(0 round var(--radius-card, 20px));
+  background: radial-gradient(ellipse calc(84px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(48px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 33% -7.4%, rgba(255, 50, 100, 0.775), transparent),
+    radial-gradient(ellipse calc(72px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(42px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 12% -5%, rgba(40, 140, 255, 0.775), transparent),
+    radial-gradient(ellipse calc(48px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(84px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 2.1% 68.3%, rgba(50, 200, 80, 0.775), transparent),
+    radial-gradient(ellipse calc(216px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(38px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 74.4% 100%, rgba(100, 70, 255, 0.775), transparent),
+    radial-gradient(ellipse calc(102px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(31px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 55% 100%, rgba(40, 140, 255, 0.775), transparent),
+    radial-gradient(ellipse calc(89px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(38px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 93.9% 0%, rgba(255, 120, 40, 0.775), transparent),
+    radial-gradient(ellipse calc(62px * var(--pulse-glow-sx, 1) * var(--pulse-glow-boost, 1)) calc(58px * var(--pulse-glow-sy, 1) * var(--pulse-glow-boost, 1)) at 100% 27.1%, rgba(180, 40, 240, 0.775), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  will-change: opacity;
+  opacity: 0;
+}
+
+[data-beam="tool-result"][data-active] [data-beam-bloom],
+[data-beam="tool-result"][data-fading] [data-beam-bloom] {
+  display: block;
+  opacity: calc(var(--beam-opacity-tool-result) * 0.80 * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
+  filter: blur(8px) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-tool-result))) brightness(1.30) saturate(0.75);
+}
+
+@keyframes beam-fade-in-tool-result { to { --beam-opacity-tool-result: 1; } }
+@keyframes beam-fade-out-tool-result { from { --beam-opacity-tool-result: 1; } to { --beam-opacity-tool-result: 0; } }
+
+[data-beam="tool-result"][data-paused],
+[data-beam="tool-result"][data-paused]::after,
+[data-beam="tool-result"][data-paused]::before,
+[data-beam="tool-result"][data-paused] [data-beam-bloom] {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-beam="tool-result"][data-active],
+  [data-beam="tool-result"][data-fading],
+  [data-beam="tool-result"][data-active]::after,
+  [data-beam="tool-result"][data-fading]::after,
+  [data-beam="tool-result"][data-active]::before,
+  [data-beam="tool-result"][data-fading]::before,
+  [data-beam="tool-result"][data-active] [data-beam-bloom],
+  [data-beam="tool-result"][data-fading] [data-beam-bloom] {
+    animation: none !important;
+  }
+}

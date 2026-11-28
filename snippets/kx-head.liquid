@@ -1,0 +1,15 @@
+{%- comment -%}
+  The large head of a kinetic band: a small line, a headline whose second line is drawn as an outline, and a sentence.
+  Each part hides when empty. The setting ids are the calling section's, so the editor's click-to-edit reaches them.
+  Usage: render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading,
+         heading_outline: section.settings.heading_outline, text: section.settings.text, tag: 'h2'
+{%- endcomment -%}
+{%- assign kx_tag = tag | default: 'h2' -%}
+{%- if eyebrow != blank -%}<p class="kx-eyebrow" data-setting-id="eyebrow" data-setting-type="text">{{ eyebrow | escape }}</p>{%- endif -%}
+{%- if heading != blank or heading_outline != blank -%}
+  <{{ kx_tag }} class="kx-title">
+    {%- if heading != blank -%}<span class="kx-title__line" data-setting-id="heading" data-setting-type="text">{{ heading | escape }}</span>{%- endif -%}
+    {%- if heading_outline != blank -%}<span class="kx-title__line kx-outline" data-setting-id="heading_outline" data-setting-type="text">{{ heading_outline | escape }}</span>{%- endif -%}
+  </{{ kx_tag }}>
+{%- endif -%}
+{%- if text != blank -%}<p class="kx-lead" data-setting-id="text" data-setting-type="textarea">{{ text | escape }}</p>{%- endif -%}

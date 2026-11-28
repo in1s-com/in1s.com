@@ -1,0 +1,10 @@
+{%- comment -%}
+  One choice of the app-link tool's form (sections/tool-store-link.liquid) as a pill with its own box: a feature to
+  include, or a platform. The input fills the pill, so the whole pill is the hit target and the box only shows the state.
+  Usage: render 'tool-chip', name: 'wanted', value: 'blog', label: 'Blog', checked: true, attributes: block.in1s_attributes
+{%- endcomment -%}
+<label class="tool-chip" {{ attributes }}>
+  <input type="checkbox" name="{{ name | escape }}" value="{{ value | escape }}"{% if checked %} checked{% endif %} class="tool-chip__input">
+  <span class="tool-chip__box" aria-hidden="true"></span>
+  <span class="tool-chip__text">{{ label | escape }}</span>
+</label>

@@ -1,0 +1,73 @@
+<div class="block block-group" style="justify-content: {{ block.settings.justify }}; gap: {{ block.settings.gap }}px;" {{ block.in1s_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.group.name",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3\" y=\"7\" width=\"8\" height=\"10\" rx=\"1\"/><rect x=\"13\" y=\"7\" width=\"8\" height=\"10\" rx=\"1\"/></svg>",
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "justify",
+      "default": "flex-start",
+      "label": "t:blocks.group.settings.justify.label",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:blocks.group.settings.justify.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:blocks.group.settings.justify.options__2.label"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:blocks.group.settings.justify.options__3.label"
+        },
+        {
+          "value": "space-between",
+          "label": "t:blocks.group.settings.justify.options__4.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 12,
+      "label": "t:blocks.group.settings.gap.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Row",
+      "category": "Layout",
+      "blocks": [
+        {
+          "type": "button",
+          "settings": {
+            "label": "Learn more"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Contact",
+            "style": "outline"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,558 @@
+<section class="section tool color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-tool-store-link data-api-base="{{ section.settings.api_base | escape }}" data-site-key="{{ section.settings.turnstile_site_key | escape }}" data-action="tool-store-link" data-action-new="tool-app-details">
+  {{ 'tool-store-link.css' | asset_url | stylesheet_tag }}
+  {{ 'border-beam.css' | asset_url | stylesheet_tag }}
+
+  {%- comment -%}
+    Start: two tabs, "I have a store link" and "My app isn't published yet" (`?mode=new`), each with its own fields and
+    features; the ownership tick, the security check and Build are shared. The page script shows the tab the address
+    names, and keeps it in step; the server renders the same tab first, so a linked `?mode=new` shows no other tab first.
+  {%- endcomment -%}
+  {%- assign tool_mode = 'link' -%}
+  {%- if request.query.mode == 'new' -%}
+    {%- assign tool_mode = 'new' -%}
+  {%- endif -%}
+  <div class="tool__screen tool__screen--narrow" data-tool-screen="start">
+    <div class="tool__head">
+      <h1 class="tool__title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="tool__lead" data-tool-mode-only="link" data-setting-id="text" data-setting-type="textarea"{% if tool_mode != 'link' %} hidden{% endif %}>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.new_text != blank -%}
+        <p class="tool__lead" data-tool-mode-only="new" data-setting-id="new_text" data-setting-type="textarea"{% if tool_mode != 'new' %} hidden{% endif %}>{{ section.settings.new_text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="tool-tabs" role="tablist" aria-label="{{ section.settings.tabs_label | escape }}" data-tool-tabs>
+      <button type="button" class="tool-tabs__tab" role="tab" id="tool-tab-link" aria-controls="tool-panel-link" aria-selected="{% if tool_mode == 'link' %}true{% else %}false{% endif %}"{% if tool_mode != 'link' %} tabindex="-1"{% endif %} data-tool-tab="link" data-setting-id="tab_link_label" data-setting-type="text">{{ section.settings.tab_link_label | escape }}</button>
+      <button type="button" class="tool-tabs__tab" role="tab" id="tool-tab-new" aria-controls="tool-panel-new" aria-selected="{% if tool_mode == 'new' %}true{% else %}false{% endif %}"{% if tool_mode != 'new' %} tabindex="-1"{% endif %} data-tool-tab="new" data-setting-id="tab_new_label" data-setting-type="text">{{ section.settings.tab_new_label | escape }}</button>
+    </div>
+
+    <form class="tool__form" data-tool-form novalidate>
+      <div class="tool__panel" role="tabpanel" id="tool-panel-link" aria-labelledby="tool-tab-link" data-tool-panel="link"{% if tool_mode != 'link' %} hidden{% endif %}>
+        <div class="tool__field">
+          <label class="tool__label" for="tool-links" data-setting-id="link_label" data-setting-type="text">{{ section.settings.link_label | escape }}</label>
+          <p class="tool__hint" id="tool-links-hint" data-setting-id="link_hint" data-setting-type="text">{{ section.settings.link_hint | escape }}</p>
+          <textarea id="tool-links" name="links" class="tool__input" rows="2" required aria-describedby="tool-links-hint tool-form-message" placeholder="{{ section.settings.link_placeholder | escape }}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" data-tool-links></textarea>
+        </div>
+        {%- render 'tool-features', blocks: section.blocks, tool: 'store-link', legend: section.settings.features_label -%}
+      </div>
+
+      <div class="tool__panel" role="tabpanel" id="tool-panel-new" aria-labelledby="tool-tab-new" data-tool-panel="new"{% if tool_mode != 'new' %} hidden{% endif %}>
+        <div class="tool__field">
+          <label class="tool__label" for="tool-name" data-setting-id="name_label" data-setting-type="text">{{ section.settings.name_label | escape }}</label>
+          <input type="text" id="tool-name" name="name" class="tool__input tool__input--line" required aria-describedby="tool-form-message" placeholder="{{ section.settings.name_placeholder | escape }}" autocomplete="off" data-tool-name>
+        </div>
+
+        <div class="tool__field">
+          <label class="tool__label" for="tool-description" data-setting-id="description_label" data-setting-type="text">{{ section.settings.description_label | escape }}</label>
+          <p class="tool__hint" id="tool-description-hint" data-setting-id="description_hint" data-setting-type="text">{{ section.settings.description_hint | escape }}</p>
+          <textarea id="tool-description" name="description" class="tool__input" rows="4" required aria-describedby="tool-description-hint tool-description-count tool-form-message" placeholder="{{ section.settings.description_placeholder | escape }}" data-tool-description></textarea>
+          <p class="tool__count" id="tool-description-count" data-tool-count></p>
+        </div>
+
+        <div class="tool__field">
+          <span class="tool__label" id="tool-logo-label" data-setting-id="logo_label" data-setting-type="text">{{ section.settings.logo_label | escape }}</span>
+          <p class="tool__hint" id="tool-logo-hint" data-setting-id="logo_hint" data-setting-type="text">{{ section.settings.logo_hint | escape }}</p>
+          {%- render 'tool-drop', field: 'logo', choose: section.settings.logo_choose, drop: section.settings.drop_label -%}
+        </div>
+
+        <div class="tool__field">
+          <span class="tool__label" id="tool-screenshots-label" data-setting-id="screenshots_label" data-setting-type="text">{{ section.settings.screenshots_label | escape }}</span>
+          <p class="tool__hint" id="tool-screenshots-hint" data-setting-id="screenshots_hint" data-setting-type="text">{{ section.settings.screenshots_hint | escape }}</p>
+          {%- render 'tool-drop', field: 'screenshots', choose: section.settings.screenshots_choose, drop: section.settings.drop_label -%}
+        </div>
+
+        <fieldset class="tool__features" tabindex="-1" data-tool-platforms>
+          <legend class="tool__label" data-setting-id="platforms_label" data-setting-type="text">{{ section.settings.platforms_label | escape }}</legend>
+          <div class="tool__chips">
+            {%- render 'tool-chip', name: 'platforms', value: 'ios', label: section.settings.platform_ios, checked: false -%}
+            {%- render 'tool-chip', name: 'platforms', value: 'android', label: section.settings.platform_android, checked: false -%}
+          </div>
+        </fieldset>
+
+        {%- render 'tool-features', blocks: section.blocks, tool: 'app-details', legend: section.settings.features_label -%}
+      </div>
+
+      <div class="tool__consent">
+        <input type="checkbox" id="tool-ownership" name="ownership" class="tool__check" required aria-describedby="tool-form-message">
+        <label for="tool-ownership"><span data-tool-mode-only="link"{% if tool_mode != 'link' %} hidden{% endif %} data-setting-id="ownership_label" data-setting-type="text">{{ section.settings.ownership_label | escape }}</span><span data-tool-mode-only="new"{% if tool_mode != 'new' %} hidden{% endif %} data-setting-id="new_ownership_label" data-setting-type="text">{{ section.settings.new_ownership_label | escape }}</span></label>
+      </div>
+
+      <div class="tool__bot" data-tool-bot></div>
+
+      <div class="tool__message" id="tool-form-message" data-tool-form-message><p class="tool__message-text" role="alert" data-tool-form-error></p><p class="tool__message-meta" data-tool-form-meta></p></div>
+
+      <div class="tool-upload" data-tool-upload hidden>
+        <div class="tool-upload__track" role="progressbar" aria-labelledby="tool-upload-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tool-upload-bar><span class="tool-upload__fill"></span></div>
+        <p class="tool-upload__text" id="tool-upload-text" data-tool-upload-text></p>
+      </div>
+
+      <p class="visually-hidden" aria-live="polite" data-tool-live></p>
+
+      <button type="submit" class="btn btn--primary btn--large tool__build" data-tool-build>
+        <span class="tool__spinner" aria-hidden="true"></span>
+        <span data-tool-build-text data-setting-id="build_label" data-setting-type="text">{{ section.settings.build_label | escape }}</span>
+      </button>
+      <p class="tool__wait" data-tool-wait aria-live="polite"></p>
+    </form>
+  </div>
+
+  {%- comment -%} Live progress: the app as soon as it is found, the checklist, the time so far. Both tabs share it. {%- endcomment -%}
+  <div class="tool__screen tool__screen--narrow" data-tool-screen="progress" hidden>
+    <div class="tool__head">
+      <div class="tool-app" data-tool-app hidden>
+        <img class="tool-app__icon" data-tool-app-icon alt="" width="56" height="56" referrerpolicy="no-referrer" hidden>
+        <span class="tool-app__name" data-tool-app-name></span>
+      </div>
+      <h2 class="tool__title tool__title--md" tabindex="-1" data-tool-focus data-setting-id="progress_heading" data-setting-type="text">{{ section.settings.progress_heading | escape }}</h2>
+      {%- if section.settings.progress_text != blank -%}
+        <p class="tool__lead" data-setting-id="progress_text" data-setting-type="textarea">{{ section.settings.progress_text | escape }}</p>
+      {%- endif -%}
+    </div>
+    <ol class="tool-steps" data-tool-steps aria-live="polite" aria-label="{{ section.settings.steps_label | escape }}"></ol>
+    <p class="tool__meta">
+      <span data-tool-elapsed></span>
+      <span class="tool__reconnecting" data-tool-reconnecting hidden data-setting-id="reconnecting" data-setting-type="text">{{ section.settings.reconnecting | escape }}</span>
+    </p>
+    <p class="tool__leave"><button type="button" class="tool__quiet" data-tool-restart data-setting-id="restart_label" data-setting-type="text">{{ section.settings.restart_label | escape }}</button></p>
+  </div>
+
+  {%- comment -%} Result: the generated site in a frame, with the Keep bar. {%- endcomment -%}
+  <div class="tool__screen tool__screen--wide" data-tool-screen="result" hidden>
+    <div class="tool__head tool__head--result">
+      <div class="tool-app" data-tool-app hidden>
+        <img class="tool-app__icon" data-tool-app-icon alt="" width="56" height="56" referrerpolicy="no-referrer" hidden>
+        <span class="tool-app__name" data-tool-app-name></span>
+      </div>
+      <h2 class="tool__title tool__title--md" tabindex="-1" data-tool-focus data-setting-id="result_heading" data-setting-type="text">{{ section.settings.result_heading | escape }}</h2>
+      {%- if section.settings.result_text != blank -%}
+        <p class="tool__lead" data-setting-id="result_text" data-setting-type="textarea">{{ section.settings.result_text | escape }}</p>
+      {%- endif -%}
+      <p class="tool__meta" data-tool-expires hidden></p>
+    </div>
+    <div class="tool-bar">
+      <div class="tool-bar__toggle" role="group" aria-label="{{ section.settings.view_label | escape }}">
+        <button type="button" class="tool-bar__view" aria-pressed="false" data-tool-view="phone" data-setting-id="phone_label" data-setting-type="text">{{ section.settings.phone_label | escape }}</button>
+        <button type="button" class="tool-bar__view" aria-pressed="true" data-tool-view="desktop" data-setting-id="desktop_label" data-setting-type="text">{{ section.settings.desktop_label | escape }}</button>
+      </div>
+      <div class="tool-bar__actions">
+        <button type="button" class="btn btn--outline tool-bar__restart" data-tool-restart data-setting-id="restart_label" data-setting-type="text">{{ section.settings.restart_label | escape }}</button>
+        <a class="btn btn--outline" data-tool-open target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-setting-id="open_label" data-setting-type="text">{{ section.settings.open_label | escape }}</a>
+        <div class="tool-bar__keep">
+          <a class="btn btn--accent" data-tool-keep target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"{% if section.settings.keep_note != blank %} aria-describedby="tool-keep-note-{{ section.id }}"{% endif %} data-setting-id="keep_label" data-setting-type="text">{{ section.settings.keep_label | escape }}</a>
+          {%- if section.settings.keep_note != blank -%}
+            <p class="tool-bar__note" id="tool-keep-note-{{ section.id }}" data-setting-id="keep_note" data-setting-type="text">{{ section.settings.keep_note | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    <div class="tool-frame" data-tool-frame-wrap data-view="desktop">
+      <iframe class="tool-frame__iframe" data-tool-frame title="{{ section.settings.frame_title | escape }}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+  </div>
+
+  {%- comment -%} A stop: a failed build, an expired or kept result. The words come from the settings below. {%- endcomment -%}
+  <div class="tool__screen tool__screen--narrow" data-tool-screen="stop" hidden>
+    <div class="tool__head">
+      <div class="tool-app" data-tool-app hidden>
+        <img class="tool-app__icon" data-tool-app-icon alt="" width="56" height="56" referrerpolicy="no-referrer" hidden>
+        <span class="tool-app__name" data-tool-app-name></span>
+      </div>
+      <h2 class="tool__title tool__title--md" tabindex="-1" data-tool-focus data-tool-stop-heading></h2>
+      <p class="tool__lead" data-tool-stop-text></p>
+      <p class="tool__meta" data-tool-stop-meta hidden></p>
+    </div>
+    <ul class="tool-picks" data-tool-picks hidden></ul>
+    <div class="tool__actions">
+      <button type="button" class="btn btn--primary btn--large" data-tool-retry hidden data-setting-id="retry_label" data-setting-type="text">{{ section.settings.retry_label | escape }}</button>
+      <button type="button" class="btn btn--outline btn--large" data-tool-restart data-setting-id="restart_label" data-setting-type="text">{{ section.settings.restart_label | escape }}</button>
+    </div>
+  </div>
+
+  <script type="application/json" data-tool-text>
+    {
+      "starting": {{ section.settings.starting_label | json }},
+      "bot_waiting": {{ section.settings.bot_waiting | json }},
+      "bot_unavailable": {{ section.settings.bot_unavailable | json }},
+      "missing_link": {{ section.settings.missing_link | json }},
+      "bad_link": {{ section.settings.bad_link | json }},
+      "too_many_links": {{ section.settings.too_many_links | json }},
+      "same_store": {{ section.settings.same_store | json }},
+      "ownership_missing": {{ section.settings.ownership_missing | json }},
+      "field_link_unreadable": {{ section.settings.field_link_unreadable | json }},
+      "field_link_too_long": {{ section.settings.field_link_too_long | json }},
+      "store_google_play": {{ section.settings.store_google_play | json }},
+      "store_app_store": {{ section.settings.store_app_store | json }},
+      "count_label": {{ section.settings.count_label | json }},
+      "count_short_label": {{ section.settings.count_short_label | json }},
+      "remove_label": {{ section.settings.remove_label | json }},
+      "uploading": {{ section.settings.uploading | json }},
+      "checking_images": {{ section.settings.checking_images | json }},
+      "name_missing": {{ section.settings.name_missing | json }},
+      "name_too_long": {{ section.settings.name_too_long | json }},
+      "description_missing": {{ section.settings.description_missing | json }},
+      "description_too_short": {{ section.settings.description_too_short | json }},
+      "description_too_long": {{ section.settings.description_too_long | json }},
+      "error_logo_missing": {{ section.settings.error_logo_missing | json }},
+      "error_file_type": {{ section.settings.error_file_type | json }},
+      "error_file_too_large": {{ section.settings.error_file_too_large | json }},
+      "error_file_pixels": {{ section.settings.error_file_pixels | json }},
+      "error_file_unreadable": {{ section.settings.error_file_unreadable | json }},
+      "error_files_total": {{ section.settings.error_files_total | json }},
+      "error_too_many_files": {{ section.settings.error_too_many_files | json }},
+      "file_logo": {{ section.settings.file_logo | json }},
+      "file_screenshot": {{ section.settings.file_screenshot | json }},
+      "file_any": {{ section.settings.file_any | json }},
+      "elapsed": {{ section.settings.elapsed | json }},
+      "step_find_app": {{ section.settings.step_find_app | json }},
+      "step_gather": {{ section.settings.step_gather | json }},
+      "step_check_files": {{ section.settings.step_check_files | json }},
+      "step_read": {{ section.settings.step_read | json }},
+      "step_design": {{ section.settings.step_design | json }},
+      "step_writing": {{ section.settings.step_writing | json }},
+      "step_building": {{ section.settings.step_building | json }},
+      "step_checking": {{ section.settings.step_checking | json }},
+      "step_other": {{ section.settings.step_other | json }},
+      "state_waiting": {{ section.settings.state_waiting | json }},
+      "state_running": {{ section.settings.state_running | json }},
+      "state_done": {{ section.settings.state_done | json }},
+      "state_failed": {{ section.settings.state_failed | json }},
+      "expires_hours": {{ section.settings.expires_hours | json }},
+      "expires_hour": {{ section.settings.expires_hour | json }},
+      "expires_minutes": {{ section.settings.expires_minutes | json }},
+      "expires_minute": {{ section.settings.expires_minute | json }},
+      "stop_heading": {{ section.settings.stop_heading | json }},
+      "claimed_heading": {{ section.settings.claimed_heading | json }},
+      "claimed_text": {{ section.settings.claimed_text | json }},
+      "expired_heading": {{ section.settings.expired_heading | json }},
+      "expired_text": {{ section.settings.expired_text | json }},
+      "links_unavailable": {{ section.settings.links_unavailable | json }},
+      "try_returned": {{ section.settings.try_returned | json }},
+      "resets_at": {{ section.settings.resets_at | json }},
+      "retry_in": {{ section.settings.retry_in | json }},
+      "pick_label": {{ section.settings.pick_label | json }},
+      "fail_not_found": {{ section.settings.fail_not_found | json }},
+      "fail_store_unreadable": {{ section.settings.fail_store_unreadable | json }},
+      "fail_store_blocked": {{ section.settings.fail_store_blocked | json }},
+      "fail_different_apps": {{ section.settings.fail_different_apps | json }},
+      "fail_timed_out": {{ section.settings.fail_timed_out | json }},
+      "fail_busy": {{ section.settings.fail_busy | json }},
+      "fail_generation_failed": {{ section.settings.fail_generation_failed | json }},
+      "fail_refused": {{ section.settings.fail_refused | json }},
+      "fail_lost": {{ section.settings.fail_lost | json }},
+      "error_bad_request": {{ section.settings.error_bad_request | json }},
+      "error_invalid_input": {{ section.settings.error_invalid_input | json }},
+      "error_unknown_tool": {{ section.settings.error_unknown_tool | json }},
+      "error_forbidden_origin": {{ section.settings.error_forbidden_origin | json }},
+      "error_bot_check_failed": {{ section.settings.error_bot_check_failed | json }},
+      "error_not_found": {{ section.settings.error_not_found | json }},
+      "error_too_large": {{ section.settings.error_too_large | json }},
+      "error_unsupported_media_type": {{ section.settings.error_unsupported_media_type | json }},
+      "error_rate_limited": {{ section.settings.error_rate_limited | json }},
+      "error_limit_reached": {{ section.settings.error_limit_reached | json }},
+      "error_too_many_attempts": {{ section.settings.error_too_many_attempts | json }},
+      "error_internal": {{ section.settings.error_internal | json }},
+      "error_busy": {{ section.settings.error_busy | json }},
+      "error_busy_today": {{ section.settings.error_busy_today | json }},
+      "error_unavailable": {{ section.settings.error_unavailable | json }},
+      "error_bot_check_unavailable": {{ section.settings.error_bot_check_unavailable | json }},
+      "error_network": {{ section.settings.error_network | json }},
+      "error_generic": {{ section.settings.error_generic | json }}
+    }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+  <script src="{{ 'border-beam.js' | asset_url }}" defer></script>
+  <script src="{{ 'thinking-orbs.js' | asset_url }}" defer></script>
+  <script src="{{ 'tool-store-link.js' | asset_url }}" defer></script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.tool-store-link.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "limit": 1,
+  "max_blocks": 12,
+  "enabled_on": {
+    "templates": [
+      "entry",
+      "route"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.service"
+    },
+    {
+      "type": "text",
+      "id": "api_base",
+      "default": "https://tools.in1s.com",
+      "label": "t:sections.tool-store-link.settings.api_base.label",
+      "info": "t:sections.tool-store-link.settings.api_base.info"
+    },
+    {
+      "type": "text",
+      "id": "turnstile_site_key",
+      "default": "0x4AAAAAAGA4xP9Epd3_lTf9",
+      "label": "t:sections.tool-store-link.settings.turnstile_site_key.label",
+      "info": "t:sections.tool-store-link.settings.turnstile_site_key.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.start"
+    },
+    { "type": "text", "id": "heading", "default": "Turn your app into a website", "label": "t:sections.tool-store-link.settings.heading.label" },
+    { "type": "textarea", "id": "text", "default": "Paste your app's Google Play or App Store link. We read the store listing and build a website for your app in a few minutes. Look at it first, and keep it only if you like it.", "label": "t:sections.tool-store-link.settings.text.label" },
+    { "type": "textarea", "id": "new_text", "default": "No store page yet? Tell us your app's name and what it does, and add its logo. We build a website for your launch, with a sign-up for people who want to hear when it is out.", "label": "t:sections.tool-store-link.settings.new_text.label", "info": "t:sections.tool-store-link.settings.new_text.info" },
+    { "type": "text", "id": "tabs_label", "default": "How to start", "label": "t:sections.tool-store-link.settings.tabs_label.label", "info": "t:sections.tool-store-link.settings.tabs_label.info" },
+    { "type": "text", "id": "tab_link_label", "default": "I have a store link", "label": "t:sections.tool-store-link.settings.tab_link_label.label" },
+    { "type": "text", "id": "tab_new_label", "default": "My app isn't published yet", "label": "t:sections.tool-store-link.settings.tab_new_label.label" },
+    { "type": "text", "id": "link_label", "default": "Your app's store link", "label": "t:sections.tool-store-link.settings.link_label.label" },
+    { "type": "text", "id": "link_hint", "default": "Google Play or App Store. If your app is on both, paste both links, one per line.", "label": "t:sections.tool-store-link.settings.link_hint.label" },
+    { "type": "text", "id": "link_placeholder", "default": "https://play.google.com/store/apps/details?id=…", "label": "t:sections.tool-store-link.settings.link_placeholder.label" },
+    { "type": "text", "id": "features_label", "default": "Include on the website", "label": "t:sections.tool-store-link.settings.features_label.label" },
+    { "type": "text", "id": "ownership_label", "default": "I own this app, or I have permission to use its store listing.", "label": "t:sections.tool-store-link.settings.ownership_label.label" },
+    { "type": "text", "id": "new_ownership_label", "default": "I own this app, and I may use its name, logo and screenshots.", "label": "t:sections.tool-store-link.settings.new_ownership_label.label" },
+    { "type": "text", "id": "build_label", "default": "Build my website", "label": "t:sections.tool-store-link.settings.build_label.label" },
+    { "type": "text", "id": "starting_label", "default": "Starting…", "label": "t:sections.tool-store-link.settings.starting_label.label" },
+    { "type": "text", "id": "bot_waiting", "default": "Finish the security check above, and the build starts by itself.", "label": "t:sections.tool-store-link.settings.bot_waiting.label" },
+    { "type": "text", "id": "bot_unavailable", "default": "The security check did not load. Check your connection, turn off any blocker for this page, then reload it.", "label": "t:sections.tool-store-link.settings.bot_unavailable.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.checks"
+    },
+    { "type": "text", "id": "missing_link", "default": "Paste your app's Google Play or App Store link.", "label": "t:sections.tool-store-link.settings.missing_link.label" },
+    { "type": "text", "id": "bad_link", "default": "That is not a Google Play or App Store link. Open your app's page in the store and copy its address.", "label": "t:sections.tool-store-link.settings.bad_link.label" },
+    { "type": "text", "id": "too_many_links", "default": "Paste at most two links: one from Google Play and one from the App Store.", "label": "t:sections.tool-store-link.settings.too_many_links.label" },
+    { "type": "text", "id": "same_store", "default": "Both links are from the same store. Paste one link per store.", "label": "t:sections.tool-store-link.settings.same_store.label" },
+    { "type": "text", "id": "ownership_missing", "default": "Tick the box to confirm you may use this app's store listing.", "label": "t:sections.tool-store-link.settings.ownership_missing.label" },
+    { "type": "text", "id": "field_link_unreadable", "default": "The {store} link does not open an app's page. Copy the address of your app's page in the store.", "label": "t:sections.tool-store-link.settings.field_link_unreadable.label", "info": "t:sections.tool-store-link.settings.field_link_unreadable.info" },
+    { "type": "text", "id": "field_link_too_long", "default": "The {store} link is too long. Copy the address of your app's page in the store.", "label": "t:sections.tool-store-link.settings.field_link_too_long.label", "info": "t:sections.tool-store-link.settings.field_link_unreadable.info" },
+    { "type": "text", "id": "store_google_play", "default": "Google Play", "label": "t:sections.tool-store-link.settings.store_google_play.label" },
+    { "type": "text", "id": "store_app_store", "default": "App Store", "label": "t:sections.tool-store-link.settings.store_app_store.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.new_form"
+    },
+    { "type": "text", "id": "name_label", "default": "App name", "label": "t:sections.tool-store-link.settings.name_label.label" },
+    { "type": "text", "id": "name_placeholder", "default": "Pocket Planner", "label": "t:sections.tool-store-link.settings.name_placeholder.label" },
+    { "type": "text", "id": "description_label", "default": "What does your app do?", "label": "t:sections.tool-store-link.settings.description_label.label" },
+    { "type": "text", "id": "description_hint", "default": "A few sentences in your own words: who it is for and what it helps them do.", "label": "t:sections.tool-store-link.settings.description_hint.label" },
+    { "type": "text", "id": "description_placeholder", "default": "Pocket Planner helps busy parents plan the week's meals in five minutes and turns the plan into a shopping list.", "label": "t:sections.tool-store-link.settings.description_placeholder.label" },
+    { "type": "text", "id": "count_label", "default": "{count} / {max}", "label": "t:sections.tool-store-link.settings.count_label.label", "info": "t:sections.tool-store-link.settings.count_label.info" },
+    { "type": "text", "id": "count_short_label", "default": "{count} / {max} · at least {min}", "label": "t:sections.tool-store-link.settings.count_short_label.label", "info": "t:sections.tool-store-link.settings.count_label.info" },
+    { "type": "text", "id": "logo_label", "default": "Logo", "label": "t:sections.tool-store-link.settings.logo_label.label" },
+    { "type": "text", "id": "logo_hint", "default": "Your app icon or logo. PNG, JPEG or WebP, up to 8 MB. A square image works best.", "label": "t:sections.tool-store-link.settings.logo_hint.label" },
+    { "type": "text", "id": "logo_choose", "default": "Choose your logo", "label": "t:sections.tool-store-link.settings.logo_choose.label" },
+    { "type": "text", "id": "screenshots_label", "default": "Screenshots (optional)", "label": "t:sections.tool-store-link.settings.screenshots_label.label" },
+    { "type": "text", "id": "screenshots_hint", "default": "Up to 6 pictures of your app's screens, shown on the website in this order. PNG, JPEG or WebP, up to 8 MB each.", "label": "t:sections.tool-store-link.settings.screenshots_hint.label" },
+    { "type": "text", "id": "screenshots_choose", "default": "Choose screenshots", "label": "t:sections.tool-store-link.settings.screenshots_choose.label" },
+    { "type": "text", "id": "drop_label", "default": "or drag and drop", "label": "t:sections.tool-store-link.settings.drop_label.label", "info": "t:sections.tool-store-link.settings.drop_label.info" },
+    { "type": "text", "id": "remove_label", "default": "Remove", "label": "t:sections.tool-store-link.settings.remove_label.label", "info": "t:sections.tool-store-link.settings.remove_label.info" },
+    { "type": "text", "id": "platforms_label", "default": "Where it will be available (optional)", "label": "t:sections.tool-store-link.settings.platforms_label.label" },
+    { "type": "text", "id": "platform_ios", "default": "iPhone", "label": "t:sections.tool-store-link.settings.platform_ios.label" },
+    { "type": "text", "id": "platform_android", "default": "Android", "label": "t:sections.tool-store-link.settings.platform_android.label" },
+    { "type": "text", "id": "checking_images", "default": "Checking your images… the build starts by itself.", "label": "t:sections.tool-store-link.settings.checking_images.label" },
+    { "type": "text", "id": "uploading", "default": "Sending your images… {percent}%", "label": "t:sections.tool-store-link.settings.uploading.label", "info": "t:sections.tool-store-link.settings.uploading.info" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.new_checks"
+    },
+    { "type": "text", "id": "name_missing", "default": "Enter your app's name.", "label": "t:sections.tool-store-link.settings.name_missing.label" },
+    { "type": "text", "id": "name_too_long", "default": "Keep the name to {max} characters or fewer.", "label": "t:sections.tool-store-link.settings.name_too_long.label", "info": "t:sections.tool-store-link.settings.name_too_long.info" },
+    { "type": "text", "id": "description_missing", "default": "Tell us in a few sentences what your app does.", "label": "t:sections.tool-store-link.settings.description_missing.label" },
+    { "type": "text", "id": "description_too_short", "default": "Tell us a little more: at least {min} characters.", "label": "t:sections.tool-store-link.settings.description_too_short.label", "info": "t:sections.tool-store-link.settings.description_too_short.info" },
+    { "type": "text", "id": "description_too_long", "default": "Keep the description to {max} characters or fewer.", "label": "t:sections.tool-store-link.settings.description_too_long.label", "info": "t:sections.tool-store-link.settings.name_too_long.info" },
+    { "type": "text", "id": "error_logo_missing", "default": "Add your app's logo: a PNG, JPEG or WebP image.", "label": "t:sections.tool-store-link.settings.error_logo_missing.label" },
+    { "type": "text", "id": "error_file_type", "default": "{file} is not a PNG, JPEG or WebP image. Save it in one of those formats and add it again.", "label": "t:sections.tool-store-link.settings.error_file_type.label", "info": "t:sections.tool-store-link.settings.error_file_type.info" },
+    { "type": "text", "id": "error_file_too_large", "default": "{file} is larger than 8 MB. Use a smaller copy of the image.", "label": "t:sections.tool-store-link.settings.error_file_too_large.label", "info": "t:sections.tool-store-link.settings.error_file_type.info" },
+    { "type": "text", "id": "error_file_pixels", "default": "{file} is larger than 25 megapixels. Use a smaller copy, for example 2000 × 4000 pixels.", "label": "t:sections.tool-store-link.settings.error_file_pixels.label", "info": "t:sections.tool-store-link.settings.error_file_type.info" },
+    { "type": "text", "id": "error_file_unreadable", "default": "{file} could not be opened as an image. Try another file.", "label": "t:sections.tool-store-link.settings.error_file_unreadable.label", "info": "t:sections.tool-store-link.settings.error_file_type.info" },
+    { "type": "text", "id": "error_files_total", "default": "Your images come to more than 40 MB together. Remove a screenshot or use smaller copies.", "label": "t:sections.tool-store-link.settings.error_files_total.label" },
+    { "type": "text", "id": "error_too_many_files", "default": "You can add up to 6 screenshots. Remove one to add another.", "label": "t:sections.tool-store-link.settings.error_too_many_files.label" },
+    { "type": "text", "id": "file_logo", "default": "The logo", "label": "t:sections.tool-store-link.settings.file_logo.label", "info": "t:sections.tool-store-link.settings.file_logo.info" },
+    { "type": "text", "id": "file_screenshot", "default": "One of the screenshots", "label": "t:sections.tool-store-link.settings.file_screenshot.label", "info": "t:sections.tool-store-link.settings.file_logo.info" },
+    { "type": "text", "id": "file_any", "default": "One of the images", "label": "t:sections.tool-store-link.settings.file_any.label", "info": "t:sections.tool-store-link.settings.file_logo.info" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.progress"
+    },
+    { "type": "text", "id": "progress_heading", "default": "Building your website", "label": "t:sections.tool-store-link.settings.progress_heading.label" },
+    { "type": "textarea", "id": "progress_text", "default": "This usually takes a few minutes. You can leave this page and come back to the same address to see the result.", "label": "t:sections.tool-store-link.settings.progress_text.label" },
+    { "type": "text", "id": "steps_label", "default": "Progress", "label": "t:sections.tool-store-link.settings.steps_label.label" },
+    { "type": "text", "id": "step_find_app", "default": "Finding your app", "label": "t:sections.tool-store-link.settings.step_find_app.label" },
+    { "type": "text", "id": "step_gather", "default": "Reading the store listing", "label": "t:sections.tool-store-link.settings.step_gather.label" },
+    { "type": "text", "id": "step_check_files", "default": "Checking your images", "label": "t:sections.tool-store-link.settings.step_check_files.label" },
+    { "type": "text", "id": "step_read", "default": "Understanding your app", "label": "t:sections.tool-store-link.settings.step_read.label" },
+    { "type": "text", "id": "step_design", "default": "Choosing a design", "label": "t:sections.tool-store-link.settings.step_design.label" },
+    { "type": "text", "id": "step_writing", "default": "Writing the pages", "label": "t:sections.tool-store-link.settings.step_writing.label" },
+    { "type": "text", "id": "step_building", "default": "Building the website", "label": "t:sections.tool-store-link.settings.step_building.label" },
+    { "type": "text", "id": "step_checking", "default": "Checking that everything works", "label": "t:sections.tool-store-link.settings.step_checking.label" },
+    { "type": "text", "id": "step_other", "default": "Working on a step", "label": "t:sections.tool-store-link.settings.step_other.label", "info": "t:sections.tool-store-link.settings.step_other.info" },
+    { "type": "text", "id": "state_waiting", "default": "waiting", "label": "t:sections.tool-store-link.settings.state_waiting.label", "info": "t:sections.tool-store-link.settings.state_waiting.info" },
+    { "type": "text", "id": "state_running", "default": "in progress", "label": "t:sections.tool-store-link.settings.state_running.label" },
+    { "type": "text", "id": "state_done", "default": "done", "label": "t:sections.tool-store-link.settings.state_done.label" },
+    { "type": "text", "id": "state_failed", "default": "failed", "label": "t:sections.tool-store-link.settings.state_failed.label" },
+    { "type": "text", "id": "elapsed", "default": "Time so far: {time}", "label": "t:sections.tool-store-link.settings.elapsed.label", "info": "t:sections.tool-store-link.settings.elapsed.info" },
+    { "type": "text", "id": "reconnecting", "default": "Reconnecting…", "label": "t:sections.tool-store-link.settings.reconnecting.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.result"
+    },
+    { "type": "text", "id": "result_heading", "default": "Your website is ready", "label": "t:sections.tool-store-link.settings.result_heading.label" },
+    { "type": "textarea", "id": "result_text", "default": "This is a free preview. Keep it to edit anything — text, photos, pages, colours — in the live editor, then publish it on your own domain.", "label": "t:sections.tool-store-link.settings.result_text.label" },
+    { "type": "text", "id": "expires_hours", "default": "This preview is deleted in {count} hours unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_hours.label", "info": "t:sections.tool-store-link.settings.expires_hours.info" },
+    { "type": "text", "id": "expires_hour", "default": "This preview is deleted in 1 hour unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_hour.label" },
+    { "type": "text", "id": "expires_minutes", "default": "This preview is deleted in {count} minutes unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_minutes.label", "info": "t:sections.tool-store-link.settings.expires_minutes.info" },
+    { "type": "text", "id": "expires_minute", "default": "This preview is deleted in 1 minute unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_minute.label" },
+    { "type": "text", "id": "view_label", "default": "Preview size", "label": "t:sections.tool-store-link.settings.view_label.label" },
+    { "type": "text", "id": "phone_label", "default": "Phone", "label": "t:sections.tool-store-link.settings.phone_label.label" },
+    { "type": "text", "id": "desktop_label", "default": "Desktop", "label": "t:sections.tool-store-link.settings.desktop_label.label" },
+    { "type": "text", "id": "keep_label", "default": "Keep and edit this website", "label": "t:sections.tool-store-link.settings.keep_label.label" },
+    { "type": "text", "id": "keep_note", "default": "Free. You'll create your account in a minute.", "label": "t:sections.tool-store-link.settings.keep_note.label", "info": "t:sections.tool-store-link.settings.keep_note.info" },
+    { "type": "text", "id": "open_label", "default": "Open full size", "label": "t:sections.tool-store-link.settings.open_label.label" },
+    { "type": "text", "id": "restart_label", "default": "Start over", "label": "t:sections.tool-store-link.settings.restart_label.label" },
+    { "type": "text", "id": "frame_title", "default": "Preview of your new website", "label": "t:sections.tool-store-link.settings.frame_title.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.stop"
+    },
+    { "type": "text", "id": "stop_heading", "default": "We could not build this website", "label": "t:sections.tool-store-link.settings.stop_heading.label" },
+    { "type": "text", "id": "retry_label", "default": "Try again", "label": "t:sections.tool-store-link.settings.retry_label.label" },
+    { "type": "text", "id": "claimed_heading", "default": "This website has been kept", "label": "t:sections.tool-store-link.settings.claimed_heading.label" },
+    { "type": "text", "id": "claimed_text", "default": "It now belongs to an account. Sign in to that account to edit it.", "label": "t:sections.tool-store-link.settings.claimed_text.label" },
+    { "type": "text", "id": "expired_heading", "default": "This preview has ended", "label": "t:sections.tool-store-link.settings.expired_heading.label" },
+    { "type": "text", "id": "expired_text", "default": "Previews are kept for a limited time, and this one is gone. Start over to build a new website.", "label": "t:sections.tool-store-link.settings.expired_text.label" },
+    { "type": "text", "id": "links_unavailable", "default": "Your website was made, but its preview could not be opened. Try again.", "label": "t:sections.tool-store-link.settings.links_unavailable.label" },
+    { "type": "text", "id": "try_returned", "default": "This did not use up one of your tries.", "label": "t:sections.tool-store-link.settings.try_returned.label" },
+    { "type": "text", "id": "resets_at", "default": "You can try again after {time}.", "label": "t:sections.tool-store-link.settings.resets_at.label", "info": "t:sections.tool-store-link.settings.resets_at.info" },
+    { "type": "text", "id": "retry_in", "default": "You can try again in {seconds} s.", "label": "t:sections.tool-store-link.settings.retry_in.label", "info": "t:sections.tool-store-link.settings.retry_in.info" },
+    { "type": "text", "id": "pick_label", "default": "Build with this app", "label": "t:sections.tool-store-link.settings.pick_label.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.failures"
+    },
+    { "type": "text", "id": "fail_not_found", "default": "We could not find this app on Google Play or the App Store. Check the link and try again.", "label": "t:sections.tool-store-link.settings.fail_not_found.label" },
+    { "type": "text", "id": "fail_store_unreadable", "default": "The store page could not be read just now. Try again in a few minutes.", "label": "t:sections.tool-store-link.settings.fail_store_unreadable.label" },
+    { "type": "text", "id": "fail_store_blocked", "default": "The store did not let us read its page just now. Try again later.", "label": "t:sections.tool-store-link.settings.fail_store_blocked.label" },
+    { "type": "text", "id": "fail_different_apps", "default": "These two links are for different apps. Choose the one you meant.", "label": "t:sections.tool-store-link.settings.fail_different_apps.label" },
+    { "type": "text", "id": "fail_timed_out", "default": "Reading the store took too long. Try again.", "label": "t:sections.tool-store-link.settings.fail_timed_out.label" },
+    { "type": "text", "id": "fail_busy", "default": "We are very busy and could not start your website in time. Try again in a few minutes.", "label": "t:sections.tool-store-link.settings.fail_busy.label" },
+    { "type": "text", "id": "fail_generation_failed", "default": "Something went wrong while building the website. Try again.", "label": "t:sections.tool-store-link.settings.fail_generation_failed.label" },
+    { "type": "text", "id": "fail_refused", "default": "We cannot build a website for this app.", "label": "t:sections.tool-store-link.settings.fail_refused.label" },
+    { "type": "text", "id": "fail_lost", "default": "Building stopped unexpectedly. Try again.", "label": "t:sections.tool-store-link.settings.fail_lost.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.errors"
+    },
+    { "type": "text", "id": "error_bad_request", "default": "Something in the request was not right. Reload the page and try again.", "label": "t:sections.tool-store-link.settings.error_bad_request.label" },
+    { "type": "text", "id": "error_invalid_input", "default": "Some details were not accepted. Check what you entered and try again.", "label": "t:sections.tool-store-link.settings.error_invalid_input.label" },
+    { "type": "text", "id": "error_unknown_tool", "default": "This tool is not available right now.", "label": "t:sections.tool-store-link.settings.error_unknown_tool.label" },
+    { "type": "text", "id": "error_forbidden_origin", "default": "This tool works only on in1s.com. Open in1s.com/tools/app and try there.", "label": "t:sections.tool-store-link.settings.error_forbidden_origin.label" },
+    { "type": "text", "id": "error_bot_check_failed", "default": "The security check has expired. Finish it again, then press Build.", "label": "t:sections.tool-store-link.settings.error_bot_check_failed.label" },
+    { "type": "text", "id": "error_not_found", "default": "This result is no longer available: results are kept for about a day. Start over to build a new website.", "label": "t:sections.tool-store-link.settings.error_not_found.label" },
+    { "type": "text", "id": "error_too_large", "default": "That is too much text. Paste only the store links.", "label": "t:sections.tool-store-link.settings.error_too_large.label" },
+    { "type": "text", "id": "error_unsupported_media_type", "default": "Your browser sent something we could not read. Reload the page and try again.", "label": "t:sections.tool-store-link.settings.error_unsupported_media_type.label" },
+    { "type": "text", "id": "error_rate_limited", "default": "That was a lot of tries in a short time. Wait a moment.", "label": "t:sections.tool-store-link.settings.error_rate_limited.label" },
+    { "type": "text", "id": "error_limit_reached", "default": "You have used all of today's tries.", "label": "t:sections.tool-store-link.settings.error_limit_reached.label" },
+    { "type": "text", "id": "error_too_many_attempts", "default": "You have started as many websites as we allow in one day.", "label": "t:sections.tool-store-link.settings.error_too_many_attempts.label" },
+    { "type": "text", "id": "error_internal", "default": "Something went wrong on our side. Try again in a moment.", "label": "t:sections.tool-store-link.settings.error_internal.label" },
+    { "type": "text", "id": "error_busy", "default": "We have built as many websites as we can today. Try again tomorrow.", "label": "t:sections.tool-store-link.settings.error_busy.label" },
+    { "type": "text", "id": "error_busy_today", "default": "We have reached today's building capacity.", "label": "t:sections.tool-store-link.settings.error_busy_today.label" },
+    { "type": "text", "id": "error_unavailable", "default": "The tool is not available right now. Try again later.", "label": "t:sections.tool-store-link.settings.error_unavailable.label" },
+    { "type": "text", "id": "error_bot_check_unavailable", "default": "The security check could not be reached. Try again in a moment.", "label": "t:sections.tool-store-link.settings.error_bot_check_unavailable.label" },
+    { "type": "text", "id": "error_network", "default": "We could not reach the tool. Check your connection and try again.", "label": "t:sections.tool-store-link.settings.error_network.label" },
+    { "type": "text", "id": "error_generic", "default": "Something went wrong. Try again.", "label": "t:sections.tool-store-link.settings.error_generic.label" },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "t:sections.tool-store-link.blocks.feature.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tool",
+          "default": "store-link",
+          "label": "t:sections.tool-store-link.blocks.feature.settings.tool.label",
+          "options": [
+            {
+              "value": "store-link",
+              "label": "t:sections.tool-store-link.blocks.feature.settings.tool.options__1.label"
+            },
+            {
+              "value": "app-details",
+              "label": "t:sections.tool-store-link.blocks.feature.settings.tool.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.tool-store-link.blocks.feature.settings.name.label",
+          "info": "t:sections.tool-store-link.blocks.feature.settings.name.info"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.tool-store-link.blocks.feature.settings.label.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "checked",
+          "default": true,
+          "label": "t:sections.tool-store-link.blocks.feature.settings.checked.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.tool-store-link.presets.preset_1",
+      "blocks": [
+        { "type": "feature", "settings": { "name": "blog", "label": "Blog", "checked": true } },
+        { "type": "feature", "settings": { "name": "contact_form", "label": "Contact form", "checked": true } },
+        { "type": "feature", "settings": { "name": "search", "label": "Search", "checked": false } },
+        { "type": "feature", "settings": { "name": "faq", "label": "Questions and answers", "checked": true } },
+        { "type": "feature", "settings": { "name": "testimonials", "label": "Reviews", "checked": true } },
+        { "type": "feature", "settings": { "tool": "app-details", "name": "blog", "label": "Blog", "checked": true } },
+        { "type": "feature", "settings": { "tool": "app-details", "name": "contact_form", "label": "Contact form", "checked": true } },
+        { "type": "feature", "settings": { "tool": "app-details", "name": "faq", "label": "Questions and answers", "checked": true } },
+        { "type": "feature", "settings": { "tool": "app-details", "name": "launch_signup", "label": "Launch signup (Coming soon)", "checked": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

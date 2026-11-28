@@ -1,0 +1,38 @@
+{
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "heading": "Your website. Your agent.",
+        "cta_label": "Start free",
+        "cta_link": "https://accounts.in1s.com",
+        "description": "The website platform for AI agents. Build with AI, own your website, and manage it with the agent you already use.",
+        "email": "info@in1s.com",
+        "copyright_text": "All rights reserved.",
+        "show_built_with": true,
+        "built_with_text": "in1s is a product of",
+        "color_scheme": "scheme-3",
+        "heading_accent": "Live today.",
+        "scroll_fill": true,
+        "built_with_link_label": "EvoKey",
+        "built_with_link": "https://evokey.tech"
+      },
+      "blocks": {
+        "legal": {
+          "type": "menu",
+          "settings": {
+            "title": "",
+            "menu": "footer-menu"
+          }
+        }
+      },
+      "block_order": [
+        "legal"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

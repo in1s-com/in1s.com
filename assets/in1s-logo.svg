@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="307 266 905 466" role="img" aria-labelledby="in1s-title">
+  <title id="in1s-title">in1s</title>
+  <defs>
+    <linearGradient id="in1s-fold" gradientUnits="userSpaceOnUse" x1="860" y1="380" x2="860" y2="540">
+      <stop offset="0" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="383" cy="383" r="46" fill="#000" stroke="none"/>
+    <path d="M383 490V646" stroke-width="92"/>
+    <path d="M501 646V561a92 92 0 0 1 184 0v85" stroke-width="90"/>
+    <path d="M1150 478C1120 465 1095 462 1068 462C1020 462 998 485 998 512C998 545 1040 553 1080 560C1125 568 1160 580 1160 612C1160 645 1120 660 1072 660C1040 660 1012 652 988 640" stroke-width="84"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M860 342V646" stroke="#ff90e8" stroke-width="92"/>
+    <path d="M860 342V646" stroke="url(#in1s-fold)" stroke-width="92"/>
+    <path d="M752 405L860 342" stroke="#ff90e8" stroke-width="92"/>
+  </g>
+</svg>

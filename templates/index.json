@@ -1,0 +1,811 @@
+{
+  "sections": {
+    "hero": {
+      "type": "big-hero",
+      "settings": {
+        "text": "The AI-native website platform. Build, design and manage your website using ChatGPT, Claude, Cursor or your favorite AI agent.",
+        "note_text": "No AI? Pick a theme and edit it yourself.",
+        "note_link": "https://accounts.in1s.com",
+        "note_orb": "weaving",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "scroll_motion": true,
+        "button_caption": "Today: a website for your app, from its store link.",
+        "works_with": "Works with ChatGPT · Claude · Cursor · Codex · VS Code · any MCP client",
+        "layout": "stacked"
+      },
+      "blocks": {
+        "line-1": {
+          "type": "line",
+          "settings": {
+            "text": "Build with AI.",
+            "style": "plain"
+          }
+        },
+        "line-2": {
+          "type": "line",
+          "settings": {
+            "text": "Own your website.",
+            "style": "outline"
+          }
+        },
+        "line-3": {
+          "type": "line",
+          "settings": {
+            "text": "Manage it with any AI agent.",
+            "style": "mark"
+          }
+        },
+        "button-1": {
+          "type": "button",
+          "settings": {
+            "label": "Build it for me, free",
+            "link": "/tools/app",
+            "style": "primary"
+          }
+        },
+        "button-2": {
+          "type": "button",
+          "settings": {
+            "label": "Connect my AI agent",
+            "link": "https://docs.in1s.com/docs/ai-tools",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "button-1",
+        "button-2"
+      ]
+    },
+    "kinds": {
+      "type": "marquee",
+      "settings": {
+        "reverse": false,
+        "tilt": true,
+        "speed": 40,
+        "color_scheme": "scheme-3",
+        "scroll_tilt": true
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "App landing pages"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Blogs"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Portfolios"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Company sites"
+          }
+        },
+        "item-5": {
+          "type": "item",
+          "settings": {
+            "text": "Catalogues"
+          }
+        },
+        "item-6": {
+          "type": "item",
+          "settings": {
+            "text": "Clinics"
+          }
+        },
+        "item-7": {
+          "type": "item",
+          "settings": {
+            "text": "Restaurants"
+          }
+        },
+        "item-8": {
+          "type": "item",
+          "settings": {
+            "text": "Agencies"
+          }
+        },
+        "item-9": {
+          "type": "item",
+          "settings": {
+            "text": "Events"
+          }
+        },
+        "item-10": {
+          "type": "item",
+          "settings": {
+            "text": "Courses"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5",
+        "item-6",
+        "item-7",
+        "item-8",
+        "item-9",
+        "item-10"
+      ]
+    },
+    "parts": {
+      "type": "marquee",
+      "settings": {
+        "reverse": true,
+        "tilt": true,
+        "speed": 40,
+        "color_scheme": "scheme-4",
+        "scroll_tilt": true
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Live editor"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Content lists"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Forms"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Automation"
+          }
+        },
+        "item-5": {
+          "type": "item",
+          "settings": {
+            "text": "Media"
+          }
+        },
+        "item-6": {
+          "type": "item",
+          "settings": {
+            "text": "Site search"
+          }
+        },
+        "item-7": {
+          "type": "item",
+          "settings": {
+            "text": "Sitemaps"
+          }
+        },
+        "item-8": {
+          "type": "item",
+          "settings": {
+            "text": "Custom domains"
+          }
+        },
+        "item-9": {
+          "type": "item",
+          "settings": {
+            "text": "Team roles"
+          }
+        },
+        "item-10": {
+          "type": "item",
+          "settings": {
+            "text": "Theme styles"
+          }
+        },
+        "item-11": {
+          "type": "item",
+          "settings": {
+            "text": "AI agent access (MCP)"
+          }
+        }
+      },
+      "block_order": [
+        "item-11",
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5",
+        "item-6",
+        "item-7",
+        "item-8",
+        "item-9",
+        "item-10"
+      ]
+    },
+    "tool": {
+      "type": "tool-showcase",
+      "settings": {
+        "eyebrow": "No agent? No problem. · Free tool",
+        "heading": "Paste a link.",
+        "heading_outline": "Get a website.",
+        "text": "Give it your app's Google Play or App Store link. It reads the listing, chooses a design, writes the pages and builds the site in a few minutes.",
+        "button_label": "Try it with your app",
+        "button_link": "/tools/app",
+        "link_label": "No store link yet?",
+        "link_url": "/tools/app?mode=new",
+        "points": "No account needed to try\nKeep the site in your panel and edit everything\nBlog, contact form, FAQ and reviews included",
+        "anchor": "tool",
+        "color_scheme": "scheme-3",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "sample-1": {
+          "type": "sample",
+          "settings": {
+            "name": "Tidy Habits",
+            "link": "https://apps.apple.com/app/tidy-habits/id6449012345",
+            "host": "tidy-habits",
+            "color_1": "#2c9a6a",
+            "color_2": "#7ad7a1",
+            "color_3": "#e9fbf1",
+            "headline": "Small habits, every day.",
+            "text": "Track streaks, get gentle reminders and see your week at a glance.",
+            "tags": "habits, streaks, reminders, health",
+            "features": "Streaks, Gentle reminders, Weekly view",
+            "quote": "“The only habit app I kept past a week.”",
+            "questions": "Is it free?\nDoes it sync to my watch?\nCan I export my data?"
+          }
+        },
+        "sample-2": {
+          "type": "sample",
+          "settings": {
+            "name": "Pocket Chef",
+            "link": "https://play.google.com/store/apps/details?id=app.pocketchef",
+            "host": "pocket-chef",
+            "color_1": "#e8692c",
+            "color_2": "#ffc7a8",
+            "color_3": "#fff1e8",
+            "headline": "Dinner from what is in your fridge.",
+            "text": "Snap your shelves and get recipes you can cook tonight, step by step.",
+            "tags": "recipes, cooking, meal plans, food",
+            "features": "Fridge scan, Step by step, Shopping list",
+            "quote": "“Saved me from takeaway three nights a week.”",
+            "questions": "Which diets are supported?\nDoes it work offline?\nHow does the scan work?"
+          }
+        },
+        "sample-3": {
+          "type": "sample",
+          "settings": {
+            "name": "Quiet Hours",
+            "link": "https://apps.apple.com/app/quiet-hours/id6451234567",
+            "host": "quiet-hours",
+            "color_1": "#6c4cff",
+            "color_2": "#b8a4ff",
+            "color_3": "#f1edff",
+            "headline": "Sleep better in seven nights.",
+            "text": "Sleep sounds, a wind-down plan and a diary that shows what helps.",
+            "tags": "sleep, calm, sounds, wellbeing",
+            "features": "Sleep sounds, Wind-down plan, Sleep diary",
+            "quote": "“I fall asleep before the second track ends.”",
+            "questions": "Do I need headphones?\nIs there a free trial?\nCan I set a timer?"
+          }
+        }
+      },
+      "block_order": [
+        "sample-1",
+        "sample-2",
+        "sample-3"
+      ]
+    },
+    "numbers": {
+      "type": "stat-cards",
+      "settings": {
+        "eyebrow": "By the numbers",
+        "heading": "Big numbers.",
+        "heading_outline": "Small bill.",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 0,
+        "count_with_scroll": true
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": 230,
+            "prefix": "",
+            "suffix": "+",
+            "title": "Tools for your agent",
+            "text": "Pages, content, forms, media, design, domains and analytics. Your agent does the work, not only the writing."
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": 0,
+            "prefix": "$",
+            "suffix": "",
+            "title": "To start",
+            "text": "Build and edit on the free plan. Nothing is charged until you choose a paid plan."
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": 10,
+            "prefix": "",
+            "suffix": "",
+            "title": "Websites on Business",
+            "text": "A site per app, brand or client, from one account, each with its own team."
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3"
+      ]
+    },
+    "features": {
+      "type": "feature-rows",
+      "settings": {
+        "eyebrow": "What is in the box",
+        "heading": "Everything a site needs. All of it open to your agent.",
+        "anchor": "features",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "title": "Live theme editor",
+            "text": "Click any text, drag sections, and watch the real page change. Undo anything. Your agent edits the same sections and settings.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "title": "Content lists",
+            "text": "Services, posts, team, products. Typed fields, filters and their own pages. Your agent can define a list and fill it.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "title": "Forms",
+            "text": "Conditional fields, uploads, CAPTCHA, multi-step. Every answer lands in your inbox. Your agent can build the form and read the answers you allow.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "title": "Automation",
+            "text": "When someone submits, in1s emails you, updates content, sets a status or calls another service: nine actions your agent can wire together.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "title": "Media and search",
+            "text": "Images and video served fast, and a search box that finds anything on your site. Your agent can upload and place media.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "title": "Your domain, your team",
+            "text": "On a paid plan, connect a domain with its certificate and invite people with the right role.",
+            "link": "https://docs.in1s.com/docs/introduction"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6"
+      ]
+    },
+    "themes": {
+      "type": "marquee",
+      "settings": {
+        "reverse": false,
+        "tilt": false,
+        "speed": 40,
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Aurora"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Crisp"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Folio"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Halo"
+          }
+        },
+        "item-5": {
+          "type": "item",
+          "settings": {
+            "text": "Mellow"
+          }
+        },
+        "item-6": {
+          "type": "item",
+          "settings": {
+            "text": "Prism"
+          }
+        },
+        "item-7": {
+          "type": "item",
+          "settings": {
+            "text": "Velvet"
+          }
+        },
+        "item-8": {
+          "type": "item",
+          "settings": {
+            "text": "Atlas"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5",
+        "item-6",
+        "item-7",
+        "item-8"
+      ]
+    },
+    "how": {
+      "type": "steps",
+      "settings": {
+        "heading": "Connected in three steps.",
+        "text": "Prefer to do it yourself? Pick a theme and edit it live. No AI needed.",
+        "anchor": "how",
+        "layout": "scroll"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Create a free site",
+            "text": "Choose a subdomain and a theme. Your site is online in a minute, on an address you can share straight away.",
+            "illustration": "theme"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Connect your agent",
+            "text": "Sign in from ChatGPT or Claude, or paste a token you create in the panel into Cursor, Codex or VS Code. You choose what it may change.",
+            "illustration": "editor"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Ask, preview, publish",
+            "text": "Say what you want: a pricing page, a new post, a fresh look. See the preview, then publish it.",
+            "illustration": "content"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "pricing": {
+      "type": "pricing",
+      "settings": {
+        "heading": "Pricing",
+        "text": "Every account starts on the free plan. Paid plans open at launch; nothing is charged until you choose one.",
+        "data_source": "pricing",
+        "anchor": "pricing",
+        "scroll_rise": true
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions",
+        "text": "",
+        "anchor": "faq",
+        "art": "question"
+      },
+      "blocks": {
+        "question-7": {
+          "type": "question",
+          "settings": {
+            "question": "Can my AI agent really build the whole site?",
+            "answer": "<p>Yes. Once it is connected, your agent has more than 230 tools: it creates pages, writes content, builds forms and automation, uploads media, and designs the theme down to its code. You look at the preview and publish when you are happy. <a href=\"https://docs.in1s.com/docs/ai-tools\">How to connect</a></p>"
+          }
+        },
+        "question-8": {
+          "type": "question",
+          "settings": {
+            "question": "Which AI agents work with in1s?",
+            "answer": "<p>ChatGPT and Claude connect with a sign-in. Claude Code, Cursor, Codex and VS Code connect with a token you create in the panel. Any other agent that supports MCP connects the same way.</p>"
+          }
+        },
+        "question-9": {
+          "type": "question",
+          "settings": {
+            "question": "What is MCP, and do I need to understand it?",
+            "answer": "<p>No. MCP (Model Context Protocol) is the open standard AI agents use to work with tools. in1s has it built in, so you connect once and then talk to your agent as usual.</p>"
+          }
+        },
+        "question-10": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need an AI agent at all?",
+            "answer": "<p>No. Pick a theme and edit it in the live editor: click any text, drag sections, publish. If you have an app, paste its store link and in1s builds the site for you. An agent is one more way to work, never a requirement.</p>"
+          }
+        },
+        "question-11": {
+          "type": "question",
+          "settings": {
+            "question": "Can the AI break my live site?",
+            "answer": "<p>You decide what it may touch: every connection has its own permissions, and you can remove it at any time. Changes to your design go to a draft you preview before publishing, and a snapshot brings back an earlier design. Content, such as a post, a menu or a new page, is live at once, like your own edits, and posts and pages keep a version history you can restore.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Do I own my website?",
+            "answer": "<p>Yes. Your content is yours: export it from the panel at any time, and connect your own domain on a paid plan. You can edit the theme's code yourself, and a free theme exports as files too (a Pro theme's code stays on in1s). Take what you want to keep before you delete a site or close your account. A deleted site is kept for a short grace period; a closed account is removed straight away.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use my own domain?",
+            "answer": "<p>Yes, on a plan that allows it. You point your domain at in1s, we verify it is yours and issue the certificate. Your in1s subdomain keeps working too, and cannot be changed after you create the site.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can my team work on the site with me?",
+            "answer": "<p>Yes. Invite people to a site and give each one a role that decides what they can change. The plan stays with the owner.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Where does my form data go?",
+            "answer": "<p>Into your panel's submissions inbox, with uploads stored encrypted. Workflows can email you, update a record, or send each submission to a webhook of your choice. You own the data; our <a href=\"/policy\">Privacy Policy</a> explains the rest.</p>"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "What does it cost?",
+            "answer": "<p>Every account starts free. Paid plans add more sites, custom domains and unlimited languages; see the pricing section above. Nothing is charged until you choose a paid plan.</p>"
+          }
+        },
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to know how to code?",
+            "answer": "<p>No. Themes are edited visually, content is entered in forms, and forms and workflows are configured by clicking. Themes use the Liquid template language, so a developer can customise one if you want them to.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-7",
+        "question-8",
+        "question-9",
+        "question-10",
+        "question-11",
+        "question-5",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-6",
+        "question-1"
+      ]
+    },
+    "build": {
+      "type": "build-story",
+      "blocks": {
+        "cap1": {
+          "type": "caption",
+          "settings": {
+            "eyebrow": "Promise 1 of 3",
+            "title": "Build with AI.",
+            "style": "mark",
+            "text": "Ask your agent for a website and it builds one here: pages, content, forms, design. Or paste your app's store link and in1s builds it for you."
+          }
+        },
+        "cap2": {
+          "type": "caption",
+          "settings": {
+            "eyebrow": "Promise 2 of 3",
+            "title": "Own your website.",
+            "style": "outline",
+            "text": "Your content, and your own domain on a paid plan. Edit anything by hand in the live editor, down to the theme's code, and export your content whenever you like."
+          }
+        },
+        "cap3": {
+          "type": "caption",
+          "settings": {
+            "eyebrow": "Promise 3 of 3",
+            "title": "Manage it with any AI agent.",
+            "style": "plain",
+            "text": "A new page, a new post, a price change. Ask the agent you already use. It works with the permissions you give it, and changes to your design wait in a draft until you publish."
+          }
+        }
+      },
+      "block_order": [
+        "cap1",
+        "cap2",
+        "cap3"
+      ],
+      "settings": {
+        "site_name": "Tidy Habits",
+        "old_heading": "Small habits, every day.",
+        "new_heading": "Tiny habits. Big days.",
+        "subdomain": "tidy-habits.in1s.com",
+        "domain": "tidyhabits.com",
+        "live_label": "Live",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "agent": {
+      "type": "agent-showcase",
+      "settings": {
+        "eyebrow": "Works with the agent you already use",
+        "heading": "Your AI agent,",
+        "heading_outline": "with a real website in its hands.",
+        "text": "",
+        "protocol_text": "in1s speaks MCP, the open standard AI agents use to work with tools, so any agent that supports it can connect.",
+        "button_label": "How to connect",
+        "button_link": "https://docs.in1s.com/docs/ai-tools",
+        "anchor": "agent",
+        "demo_description": "An animation: a person asks their AI agent for a bakery website, the agent works through its steps, and the website appears beside the chat, ready to preview.",
+        "prompt": "Build a website for my bakery, with a menu and a contact form.",
+        "done_text": "Preview ready.",
+        "done_action": "Publish",
+        "site_address": "your-bakery.in1s.com",
+        "site_heading": "Fresh bread, every morning.",
+        "draft_label": "Draft",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "text": "Reads your theme"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "text": "Creates the pages"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "text": "Writes the content"
+          }
+        },
+        "step-4": {
+          "type": "step",
+          "settings": {
+            "text": "Builds the contact form"
+          }
+        },
+        "step-5": {
+          "type": "step",
+          "settings": {
+            "text": "Makes a preview link"
+          }
+        },
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "title": "230+ tools.",
+            "text": "Pages, content, forms, media, design, domains, analytics. Your agent does the work, not just the writing."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "title": "One-click connect.",
+            "text": "ChatGPT and Claude connect with a sign-in. Cursor, Codex and VS Code use a token you create in the panel."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "title": "You stay in charge.",
+            "text": "Choose what the agent may touch. Changes to your design go to a draft you preview and publish."
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "title": "Open agent skills.",
+            "text": "Free skills on GitHub teach your agent to design and build a whole site well.",
+            "link_label": "See the skills",
+            "link": "https://github.com/in1s-com/skills"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5",
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "kinds",
+    "parts",
+    "build",
+    "agent",
+    "tool",
+    "numbers",
+    "features",
+    "themes",
+    "how",
+    "pricing",
+    "faq"
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="284 284 420 420" role="img" aria-labelledby="in1s-favicon-title">
+  <title id="in1s-favicon-title">in1s</title>
+  <style>.in1s-ink{stroke:#000}.in1s-dot{fill:#000}@media (prefers-color-scheme:dark){.in1s-ink{stroke:#f5f5f7}.in1s-dot{fill:#f5f5f7}}</style>
+  <defs>
+    <linearGradient id="in1s-favicon-fold" gradientUnits="userSpaceOnUse" x1="860" y1="380" x2="860" y2="540">
+      <stop offset="0" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="in1s-ink" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="in1s-dot" cx="383" cy="383" r="46" fill="#000" stroke="none"/>
+    <path d="M383 490V646" stroke-width="92"/>
+  </g>
+  <g fill="none" stroke-linecap="round" transform="translate(-255 0)">
+    <path d="M860 342V646" stroke="#ff90e8" stroke-width="92"/>
+    <path d="M860 342V646" stroke="url(#in1s-favicon-fold)" stroke-width="92"/>
+    <path d="M752 405L860 342" stroke="#ff90e8" stroke-width="92"/>
+  </g>
+</svg>

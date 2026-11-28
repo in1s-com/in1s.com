@@ -1,0 +1,142 @@
+{%- comment -%}
+  A person's own AI agent, shown at work. A large head, then a played chat beside a browser: the person's request, the
+  agent's steps (each a block) ticking off one by one while the page in the browser fills in, and a closing line. Under
+  it, up to four points (each a block: a title, a sentence, an optional link), one sentence that names the protocol,
+  and a button.
+  The demo is decoration (`inert`, `aria-hidden`), described in one visually hidden sentence; every word of it is in the
+  markup. assets/agent-showcase.js only hides the steps to play them in once the band is seen, so without the script,
+  or under reduced motion, the demo shows its finished state, still. In the theme editor the demo is neither inert
+  nor played, so every word of it can be clicked and edited. It imitates no product's interface.
+{%- endcomment -%}
+{%- assign agent_steps = section.blocks | where: 'type', 'step' -%}
+{%- assign agent_points = section.blocks | where: 'type', 'point' -%}
+<section class="kx kx-agent color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-kx-agent>
+  {{ 'agent-showcase.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in">
+    {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
+
+    {%- if agent_steps.size > 0 -%}
+      {%- if section.settings.demo_description != blank -%}<p class="visually-hidden" data-setting-id="demo_description" data-setting-type="text">{{ section.settings.demo_description | escape }}</p>{%- endif -%}
+      <div class="kx-agent__demo"{% unless request.design_mode %} aria-hidden="true" inert{% endunless %} data-kx-agent-demo>
+        <div class="kx-agent__chat">
+          {%- if section.settings.prompt != blank -%}
+            <p class="kx-agent__ask" data-setting-id="prompt" data-setting-type="text">{{ section.settings.prompt | escape }}</p>
+          {%- endif -%}
+          <ol class="kx-agent__steps">
+            {%- for block in agent_steps -%}
+              <li class="kx-agent__step" style="--i: {{ forloop.index }};" {{ block.in1s_attributes }}><span class="kx-agent__tick"></span><span data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</span></li>
+            {%- endfor -%}
+          </ol>
+          {%- if section.settings.done_text != blank -%}
+            <p class="kx-agent__done" style="--i: {{ agent_steps.size | plus: 1 }};"><span data-setting-id="done_text" data-setting-type="text">{{ section.settings.done_text | escape }}</span>{%- if section.settings.done_action != blank -%}<span class="kx-agent__publish" data-setting-id="done_action" data-setting-type="text">{{ section.settings.done_action | escape }}</span>{%- endif -%}</p>
+          {%- endif -%}
+        </div>
+        <div class="kx-agent__browser">
+          <div class="kx-agent__chrome"><i></i><i></i><i></i><span class="kx-agent__url" data-setting-id="site_address" data-setting-type="text">{{ section.settings.site_address | escape }}</span></div>
+          <div class="kx-agent__page">
+            <div class="kx-agent__blk kx-agent__nav" style="--i: 1;"><b></b><span></span><span></span><span></span></div>
+            <div class="kx-agent__blk kx-agent__top" style="--i: 2;"><p data-setting-id="site_heading" data-setting-type="text">{{ section.settings.site_heading | escape }}</p><span></span><span></span><i></i></div>
+            <div class="kx-agent__blk kx-agent__cards" style="--i: 3;"><span></span><span></span><span></span></div>
+            <div class="kx-agent__blk kx-agent__form" style="--i: 4;"><span></span><span></span><i></i></div>
+            <div class="kx-agent__blk kx-agent__draft" style="--i: 5;" data-setting-id="draft_label" data-setting-type="text">{{ section.settings.draft_label | escape }}</div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if agent_points.size > 0 -%}
+      <div class="kx-agent__points">
+        {%- for block in agent_points -%}
+          <div class="kx-agent__point" {{ block.in1s_attributes }}>
+            {%- if block.settings.title != blank -%}<h3 class="kx-agent__point-title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="kx-agent__point-text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+              <a href="{{ block.settings.link | escape }}" class="kx-agent__point-link" data-setting-id="link_label" data-setting-type="text">{{ block.settings.link_label | escape }}{%- render 'icon', icon: 'arrow-end' -%}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign agent_has_button = false -%}
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}{%- assign agent_has_button = true -%}{%- endif -%}
+    {%- if section.settings.protocol_text != blank or agent_has_button -%}
+      <div class="kx-agent__foot">
+        {%- if section.settings.protocol_text != blank -%}<p class="kx-agent__protocol" data-setting-id="protocol_text" data-setting-type="textarea">{{ section.settings.protocol_text | escape }}</p>{%- endif -%}
+        {%- if agent_has_button -%}
+          <a href="{{ section.settings.button_link | escape }}" class="btn btn--accent btn--large" data-setting-id="button_label" data-setting-type="text">{{ section.settings.button_label | escape }}{%- render 'icon', icon: 'arrow-end' -%}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if agent_steps.size > 0 -%}{%- unless request.design_mode -%}<script src="{{ 'agent-showcase.js' | asset_url }}" defer></script>{%- endunless -%}{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.agent-showcase.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 10,
+  "enabled_on": {
+    "templates": [
+      "index",
+      "route"
+    ]
+  },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+    { "type": "text", "id": "heading", "default": "Your AI agent,", "label": "t:sections.all.heading.label" },
+    { "type": "text", "id": "heading_outline", "default": "with a real website.", "label": "t:sections.kx.heading_outline.label", "info": "t:sections.kx.heading_outline.info" },
+    { "type": "textarea", "id": "text", "label": "t:sections.all.subheading.label" },
+    { "type": "textarea", "id": "protocol_text", "label": "t:sections.agent-showcase.settings.protocol_text.label", "info": "t:sections.agent-showcase.settings.protocol_text.info" },
+    { "type": "text", "id": "button_label", "default": "How to connect", "label": "t:sections.agent-showcase.settings.button_label.label" },
+    { "type": "url", "id": "button_link", "label": "t:sections.agent-showcase.settings.button_link.label" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
+    { "type": "header", "content": "t:sections.agent-showcase.settings.demo_header" },
+    { "type": "text", "id": "demo_description", "default": "An animation: a person asks their AI agent for a website, the agent works through its steps, and the website appears beside the chat, ready to preview.", "label": "t:sections.agent-showcase.settings.demo_description.label", "info": "t:sections.agent-showcase.settings.demo_description.info" },
+    { "type": "text", "id": "prompt", "default": "Build a website for my bakery, with a menu and a contact form.", "label": "t:sections.agent-showcase.settings.prompt.label" },
+    { "type": "text", "id": "done_text", "default": "Preview ready.", "label": "t:sections.agent-showcase.settings.done_text.label" },
+    { "type": "text", "id": "done_action", "default": "Publish", "label": "t:sections.agent-showcase.settings.done_action.label" },
+    { "type": "text", "id": "site_address", "default": "your-bakery.in1s.com", "label": "t:sections.agent-showcase.settings.site_address.label" },
+    { "type": "text", "id": "site_heading", "default": "Fresh bread, every morning.", "label": "t:sections.agent-showcase.settings.site_heading.label" },
+    { "type": "text", "id": "draft_label", "default": "Draft", "label": "t:sections.agent-showcase.settings.draft_label.label" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
+    { "type": "header", "content": "t:sections.all.text.spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96, "label": "t:sections.all.padding_top.label", "info": "t:sections.all.padding_top.info" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96, "label": "t:sections.all.padding_bottom.label" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.agent-showcase.blocks.step.name",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "text", "default": "Creates the pages", "label": "t:sections.agent-showcase.blocks.step.settings.text.label" }
+      ]
+    },
+    {
+      "type": "point",
+      "name": "t:sections.agent-showcase.blocks.point.name",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "default": "You stay in charge.", "label": "t:sections.agent-showcase.blocks.point.settings.title.label" },
+        { "type": "textarea", "id": "text", "label": "t:sections.agent-showcase.blocks.point.settings.text.label" },
+        { "type": "text", "id": "link_label", "label": "t:sections.agent-showcase.blocks.point.settings.link_label.label", "info": "t:sections.agent-showcase.blocks.point.settings.link_label.info" },
+        { "type": "url", "id": "link", "label": "t:sections.agent-showcase.blocks.point.settings.link.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.agent-showcase.presets.preset_1",
+      "blocks": [
+        { "type": "step", "settings": { "text": "Reads your theme" } },
+        { "type": "step", "settings": { "text": "Creates the pages" } },
+        { "type": "step", "settings": { "text": "Writes the content" } },
+        { "type": "point" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- comment -%}
+  seo-description.liquid
+  The page's description for search results and link previews, as plain text on one line: its own SEO description, else a
+  blog post's excerpt, else the site's description, else the site's name. Never empty. Escaping is the caller's.
+  Usage: {%- capture seo_description -%}{%- render 'seo-description' -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign seo_description = page_description
+  if seo_description == blank and template contains 'entry.blog-posts'
+    assign seo_description = entry.excerpt
+  endif
+  if seo_description == blank
+    assign seo_description = shop.description
+  endif
+  if seo_description == blank
+    assign seo_description = shop.name
+  endif
+-%}
+{{- seo_description | strip_html | strip_newlines | strip -}}

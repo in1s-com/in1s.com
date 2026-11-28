@@ -1,0 +1,23 @@
+{%- comment -%}
+  font-stylesheets.liquid
+  Loads the Google stylesheets for the theme's heading and body fonts: the two preconnects, then one
+  <link> per DISTINCT font_url. A system or uploaded font has no font_url and loads nothing here.
+
+  Rendered by BOTH layouts - theme.liquid and password.liquid - so they cannot drift (the password
+  page loads the same fonts). An uploaded font's @font-face is NOT here: each layout emits
+  `font_face` inside its own style block.
+
+  Usage: render 'font-stylesheets' inside <head>.
+{%- endcomment -%}
+{%- assign heading_font_url = settings.font_heading | font_url -%}
+{%- assign body_font_url = settings.font_body | font_url -%}
+{%- if heading_font_url != blank or body_font_url != blank -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- if heading_font_url != blank -%}
+    <link rel="stylesheet" href="{{ heading_font_url }}">
+  {%- endif -%}
+  {%- if body_font_url != blank and body_font_url != heading_font_url -%}
+    <link rel="stylesheet" href="{{ body_font_url }}">
+  {%- endif -%}
+{%- endif -%}

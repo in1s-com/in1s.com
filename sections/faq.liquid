@@ -1,0 +1,134 @@
+{%- assign faq_art = false -%}{%- if section.settings.art == 'question' -%}{%- assign faq_art = true -%}{%- endif -%}
+<section class="section band{% if faq_art %} faq-band--art{% endif %} color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}{% if faq_art %} data-sx data-sx-p="view"{% endif %}>
+  {%- if faq_art -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
+  <div class="band__inner{% unless faq_art %} band__inner--narrow{% endunless %}">
+    {%- render 'section-head', heading: section.settings.heading, text: section.settings.text -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="faq">
+        {%- for block in section.blocks -%}
+          <details class="faq__item" {{ block.in1s_attributes }}>
+            <summary class="faq__question"><span data-setting-id="question" data-setting-type="text">{{ block.settings.question | escape }}</span><span class="faq__chevron">{%- render 'icon', icon: 'chevron-down' -%}</span></summary>
+            {%- if block.settings.answer != blank -%}
+              <div class="faq__answer rte" data-setting-id="answer" data-setting-type="richtext">{{ block.settings.answer }}</div>
+            {%- endif -%}
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if faq_art -%}<div class="sx-qmark" aria-hidden="true">?</div>{%- endif -%}
+  </div>
+  {%- if faq_art -%}<script src="{{ 'scroll-story.js' | asset_url }}" defer></script>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 20,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Questions",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "art",
+      "default": "none",
+      "label": "t:sections.faq.settings.art.label",
+      "info": "t:sections.faq.settings.art.info",
+      "options": [
+        { "value": "none", "label": "t:sections.faq.settings.art.options__1.label" },
+        { "value": "question", "label": "t:sections.faq.settings.art.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.all.anchor.label",
+      "info": "t:sections.all.anchor.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "A question visitors ask",
+          "label": "t:sections.faq.blocks.question.settings.question.label"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "default": "<p>The answer, in a sentence or two.</p>",
+          "label": "t:sections.faq.blocks.question.settings.answer.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.faq.presets.preset_1",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

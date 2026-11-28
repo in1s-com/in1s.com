@@ -1,0 +1,109 @@
+<section class="section tools color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  <div class="tools__inner">
+    <div class="tools__head">
+      <h1 class="page-title tools__title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | default: data_list.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="tools__lead" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- paginate data_list.entries by data_list.page_size -%}
+      {%- if data_list.entries.size > 0 -%}
+        <ul class="tools__grid">
+          {%- for entry in data_list.entries -%}
+            <li class="tool-card">
+              {%- assign tool_icon = entry.icon | default: 'tool' -%}
+              <span class="tool-card__icon" aria-hidden="true">{%- render 'icon', icon: tool_icon -%}</span>
+              <h2 class="tool-card__title"><a class="tool-card__link" href="{{ entry.url | escape }}">{{ entry.card_title | default: entry.title | escape }}</a></h2>
+              {%- if entry.summary != blank -%}
+                <p class="tool-card__text">{{ entry.summary | escape }}</p>
+              {%- endif -%}
+              <span class="tool-card__go" aria-hidden="true">{{ section.settings.open_label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+            {%- if paginate.previous -%}<a class="text-link" href="{{ paginate.previous.url | escape }}">{{ 'general.pagination.previous' | t }}</a>{%- endif -%}
+            <span>{{ 'general.pagination.page' | t }} {{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {%- if paginate.next -%}<a class="text-link" href="{{ paginate.next.url | escape }}">{{ 'general.pagination.next' | t }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <p class="empty-state" data-setting-id="empty_text" data-setting-type="text">{{ section.settings.empty_text | escape }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main-tools.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "data-list"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Free tools",
+      "label": "t:sections.main-tools.settings.heading.label",
+      "info": "t:sections.main-tools.settings.heading.info"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "default": "Small tools that turn what you already have into a website. No account needed to try them.",
+      "label": "t:sections.main-tools.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "open_label",
+      "default": "Open the tool",
+      "label": "t:sections.main-tools.settings.open_label.label"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "default": "No tools yet.",
+      "label": "t:sections.main-tools.settings.empty_text.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 64,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ]
+}
+{% endschema %}

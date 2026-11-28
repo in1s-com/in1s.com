@@ -1,0 +1,103 @@
+{
+  "sections": {
+    "main": {
+      "type": "tool-store-link",
+      "settings": {
+        "api_base": "https://tools.in1s.com",
+        "turnstile_site_key": "0x4AAAAAAGA4xP9Epd3_lTf9"
+      },
+      "blocks": {
+        "blog": {
+          "type": "feature",
+          "settings": {
+            "name": "blog",
+            "label": "Blog",
+            "checked": true
+          }
+        },
+        "contact_form": {
+          "type": "feature",
+          "settings": {
+            "name": "contact_form",
+            "label": "Contact form",
+            "checked": true
+          }
+        },
+        "search": {
+          "type": "feature",
+          "settings": {
+            "name": "search",
+            "label": "Search",
+            "checked": false
+          }
+        },
+        "faq": {
+          "type": "feature",
+          "settings": {
+            "name": "faq",
+            "label": "Questions and answers",
+            "checked": true
+          }
+        },
+        "testimonials": {
+          "type": "feature",
+          "settings": {
+            "name": "testimonials",
+            "label": "Reviews",
+            "checked": true
+          }
+        },
+        "new_blog": {
+          "type": "feature",
+          "settings": {
+            "tool": "app-details",
+            "name": "blog",
+            "label": "Blog",
+            "checked": true
+          }
+        },
+        "new_contact_form": {
+          "type": "feature",
+          "settings": {
+            "tool": "app-details",
+            "name": "contact_form",
+            "label": "Contact form",
+            "checked": true
+          }
+        },
+        "new_faq": {
+          "type": "feature",
+          "settings": {
+            "tool": "app-details",
+            "name": "faq",
+            "label": "Questions and answers",
+            "checked": true
+          }
+        },
+        "new_launch_signup": {
+          "type": "feature",
+          "settings": {
+            "tool": "app-details",
+            "name": "launch_signup",
+            "label": "Launch signup (Coming soon)",
+            "checked": true
+          }
+        }
+      },
+      "block_order": [
+        "blog",
+        "contact_form",
+        "search",
+        "faq",
+        "testimonials",
+        "new_blog",
+        "new_contact_form",
+        "new_faq",
+        "new_launch_signup"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

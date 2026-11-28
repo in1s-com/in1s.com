@@ -1,0 +1,43 @@
+<section class="section notfound color-{{ section.settings.color_scheme }}" style="--pt: 120px; --pb: 120px;" {{ section.in1s_attributes }}>
+  <div class="notfound__inner">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1 class="page-title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h1>
+    <p class="notfound__text" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
+    <a href="{{ routes.root_url | escape }}" class="btn btn--primary" data-setting-id="button_label" data-setting-type="text">{{ section.settings.button_label | escape }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main-404.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "This page does not exist",
+      "label": "t:sections.main-404.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "default": "The address may be mistyped, or the page may have moved.",
+      "label": "t:sections.main-404.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Back to home",
+      "label": "t:sections.main-404.settings.button_label.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    }
+  ]
+}
+{% endschema %}

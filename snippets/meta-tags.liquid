@@ -1,0 +1,82 @@
+{%- comment -%}
+  meta-tags.liquid
+  The description, robots, Open Graph, X card and Apple Smart App Banner tags of every page. `page_image` is the page's own
+  sharing image, else the site's (the platform sets it); `page_noindex` is a page its owner hid from search engines;
+  every value is escaped here.
+{%- endcomment -%}
+{%- capture seo_description -%}{%- render 'seo-description' -%}{%- endcapture -%}
+{%- liquid
+  assign og_title = page_title | default: shop.name
+  assign og_url   = canonical_url | default: request.origin
+
+  if template contains 'entry.blog-posts'
+    assign og_type = 'article'
+  else
+    assign og_type = 'website'
+  endif
+
+  assign robots = ''
+  if template == '404' or template == 'search' or template contains 'search.'
+    assign robots = 'noindex,follow'
+  elsif page_noindex
+    assign robots = 'noindex, follow'
+  endif
+
+  assign app_store_id = ''
+  assign app_store_url = site.profile.app_store_url | default: ''
+  if app_store_url contains '/id'
+    assign app_store_id = app_store_url | split: '/id' | last | split: '?' | first | split: '/' | first | split: '#' | first
+    assign app_store_id_rest = app_store_id | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+    if app_store_id_rest != blank
+      assign app_store_id = ''
+    endif
+  endif
+-%}
+
+<meta name="description" content="{{ seo_description | escape }}">
+{%- if robots != blank -%}
+  <meta name="robots" content="{{ robots }}">
+{%- endif -%}
+
+{%- comment -%} Open Graph {%- endcomment -%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:url" content="{{ og_url | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:locale" content="{{ request.locale.iso_code | replace: '-', '_' }}">
+{%- if page_image -%}
+  <meta property="og:image" content="{{ page_image | escape }}">
+  <meta property="og:image:secure_url" content="{{ page_image | escape }}">
+  <meta property="og:image:alt" content="{{ og_title | escape }}">
+{%- endif -%}
+{%- if og_type == 'article' -%}
+  {%- capture published_time -%}{%- render 'iso-date', date: entry.published_at -%}{%- endcapture -%}
+  {%- capture modified_time -%}{%- render 'iso-date', date: entry.updated_at -%}{%- endcapture -%}
+  <meta property="article:published_time" content="{{ published_time }}">
+  <meta property="article:modified_time" content="{{ modified_time }}">
+{%- endif -%}
+
+{%- comment -%} X card {%- endcomment -%}
+{%- comment -%} The X account is the link's first path segment after the host, without a query or a leading @; a bare network root (https://x.com/, as a placeholder link is) names no account and prints nothing. {%- endcomment -%}
+{%- if settings.social_twitter != blank -%}
+  {%- assign twitter_url = settings.social_twitter | split: '?' | first | split: '#' | first -%}
+  {%- assign twitter_parts = twitter_url | split: '/' -%}
+  {%- assign twitter_at = 1 -%}{%- if twitter_url contains '://' -%}{%- assign twitter_at = 3 -%}{%- endif -%}
+  {%- assign twitter_handle = twitter_parts[twitter_at] | remove_first: '@' | strip -%}
+  {%- if twitter_handle != blank -%}<meta name="twitter:site" content="@{{ twitter_handle | escape }}">{%- endif -%}
+{%- endif -%}
+{%- if page_image -%}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ page_image | escape }}">
+  <meta name="twitter:image:alt" content="{{ og_title | escape }}">
+{%- else -%}
+  <meta name="twitter:card" content="summary">
+{%- endif -%}
+<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:description" content="{{ seo_description | escape }}">
+
+{%- comment -%} Apple Smart App Banner: only for an App Store link whose id is all digits {%- endcomment -%}
+{%- if app_store_id != blank -%}
+  <meta name="apple-itunes-app" content="app-id={{ app_store_id }}">
+{%- endif -%}

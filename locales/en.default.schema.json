@@ -1,0 +1,1382 @@
+{
+  "blocks": {
+    "button": {
+      "name": "Button",
+      "settings": {
+        "label": {
+          "label": "Label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Black"
+          },
+          "options__2": {
+            "label": "Accent, for the one main action"
+          },
+          "options__3": {
+            "label": "Outline"
+          }
+        }
+      }
+    },
+    "group": {
+      "name": "Row",
+      "settings": {
+        "gap": {
+          "label": "Space between"
+        },
+        "justify": {
+          "label": "Align items",
+          "options__1": {
+            "label": "Start"
+          },
+          "options__2": {
+            "label": "Centre"
+          },
+          "options__3": {
+            "label": "End"
+          },
+          "options__4": {
+            "label": "Spread apart"
+          }
+        }
+      }
+    },
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "size": {
+          "label": "Size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          },
+          "options__4": {
+            "label": "Very large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "image": {
+      "name": "Image",
+      "settings": {
+        "caption": {
+          "label": "Caption"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "max_width": {
+          "label": "Width"
+        },
+        "ratio": {
+          "label": "Shape",
+          "options__1": {
+            "label": "Natural shape"
+          },
+          "options__2": {
+            "label": "Square"
+          },
+          "options__3": {
+            "label": "Portrait"
+          },
+          "options__4": {
+            "label": "Landscape"
+          }
+        }
+      }
+    },
+    "text": {
+      "name": "Text",
+      "settings": {
+        "size": {
+          "label": "Size",
+          "options__1": {
+            "label": "Regular"
+          },
+          "options__2": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    }
+  },
+  "sections": {
+    "all": {
+      "alignment": {
+        "label": "Text alignment",
+        "options__1": {
+          "label": "Start"
+        },
+        "options__2": {
+          "label": "Centre"
+        }
+      },
+      "color_scheme": {
+        "info": "Colours for this section. Change them for the whole site in Theme settings.",
+        "label": "Colour scheme"
+      },
+      "padding_bottom": {
+        "label": "Space below"
+      },
+      "padding_top": {
+        "info": "Phones use a little over half of this.",
+        "label": "Space above"
+      },
+      "text": {
+        "button": "Button",
+        "spacing": "Spacing"
+      },
+      "width": {
+        "info": "How far the content reaches across the page.",
+        "label": "Content width",
+        "options__1": {
+          "label": "Narrow"
+        },
+        "options__2": {
+          "label": "Medium"
+        },
+        "options__3": {
+          "label": "Full page width"
+        }
+      },
+      "heading": {
+        "label": "Headline"
+      },
+      "subheading": {
+        "label": "Text under the headline"
+      },
+      "anchor": {
+        "label": "Anchor",
+        "info": "A name for this part of the page, so a link to #name lands here. Letters, numbers and hyphens."
+      }
+    },
+    "footer": {
+      "blocks": {
+        "menu": {
+          "name": "Menu column",
+          "settings": {
+            "menu": {
+              "label": "Menu"
+            },
+            "title": {
+              "info": "With a heading the menu is a column. Without one its links sit in the bottom line beside the copyright, which suits legal pages such as a privacy policy.",
+              "label": "Heading"
+            }
+          }
+        }
+      },
+      "name": "Footer",
+      "presets": {
+        "preset_1": "Footer"
+      },
+      "settings": {
+        "built_with_link": {
+          "label": "Built with link"
+        },
+        "built_with_link_label": {
+          "info": "Shown after the text as a link, with the link below. Leave either empty to hide the link.",
+          "label": "Built with link label"
+        },
+        "built_with_text": {
+          "info": "Leave empty to show only the link.",
+          "label": "Built with text"
+        },
+        "copyright_text": {
+          "info": "Printed after the year and the site name.",
+          "label": "Text after the copyright"
+        },
+        "cta_label": {
+          "info": "Shown under the closing headline. Leave empty to hide the button.",
+          "label": "Button label"
+        },
+        "cta_link": {
+          "label": "Button link"
+        },
+        "description": {
+          "info": "Leave empty to hide.",
+          "label": "Short description"
+        },
+        "email": {
+          "info": "Shown as a link under the description. Leave empty to hide.",
+          "label": "Contact email"
+        },
+        "heading": {
+          "info": "A large line over the button at the top of the footer. Leave empty to hide both.",
+          "label": "Closing headline"
+        },
+        "show_built_with": {
+          "info": "A small line under the fine print that says the site is built with in1s, with an optional link.",
+          "label": "Show the built with in1s line"
+        },
+        "heading_accent": {
+          "label": "Headline accent",
+          "info": "Shown after the headline, outlined and filled with the accent colour."
+        },
+        "scroll_fill": {
+          "label": "Fill as the page ends",
+          "info": "The headline grows and the accent fills as the footer comes fully into view."
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "presets": {
+        "preset_1": "Header"
+      },
+      "settings": {
+        "cta_label": {
+          "info": "Leave empty to hide the button.",
+          "label": "Button label"
+        },
+        "cta_link": {
+          "label": "Button link"
+        },
+        "logo": {
+          "info": "Empty shows the in1s mark this theme ships.",
+          "label": "Logo"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "show_search": {
+          "label": "Show search"
+        },
+        "menu_list": {
+          "label": "List shown as a menu",
+          "info": "Its entries open from one button before the menu links, each with its icon and summary. A menu link to the same list is not shown twice."
+        },
+        "menu_list_label": {
+          "label": "Label of the list menu",
+          "info": "Empty uses the list name."
+        },
+        "menu_list_all_label": {
+          "label": "Link to the whole list"
+        }
+      }
+    },
+    "hero": {
+      "blocks": {
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "info": "A button with no link is not shown.",
+              "label": "Link"
+            },
+            "style": {
+              "label": "Style",
+              "options__1": {
+                "label": "Black"
+              },
+              "options__2": {
+                "label": "Accent, for the one main action"
+              },
+              "options__3": {
+                "label": "Outline"
+              },
+              "options__4": {
+                "label": "Text link"
+              }
+            }
+          }
+        }
+      },
+      "name": "Hero",
+      "presets": {
+        "preset_1": "Hero"
+      },
+      "settings": {
+        "eyebrow": {
+          "info": "Leave empty to hide.",
+          "label": "Small line above the headline"
+        },
+        "heading": {
+          "info": "Keep it short. It is set very large.",
+          "label": "Headline"
+        },
+        "text": {
+          "info": "One or two sentences. Leave empty to hide.",
+          "label": "Text"
+        }
+      }
+    },
+    "main-404": {
+      "name": "Page not found",
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "main-route": {
+      "name": "Page",
+      "settings": {
+        "show_title": {
+          "label": "Show page title"
+        }
+      }
+    },
+    "main-search": {
+      "name": "Search"
+    },
+    "main-tools": {
+      "name": "Tools list",
+      "settings": {
+        "heading": {
+          "info": "Leave empty to use the list's name.",
+          "label": "Headline"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "open_label": {
+          "label": "Card action"
+        },
+        "empty_text": {
+          "label": "When there are no tools"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Rich text",
+      "presets": {
+        "preset_1": "Rich text"
+      }
+    },
+    "tool-store-link": {
+      "name": "App link tool",
+      "headers": {
+        "service": "Tools service",
+        "start": "Start screen",
+        "checks": "Link checks",
+        "progress": "Progress",
+        "result": "Result",
+        "stop": "When it stops",
+        "failures": "Build failures",
+        "errors": "Request errors",
+        "new_form": "Not published yet: the form",
+        "new_checks": "Not published yet: checks"
+      },
+      "presets": {
+        "preset_1": "App link tool"
+      },
+      "blocks": {
+        "feature": {
+          "name": "Feature",
+          "settings": {
+            "name": {
+              "info": "The tools service's name for the feature. Store link: blog, contact_form, search, faq or testimonials. Not published yet: blog, contact_form, faq or launch_signup.",
+              "label": "Feature code"
+            },
+            "label": {
+              "label": "Label"
+            },
+            "checked": {
+              "label": "Ticked at the start"
+            },
+            "tool": {
+              "label": "Tab",
+              "options__1": {
+                "label": "I have a store link"
+              },
+              "options__2": {
+                "label": "My app isn't published yet"
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "api_base": {
+          "info": "The address the page sends links to, with no path. It answers only pages on in1s.com.",
+          "label": "Tools service address"
+        },
+        "turnstile_site_key": {
+          "info": "The public Cloudflare Turnstile key of the tools service. Never paste the secret key here.",
+          "label": "Security check site key"
+        },
+        "heading": {
+          "label": "Headline"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Link box label"
+        },
+        "link_hint": {
+          "label": "Link box hint"
+        },
+        "link_placeholder": {
+          "label": "Link box example"
+        },
+        "features_label": {
+          "label": "Features label"
+        },
+        "ownership_label": {
+          "label": "Permission tick"
+        },
+        "build_label": {
+          "label": "Build button"
+        },
+        "starting_label": {
+          "label": "Build button while starting"
+        },
+        "bot_waiting": {
+          "label": "Waiting for the security check"
+        },
+        "bot_unavailable": {
+          "label": "Security check did not load"
+        },
+        "missing_link": {
+          "label": "No link"
+        },
+        "bad_link": {
+          "label": "Not a store link"
+        },
+        "too_many_links": {
+          "label": "More than two links"
+        },
+        "same_store": {
+          "label": "Two links from one store"
+        },
+        "ownership_missing": {
+          "label": "Permission not ticked"
+        },
+        "field_link_unreadable": {
+          "info": "{store} is replaced by the store's name.",
+          "label": "Link refused"
+        },
+        "field_link_too_long": {
+          "label": "Link too long"
+        },
+        "store_google_play": {
+          "label": "Google Play name"
+        },
+        "store_app_store": {
+          "label": "App Store name"
+        },
+        "progress_heading": {
+          "label": "Headline"
+        },
+        "progress_text": {
+          "label": "Text"
+        },
+        "steps_label": {
+          "label": "Checklist name for screen readers"
+        },
+        "step_find_app": {
+          "label": "Step: finding the app"
+        },
+        "step_gather": {
+          "label": "Step: reading the listing"
+        },
+        "step_read": {
+          "label": "Step: understanding the app"
+        },
+        "step_design": {
+          "label": "Step: choosing a design"
+        },
+        "step_writing": {
+          "label": "Step: writing"
+        },
+        "step_building": {
+          "label": "Step: building"
+        },
+        "step_checking": {
+          "label": "Step: checking"
+        },
+        "step_other": {
+          "info": "Shown for a step the tools service adds later.",
+          "label": "Any other step"
+        },
+        "state_waiting": {
+          "info": "Read out after each step's name by screen readers.",
+          "label": "Waiting"
+        },
+        "state_running": {
+          "label": "In progress"
+        },
+        "state_done": {
+          "label": "Done"
+        },
+        "state_failed": {
+          "label": "Failed"
+        },
+        "elapsed": {
+          "info": "{time} is replaced by minutes and seconds.",
+          "label": "Time so far"
+        },
+        "reconnecting": {
+          "label": "Reconnecting"
+        },
+        "result_heading": {
+          "label": "Headline"
+        },
+        "result_text": {
+          "label": "Text"
+        },
+        "expires_hours": {
+          "info": "{count} is replaced by the hours left, from the time the tools service gives.",
+          "label": "Deleted in N hours"
+        },
+        "expires_hour": {
+          "label": "Deleted in 1 hour"
+        },
+        "expires_minutes": {
+          "info": "{count} is replaced by the minutes left, from the time the tools service gives.",
+          "label": "Deleted in N minutes (under an hour)"
+        },
+        "expires_minute": {
+          "label": "Deleted in 1 minute"
+        },
+        "view_label": {
+          "label": "Size switch name"
+        },
+        "phone_label": {
+          "label": "Phone"
+        },
+        "desktop_label": {
+          "label": "Desktop"
+        },
+        "keep_label": {
+          "label": "Keep button"
+        },
+        "keep_note": {
+          "info": "A small line under the Keep button. Leave empty to hide.",
+          "label": "Note under the Keep button"
+        },
+        "open_label": {
+          "label": "Open button"
+        },
+        "restart_label": {
+          "label": "Start over button"
+        },
+        "frame_title": {
+          "label": "Preview name for screen readers"
+        },
+        "stop_heading": {
+          "label": "Headline"
+        },
+        "retry_label": {
+          "label": "Try again button"
+        },
+        "claimed_heading": {
+          "label": "Kept: headline"
+        },
+        "claimed_text": {
+          "label": "Kept: text"
+        },
+        "expired_heading": {
+          "label": "Ended: headline"
+        },
+        "expired_text": {
+          "label": "Ended: text"
+        },
+        "links_unavailable": {
+          "label": "Preview could not be opened"
+        },
+        "try_returned": {
+          "label": "Try not used up"
+        },
+        "resets_at": {
+          "info": "{time} is replaced by a date and time in the visitor's own time zone.",
+          "label": "Try again after"
+        },
+        "retry_in": {
+          "info": "{seconds} is replaced by a countdown.",
+          "label": "Try again in"
+        },
+        "pick_label": {
+          "label": "Choose this app button"
+        },
+        "fail_not_found": {
+          "label": "App not found"
+        },
+        "fail_store_unreadable": {
+          "label": "Store page unreadable"
+        },
+        "fail_store_blocked": {
+          "label": "Store refused"
+        },
+        "fail_different_apps": {
+          "label": "Two different apps"
+        },
+        "fail_timed_out": {
+          "label": "Store too slow"
+        },
+        "fail_busy": {
+          "label": "Too busy to start"
+        },
+        "fail_generation_failed": {
+          "label": "Build failed"
+        },
+        "fail_refused": {
+          "label": "Build refused"
+        },
+        "fail_lost": {
+          "label": "Build lost"
+        },
+        "error_bad_request": {
+          "label": "Bad request"
+        },
+        "error_invalid_input": {
+          "label": "Details not accepted"
+        },
+        "error_unknown_tool": {
+          "label": "Tool unknown"
+        },
+        "error_forbidden_origin": {
+          "label": "Wrong website"
+        },
+        "error_bot_check_failed": {
+          "label": "Security check failed"
+        },
+        "error_not_found": {
+          "label": "Result gone"
+        },
+        "error_too_large": {
+          "label": "Too much text"
+        },
+        "error_unsupported_media_type": {
+          "label": "Unreadable request"
+        },
+        "error_rate_limited": {
+          "label": "Too many requests"
+        },
+        "error_limit_reached": {
+          "label": "Tries used up"
+        },
+        "error_too_many_attempts": {
+          "label": "Too many starts today"
+        },
+        "error_internal": {
+          "label": "Our fault"
+        },
+        "error_busy": {
+          "label": "Daily limit of the tool"
+        },
+        "error_busy_today": {
+          "label": "Daily building capacity"
+        },
+        "error_unavailable": {
+          "label": "Tool unavailable"
+        },
+        "error_bot_check_unavailable": {
+          "label": "Security check unreachable"
+        },
+        "error_network": {
+          "label": "No connection"
+        },
+        "error_generic": {
+          "label": "Anything else"
+        },
+        "new_text": {
+          "label": "Text, not published yet",
+          "info": "Shown under the heading on the \"not published yet\" tab, in place of the text above."
+        },
+        "tabs_label": {
+          "label": "Tabs name",
+          "info": "Read by screen readers before the two tabs."
+        },
+        "tab_link_label": {
+          "label": "Store link tab"
+        },
+        "tab_new_label": {
+          "label": "Not published yet tab"
+        },
+        "new_ownership_label": {
+          "label": "Ownership tick, not published yet"
+        },
+        "name_label": {
+          "label": "App name label"
+        },
+        "name_placeholder": {
+          "label": "App name example"
+        },
+        "description_label": {
+          "label": "Description label"
+        },
+        "description_hint": {
+          "label": "Description hint"
+        },
+        "description_placeholder": {
+          "label": "Description example"
+        },
+        "count_label": {
+          "label": "Character count",
+          "info": "{count} is replaced by the characters typed so far, {max} by the most allowed and {min} by the fewest."
+        },
+        "count_short_label": {
+          "label": "Character count, too short yet"
+        },
+        "logo_label": {
+          "label": "Logo label"
+        },
+        "logo_hint": {
+          "label": "Logo hint"
+        },
+        "logo_choose": {
+          "label": "Logo button"
+        },
+        "screenshots_label": {
+          "label": "Screenshots label"
+        },
+        "screenshots_hint": {
+          "label": "Screenshots hint"
+        },
+        "screenshots_choose": {
+          "label": "Screenshots button"
+        },
+        "drop_label": {
+          "label": "Drag and drop hint",
+          "info": "Shown beside the image buttons on screens with a mouse."
+        },
+        "remove_label": {
+          "label": "Remove image",
+          "info": "Screen readers hear it followed by the file's name."
+        },
+        "platforms_label": {
+          "label": "Platforms label"
+        },
+        "platform_ios": {
+          "label": "iPhone platform"
+        },
+        "platform_android": {
+          "label": "Android platform"
+        },
+        "uploading": {
+          "label": "Sending the images",
+          "info": "{percent} is replaced by how much has been sent."
+        },
+        "name_missing": {
+          "label": "No app name"
+        },
+        "name_too_long": {
+          "label": "App name too long",
+          "info": "{max} is replaced by the most characters allowed."
+        },
+        "description_missing": {
+          "label": "No description"
+        },
+        "description_too_short": {
+          "label": "Description too short",
+          "info": "{min} is replaced by the fewest characters allowed."
+        },
+        "description_too_long": {
+          "label": "Description too long"
+        },
+        "error_logo_missing": {
+          "label": "No logo"
+        },
+        "error_file_type": {
+          "label": "Not a PNG, JPEG or WebP image",
+          "info": "{file} is replaced by the file's name in quotes, or by the words below when the tools service refused it."
+        },
+        "error_file_too_large": {
+          "label": "Image over 8 MB"
+        },
+        "error_file_pixels": {
+          "label": "Image over 25 megapixels"
+        },
+        "error_file_unreadable": {
+          "label": "Image that cannot be opened"
+        },
+        "error_files_total": {
+          "label": "Images over 40 MB together"
+        },
+        "error_too_many_files": {
+          "label": "More than 6 screenshots"
+        },
+        "file_logo": {
+          "label": "The logo, in a message",
+          "info": "Replaces {file} when the tools service refused an image."
+        },
+        "file_screenshot": {
+          "label": "A screenshot, in a message"
+        },
+        "file_any": {
+          "label": "An image, in a message"
+        },
+        "step_check_files": {
+          "label": "Step: checking the images"
+        },
+        "checking_images": {
+          "label": "Build pressed while the images are checked"
+        }
+      }
+    },
+    "card-grid": {
+      "name": "Card grid",
+      "settings": {
+        "card_style": {
+          "label": "Card style",
+          "options__1": {
+            "label": "Outlined"
+          },
+          "options__2": {
+            "label": "Tinted"
+          }
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Card grid"
+      }
+    },
+    "steps": {
+      "name": "Steps",
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "illustration": {
+              "label": "Illustration",
+              "options__1": {
+                "label": "None"
+              },
+              "options__2": {
+                "label": "Picking a theme"
+              },
+              "options__3": {
+                "label": "Editing a page"
+              },
+              "options__4": {
+                "label": "Content, forms and a domain"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Steps"
+      },
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "info": "Scroll pins the band on wide screens while the steps slide sideways.",
+          "options__1": {
+            "label": "Grid"
+          },
+          "options__2": {
+            "label": "Scroll"
+          }
+        }
+      }
+    },
+    "pricing": {
+      "name": "Pricing",
+      "settings": {
+        "data_source": {
+          "label": "Plans list",
+          "info": "The Data List that holds one entry per plan. Each entry's title is the plan's name; put one feature per line."
+        },
+        "scroll_rise": {
+          "label": "Rise with the scroll",
+          "info": "The plans rise as the row scrolls in and are level when it is fully on screen. Wide screens only."
+        }
+      },
+      "presets": {
+        "preset_1": "Pricing"
+      }
+    },
+    "faq": {
+      "name": "Questions",
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Questions"
+      },
+      "settings": {
+        "art": {
+          "label": "Art",
+          "info": "A large question mark beside the questions, which turns and fills as the page scrolls.",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Question mark"
+          }
+        }
+      }
+    },
+    "kx": {
+      "eyebrow": {
+        "label": "Small line above the headline"
+      },
+      "heading_outline": {
+        "label": "Second headline line",
+        "info": "Drawn as an outline under the first line. Leave empty to hide."
+      }
+    },
+    "big-hero": {
+      "name": "Big hero",
+      "presets": {
+        "preset_1": "Big hero"
+      },
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "info": "Use the full width when a headline line is longer than about fifteen characters.",
+          "options__1": {
+            "label": "Headline beside the text, for short lines"
+          },
+          "options__2": {
+            "label": "Headline across the full width, text beneath"
+          }
+        },
+        "text": {
+          "label": "Text",
+          "info": "One or two sentences beside the headline."
+        },
+        "button_caption": {
+          "label": "Caption under the buttons",
+          "info": "One short line saying what the first button covers. Leave empty to hide."
+        },
+        "works_with": {
+          "label": "Works with",
+          "info": "One line of names under the buttons. Leave empty to hide."
+        },
+        "note_text": {
+          "label": "Note",
+          "info": "A short line with a moving orb, linking somewhere. Leave empty to hide."
+        },
+        "note_link": {
+          "label": "Note link"
+        },
+        "note_orb": {
+          "label": "Orb",
+          "options__1": {
+            "label": "Working"
+          },
+          "options__2": {
+            "label": "Searching"
+          },
+          "options__3": {
+            "label": "Connecting"
+          },
+          "options__4": {
+            "label": "Shaping"
+          },
+          "options__5": {
+            "label": "Composing"
+          },
+          "options__6": {
+            "label": "Weaving"
+          }
+        },
+        "scroll_motion": {
+          "label": "Move with the scroll",
+          "info": "As the page scrolls, the first and last lines part and an outlined line fills in."
+        }
+      },
+      "blocks": {
+        "line": {
+          "name": "Headline line",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "style": {
+              "label": "Style",
+              "options__1": {
+                "label": "Plain"
+              },
+              "options__2": {
+                "label": "Outline"
+              },
+              "options__3": {
+                "label": "Marked with the accent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "marquee": {
+      "name": "Moving words",
+      "presets": {
+        "preset_1": "Moving words"
+      },
+      "settings": {
+        "reverse": {
+          "label": "Move the other way"
+        },
+        "tilt": {
+          "label": "Tilt the band"
+        },
+        "speed": {
+          "label": "Time for one loop",
+          "info": "Longer is slower."
+        },
+        "scroll_tilt": {
+          "label": "Tilt further while scrolling",
+          "info": "Works with the tilted band. The band tilts a little more as it passes."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Word",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "stat-cards": {
+      "name": "Numbers",
+      "presets": {
+        "preset_1": "Numbers"
+      },
+      "blocks": {
+        "stat": {
+          "name": "Number",
+          "settings": {
+            "value": {
+              "label": "Number"
+            },
+            "prefix": {
+              "label": "Before the number",
+              "info": "For example $."
+            },
+            "suffix": {
+              "label": "After the number"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "settings": {
+        "count_with_scroll": {
+          "label": "Count with the scroll",
+          "info": "The numbers count as the row scrolls in and reach their value when it is fully on screen."
+        }
+      }
+    },
+    "feature-rows": {
+      "name": "Feature rows",
+      "presets": {
+        "preset_1": "Feature rows"
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link",
+              "info": "Optional. With a link, the whole row is the link."
+            }
+          }
+        }
+      }
+    },
+    "tool-showcase": {
+      "name": "Tool showcase",
+      "presets": {
+        "preset_1": "Tool showcase"
+      },
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "link_label": {
+          "label": "Second button label",
+          "info": "Leave empty to hide."
+        },
+        "link_url": {
+          "label": "Second button link"
+        },
+        "points": {
+          "label": "Short points",
+          "info": "One per line."
+        },
+        "demo_header": "Demo",
+        "demo_description": {
+          "label": "Demo description",
+          "info": "Read by screen readers in place of the animation."
+        },
+        "tab_link_label": {
+          "label": "First tab"
+        },
+        "tab_new_label": {
+          "label": "Second tab"
+        },
+        "field_label": {
+          "label": "Field label"
+        },
+        "field_placeholder": {
+          "label": "Field placeholder"
+        },
+        "chips": {
+          "label": "Feature chips",
+          "info": "Separate with commas."
+        },
+        "build_label": {
+          "label": "Build button"
+        },
+        "building_label": {
+          "label": "Build button while busy"
+        },
+        "progress_label": {
+          "label": "Progress label"
+        },
+        "step_find_app": {
+          "label": "Step: finding the app"
+        },
+        "step_gather": {
+          "label": "Step: reading the listing"
+        },
+        "step_read": {
+          "label": "Step: understanding the app"
+        },
+        "step_design": {
+          "label": "Step: choosing a design"
+        },
+        "step_writing": {
+          "label": "Step: writing the pages"
+        },
+        "step_building": {
+          "label": "Step: building"
+        },
+        "step_checking": {
+          "label": "Step: checking"
+        },
+        "ready_text": {
+          "label": "Ready text",
+          "info": "Shown after the website address."
+        },
+        "open_label": {
+          "label": "Open button"
+        }
+      },
+      "blocks": {
+        "sample": {
+          "name": "Sample app",
+          "settings": {
+            "name": {
+              "label": "App name"
+            },
+            "link": {
+              "label": "Store link"
+            },
+            "host": {
+              "label": "Website address",
+              "info": "The part before .in1s.com."
+            },
+            "color_1": {
+              "label": "Main colour"
+            },
+            "color_2": {
+              "label": "Second colour"
+            },
+            "color_3": {
+              "label": "Light colour"
+            },
+            "headline": {
+              "label": "Website headline"
+            },
+            "text": {
+              "label": "Website sentence"
+            },
+            "tags": {
+              "label": "Topics"
+            },
+            "features": {
+              "label": "Three features"
+            },
+            "quote": {
+              "label": "Review"
+            },
+            "questions": {
+              "label": "Questions"
+            }
+          }
+        }
+      }
+    },
+    "build-story": {
+      "name": "Site builds itself",
+      "settings": {
+        "site_name": {
+          "label": "Site name",
+          "info": "The drawn site's name."
+        },
+        "old_heading": {
+          "label": "First headline"
+        },
+        "new_heading": {
+          "label": "Edited headline",
+          "info": "Typed over the first headline during the second caption."
+        },
+        "subdomain": {
+          "label": "First address"
+        },
+        "domain": {
+          "label": "Own domain",
+          "info": "Shown in the address bar at the last caption."
+        },
+        "live_label": {
+          "label": "Live badge"
+        }
+      },
+      "blocks": {
+        "caption": {
+          "name": "Caption",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Site builds itself"
+      }
+    },
+    "agent-showcase": {
+      "name": "Agent showcase",
+      "presets": {
+        "preset_1": "Agent showcase"
+      },
+      "settings": {
+        "protocol_text": {
+          "label": "Closing sentence",
+          "info": "One or two sentences beside the button, for example naming the open standard agents connect with."
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "demo_header": "The played chat",
+        "demo_description": {
+          "label": "Description for screen readers",
+          "info": "The animation is decoration; this one sentence says what it shows."
+        },
+        "prompt": {
+          "label": "The request"
+        },
+        "done_text": {
+          "label": "Closing line"
+        },
+        "done_action": {
+          "label": "Closing action"
+        },
+        "site_address": {
+          "label": "Address in the browser"
+        },
+        "site_heading": {
+          "label": "Headline on the page"
+        },
+        "draft_label": {
+          "label": "Draft mark"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Agent step",
+          "settings": {
+            "text": {
+              "label": "Step"
+            }
+          }
+        },
+        "point": {
+          "name": "Point",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label",
+              "info": "Shown only with a link."
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    }
+  }
+}

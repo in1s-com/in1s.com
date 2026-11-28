@@ -1,0 +1,21 @@
+{%- comment -%}
+  The features a tool of the app-link page (sections/tool-store-link.liquid) offers, as ticked pills: the section's
+  `feature` blocks whose `tool` is the one given (a block saved before the setting existed is `store-link`'s). Prints
+  nothing when the tool has no feature, so the page then sends no `wanted` and the service keeps every feature.
+  Usage: render 'tool-features', blocks: section.blocks, tool: 'store-link', legend: section.settings.features_label
+{%- endcomment -%}
+{%- capture tool_feature_chips -%}
+  {%- for block in blocks -%}
+    {%- assign tool_feature_tool = block.settings.tool | default: 'store-link' -%}
+    {%- if block.type == 'feature' and block.settings.name != blank and tool_feature_tool == tool -%}
+      {%- assign tool_feature_label = block.settings.label | default: block.settings.name -%}
+      {%- render 'tool-chip', name: 'wanted', value: block.settings.name, label: tool_feature_label, checked: block.settings.checked, attributes: block.in1s_attributes -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tool_feature_chips != blank -%}
+  <fieldset class="tool__features">
+    <legend class="tool__label">{{ legend | escape }}</legend>
+    <div class="tool__chips">{{ tool_feature_chips }}</div>
+  </fieldset>
+{%- endif -%}

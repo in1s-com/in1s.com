@@ -1,0 +1,29 @@
+{
+  "handle": "footer-menu",
+  "title": {
+    "en": "Footer Menu"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Terms of Service"
+      },
+      "type": "http_link",
+      "value": "/terms"
+    },
+    {
+      "title": {
+        "en": "Privacy Policy"
+      },
+      "type": "http_link",
+      "value": "/policy"
+    },
+    {
+      "title": {
+        "en": "Cookie Policy"
+      },
+      "type": "http_link",
+      "value": "/cookies"
+    }
+  ]
+}

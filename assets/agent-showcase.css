@@ -1,0 +1,212 @@
+/* The agent band (sections/agent-showcase.liquid): a played chat beside a browser, then the points and the closing row.
+   Everything is visible by default. assets/agent-showcase.js adds `is-armed` (the steps and the page blocks hide) and,
+   once the band is seen, `is-play` (they come in one by one, by their `--i`). */
+
+.kx-agent__demo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-block-start: 36px;
+}
+
+.kx-agent__chat,
+.kx-agent__browser {
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-card, 20px);
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.kx-agent__chat { display: grid; align-content: start; gap: 18px; padding: 24px; }
+
+.kx-agent__ask {
+  justify-self: end;
+  max-width: 34ch;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border-end-end-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.kx-agent__steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.kx-agent__step { display: flex; gap: 12px; align-items: center; }
+
+.kx-agent__tick {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.kx-agent__tick::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-start: 7px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-accent-text, #000);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.kx-agent__done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.kx-agent__publish {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: var(--color-accent-text, #000);
+  font-size: 0.875rem;
+}
+
+.kx-agent__chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 12px 16px;
+  border-block-end: 1.5px solid var(--color-text);
+}
+
+.kx-agent__chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-border); }
+
+.kx-agent__url {
+  margin-inline-start: 10px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--color-card-background);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.kx-agent__page { position: relative; display: grid; gap: 14px; padding: 20px; }
+
+/* The draft mark sits over the end of this row, so the row keeps that space free. */
+.kx-agent__nav { display: flex; gap: 10px; align-items: center; min-height: 24px; padding-inline-end: 84px; }
+.kx-agent__nav b { width: 22px; height: 22px; margin-inline-end: auto; border-radius: 7px; background: var(--color-accent); }
+.kx-agent__nav span { width: 36px; height: 8px; border-radius: 4px; background: var(--color-border); }
+
+.kx-agent__top { display: grid; gap: 8px; justify-items: start; padding: 20px; border-radius: 14px; background: var(--color-card-background); }
+.kx-agent__top p { margin: 0 0 4px; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+.kx-agent__top span { width: 70%; height: 8px; border-radius: 4px; background: var(--color-border); }
+.kx-agent__top span + span { width: 46%; }
+.kx-agent__top i { width: 88px; height: 26px; margin-block-start: 6px; border-radius: 9999px; background: var(--color-text); }
+
+.kx-agent__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kx-agent__cards span { height: 64px; border-radius: 12px; background: var(--color-card-background); box-shadow: inset 0 -18px 0 var(--color-border); }
+
+.kx-agent__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.kx-agent__form span { height: 30px; border: 1.5px solid var(--color-border); border-radius: 9px; }
+.kx-agent__form i { width: 64px; height: 30px; border-radius: 9px; background: var(--color-accent); }
+
+.kx-agent__draft {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 20px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kx-agent__draft:empty { display: none; }
+
+.kx-agent__points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-block-start: 20px;
+}
+
+.kx-agent__point {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 24px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-card, 20px);
+}
+
+.kx-agent__point-title { font-size: 1.375rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.kx-agent__point-text { margin: 0; color: var(--color-text-secondary); }
+
+.kx-agent__point-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.kx-agent__point-link svg { width: 16px; height: 16px; }
+[dir="rtl"] .kx-agent__point-link svg { transform: scaleX(-1); }
+
+.kx-agent__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: 32px;
+}
+
+.kx-agent__protocol { flex: 1 1 320px; max-width: 62ch; margin: 0; color: var(--color-text-secondary); }
+
+/* Played in: armed by the script, then released step by step. */
+.kx-agent__demo.is-armed .kx-agent__step,
+.kx-agent__demo.is-armed .kx-agent__done,
+.kx-agent__demo.is-armed .kx-agent__blk {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.kx-agent__demo.is-armed.is-play .kx-agent__step,
+.kx-agent__demo.is-armed.is-play .kx-agent__done,
+.kx-agent__demo.is-armed.is-play .kx-agent__blk {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 1) * 0.7s);
+}
+
+/* The page block a step builds lands just after that step's tick. */
+.kx-agent__demo.is-armed.is-play .kx-agent__blk { transition-delay: calc(var(--i, 1) * 0.7s + 0.3s); }
+
+@media (max-width: 899px) {
+  .kx-agent__demo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 699px) {
+  .kx-agent__foot .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-agent__demo.is-armed .kx-agent__step,
+  .kx-agent__demo.is-armed .kx-agent__done,
+  .kx-agent__demo.is-armed .kx-agent__blk {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

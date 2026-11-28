@@ -1,0 +1,14 @@
+{%- comment -%}
+  A band's centred headline and the line under it, read from the section's `heading` and `text` settings.
+  Usage: render 'section-head', heading: section.settings.heading, text: section.settings.text
+{%- endcomment -%}
+{%- if heading != blank or text != blank -%}
+  <header class="band-head">
+    {%- if heading != blank -%}
+      <h2 class="band-head__title" data-setting-id="heading" data-setting-type="text">{{ heading | escape }}</h2>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <p class="band-head__text" data-setting-id="text" data-setting-type="textarea">{{ text | escape }}</p>
+    {%- endif -%}
+  </header>
+{%- endif -%}

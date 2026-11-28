@@ -1,0 +1,20 @@
+{% comment %}Reserved block wrapper: accepts theme blocks for programmatic use and is hidden from the section palette.{% endcomment %}
+<div class="blocks-wrapper" {{ section.in1s_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Blocks",
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocks"
+    }
+  ]
+}
+{% endschema %}

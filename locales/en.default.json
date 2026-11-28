@@ -1,0 +1,62 @@
+{
+  "accessibility": {
+    "close_menu": "Close menu",
+    "language": "Language",
+    "language_change": "Change language",
+    "main_navigation": "Main navigation",
+    "mobile_navigation": "Mobile navigation",
+    "open_menu": "Open menu",
+    "skip_to_content": "Skip to content",
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok",
+      "twitter": "X (Twitter)",
+      "youtube": "YouTube"
+    }
+  },
+  "general": {
+    "pagination": {
+      "label": "Pagination",
+      "next": "Next",
+      "page": "Page",
+      "previous": "Previous"
+    },
+    "password_page": {
+      "login_form_error": "That password is not right. Try again.",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "login_password_button": "Enter using password",
+      "opening_soon": "Opening soon",
+      "opening_soon_subtext": "Be the first to know when we launch."
+    }
+  },
+  "search": {
+    "no_results": "No results found",
+    "no_results_message": "Try a different word.",
+    "placeholder": "Search this site",
+    "result_for": "result for",
+    "results_for": "results for",
+    "submit": "Search",
+    "title": "Search"
+  },
+  "sections": {
+    "pricing": {
+      "empty": "Choose the Data List that holds the plans, and add an entry for each plan."
+    },
+    "steps": {
+      "illustration": {
+        "address": "your-site.in1s.com",
+        "online": "Online",
+        "headline": "Small habits, every day.",
+        "block_a": "Testimonials",
+        "block_b": "FAQ",
+        "rows": "Morning routine|Weekly review|Habit coaching",
+        "domain": "yourbrand.com",
+        "connected": "Connected"
+      }
+    }
+  }
+}

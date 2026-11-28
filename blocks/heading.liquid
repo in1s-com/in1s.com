@@ -1,0 +1,48 @@
+{%- if block.settings.text != blank -%}
+  <h2 class="block block-heading--{{ block.settings.size }}" {{ block.in1s_attributes }} data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</h2>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.heading.name",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M6 4v16M18 4v16M6 12h12\"/></svg>",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Heading",
+      "label": "t:blocks.heading.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "default": "md",
+      "label": "t:blocks.heading.settings.size.label",
+      "options": [
+        {
+          "value": "xs",
+          "label": "t:blocks.heading.settings.size.options__1.label"
+        },
+        {
+          "value": "sm",
+          "label": "t:blocks.heading.settings.size.options__2.label"
+        },
+        {
+          "value": "md",
+          "label": "t:blocks.heading.settings.size.options__3.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:blocks.heading.settings.size.options__4.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Heading",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

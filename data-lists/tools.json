@@ -1,0 +1,63 @@
+{
+  "handle": "tools",
+  "name": "Tools",
+  "description": "The free tools on in1s.com, one entry per tool page",
+  "route_prefix": "tools",
+  "page_config": "both",
+  "default_sort_field": null,
+  "default_sort_direction": "asc",
+  "entries_per_page": 12,
+  "fields": [
+    {
+      "id": "card_title",
+      "type": "text",
+      "label": "Card title",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "summary",
+      "type": "textarea",
+      "label": "Summary",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
+      "id": "icon",
+      "type": "select",
+      "label": "Icon",
+      "required": false,
+      "translatable": false,
+      "filterable": false,
+      "options": [
+        {
+          "value": "app-to-website",
+          "label": {
+            "l10n": true,
+            "en": "Phone to website"
+          }
+        },
+        {
+          "value": "tool",
+          "label": {
+            "l10n": true,
+            "en": "Tool"
+          }
+        }
+      ]
+    }
+  ],
+  "seed_entries": [
+    {
+      "title": "App",
+      "is_published": true,
+      "data": {
+        "card_title": "App to website",
+        "summary": "Paste your app's Google Play or App Store link and watch a website for it being built in a few minutes.",
+        "icon": "app-to-website"
+      }
+    }
+  ]
+}

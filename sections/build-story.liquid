@@ -1,0 +1,103 @@
+{%- comment -%}
+  A website builds itself while the band is pinned (assets/scroll-story.js): its parts arrive one by one, the heading
+  is retyped live during the second caption, and the address changes from the subdomain to the domain at the last one.
+  The captions are blocks (up to three), shown one at a time. On phones, under reduced motion, without the script and
+  in the theme editor nothing is pinned: every caption is listed and the site is shown finished. The site is drawn,
+  not real: it is hidden from assistive technology, and its words are the section's settings.
+{%- endcomment -%}
+<section class="sx-build{% unless is_editing %} sx-build--pin{% endunless %} color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} {{ section.in1s_attributes }} data-sx="build-story" data-sx-p="pin">
+  {{ 'scroll-story.css' | asset_url | stylesheet_tag }}
+  <div class="sx-build__stage">
+    <div>
+      <div class="sx-build__captions">
+        {%- for block in section.blocks -%}
+          <div class="sx-build__caption" {{ block.in1s_attributes }} data-sx-cap>
+            {%- if block.settings.eyebrow != blank -%}<p class="kx-eyebrow" data-setting-id="eyebrow" data-setting-type="text">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h2 data-setting-id="title" data-setting-type="text">
+                {%- case block.settings.style -%}
+                  {%- when 'outline' -%}<span class="kx-outline">{{ block.settings.title | escape }}</span>
+                  {%- when 'mark' -%}<span class="kx-hero__line--mark">{{ block.settings.title | escape }}</span>
+                  {%- else -%}{{ block.settings.title | escape }}
+                {%- endcase -%}
+              </h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}<p data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="sx-build__progress" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="sx-mock" aria-hidden="true">
+      {%- if section.settings.live_label != blank -%}<span class="sx-mock__live" data-sx-t style="--sx-t: 0.8">● {{ section.settings.live_label | escape }}</span>{%- endif -%}
+      <div class="sx-mock__bar"><i></i><i></i><i></i><span class="sx-mock__url" data-sx-sub="{{ section.settings.subdomain | escape }}" data-sx-domain="{{ section.settings.domain | escape }}" data-setting-id="domain" data-setting-type="text">{{ section.settings.domain | escape }}</span></div>
+      <div class="sx-mock__body">
+        <div class="sx-mock__nav" data-sx-t style="--sx-t: 0.04"><span data-setting-id="site_name" data-setting-type="text">{{ section.settings.site_name | escape }}</span><i></i></div>
+        <div class="sx-mock__hero" data-sx-t style="--sx-t: 0.13">
+          <p class="sx-mock__heading" data-sx-from="{{ section.settings.old_heading | escape }}" data-sx-to="{{ section.settings.new_heading | escape }}" data-setting-id="new_heading" data-setting-type="text">{{ section.settings.new_heading | escape }}</p>
+          <span class="sx-mock__photo"></span>
+        </div>
+        <div class="sx-mock__cards" data-sx-t style="--sx-t: 0.24"><i></i><i></i><i></i></div>
+        <div class="sx-mock__form" data-sx-t style="--sx-t: 0.56"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'scroll-story.js' | asset_url }}" defer></script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.build-story.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "limit": 1,
+  "max_blocks": 3,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    { "type": "text", "id": "site_name", "default": "Tidy Habits", "label": "t:sections.build-story.settings.site_name.label", "info": "t:sections.build-story.settings.site_name.info" },
+    { "type": "text", "id": "old_heading", "default": "Small habits, every day.", "label": "t:sections.build-story.settings.old_heading.label" },
+    { "type": "text", "id": "new_heading", "default": "Tiny habits. Big days.", "label": "t:sections.build-story.settings.new_heading.label", "info": "t:sections.build-story.settings.new_heading.info" },
+    { "type": "text", "id": "subdomain", "default": "tidy-habits.in1s.com", "label": "t:sections.build-story.settings.subdomain.label" },
+    { "type": "text", "id": "domain", "default": "tidyhabits.com", "label": "t:sections.build-story.settings.domain.label", "info": "t:sections.build-story.settings.domain.info" },
+    { "type": "text", "id": "live_label", "default": "Live", "label": "t:sections.build-story.settings.live_label.label" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" }
+  ],
+  "blocks": [
+    {
+      "type": "caption",
+      "name": "t:sections.build-story.blocks.caption.name",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+        { "type": "text", "id": "title", "default": "Build it.", "label": "t:sections.build-story.blocks.caption.settings.title.label" },
+        {
+          "type": "select",
+          "id": "style",
+          "default": "plain",
+          "label": "t:sections.big-hero.blocks.line.settings.style.label",
+          "options": [
+            { "value": "plain", "label": "t:sections.big-hero.blocks.line.settings.style.options__1.label" },
+            { "value": "outline", "label": "t:sections.big-hero.blocks.line.settings.style.options__2.label" },
+            { "value": "mark", "label": "t:sections.big-hero.blocks.line.settings.style.options__3.label" }
+          ]
+        },
+        { "type": "textarea", "id": "text", "label": "t:sections.build-story.blocks.caption.settings.text.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.build-story.presets.preset_1",
+      "blocks": [
+        { "type": "caption", "settings": { "title": "Build it.", "style": "plain" } },
+        { "type": "caption", "settings": { "title": "Edit it live.", "style": "outline" } },
+        { "type": "caption", "settings": { "title": "Publish it.", "style": "mark" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+{%- comment -%} The colour schemes and design tokens, shared by both layouts (the in1s design system's tokens as settings). {%- endcomment -%}
+{%- style -%}
+  :root {
+    --color-background: #ffffff;
+    --color-text: #000000;
+    --color-text-secondary: #6e6e73;
+    --color-primary-button: #000000;
+    --color-primary-button-text: #ffffff;
+    --color-secondary-button: #ffffff;
+    --color-secondary-button-text: #000000;
+    --color-accent: #ff90e8;
+    --color-accent-text: #000000;
+    --color-border: #d6d6d6;
+    --color-card-background: #f5f5f7;
+    --color-error: #c62828;
+  }
+
+  {% for scheme in settings.color_schemes %}
+    {% if forloop.index == 1 %}:root,{% endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      {% if scheme.settings.background_gradient != blank %}--gradient-background: {{ scheme.settings.background_gradient }};{% else %}--gradient-background: {{ scheme.settings.background }};{% endif %}
+      --color-text: {{ scheme.settings.text }};
+      --color-text-secondary: {{ scheme.settings.text_secondary }};
+      --color-primary-button: {{ scheme.settings.primary_button }};
+      --color-primary-button-text: {{ scheme.settings.primary_button_label }};
+      --color-secondary-button: {{ scheme.settings.secondary_button }};
+      --color-secondary-button-text: {{ scheme.settings.secondary_button_label }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-accent-text: {{ scheme.settings.accent_label }};
+      --color-border: {{ scheme.settings.border }};
+      --color-card-background: {{ scheme.settings.card_background }};
+      --color-error: {{ scheme.settings.error }};
+    }
+
+    .color-{{ scheme.id }} {
+      color: var(--color-text);
+      background: var(--gradient-background);
+    }
+  {% endfor %}
+
+  :root {
+    --font-heading: {{ settings.font_heading.family }}, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: {{ settings.font_body.family }}, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-heading-weight: {{ settings.font_heading_weight }};
+    --font-body-scale: {{ settings.font_body_scale | times: 0.01 }};
+    --heading-tracking: {{ settings.heading_tracking | times: 0.001 }}em;
+    --page-width: {{ settings.page_width }}px;
+    --page-background: {{ settings.page_background | default: '#eef0f3' }};
+    --page-glow: {{ settings.page_glow | default: '#ffe3f8' }};
+    --radius-shell: {{ settings.border_radius }}px;
+    --radius-card: {{ settings.border_radius | times: 0.72 | round: 0 }}px;
+    --radius-field: {{ settings.border_radius | times: 0.5 | round: 0 }}px;
+  }
+
+  {{ settings.font_heading | font_face }}
+  {{ settings.font_body | font_face }}
+{%- endstyle -%}

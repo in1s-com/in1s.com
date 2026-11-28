@@ -1,0 +1,29 @@
+{
+  "handle": "main-menu",
+  "title": {
+    "en": "Main Menu"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Tools"
+      },
+      "type": "http_link",
+      "value": "/tools/app"
+    },
+    {
+      "title": {
+        "en": "Pricing"
+      },
+      "type": "http_link",
+      "value": "/#pricing"
+    },
+    {
+      "title": {
+        "en": "Sign in"
+      },
+      "type": "http_link",
+      "value": "https://accounts.in1s.com"
+    }
+  ]
+}

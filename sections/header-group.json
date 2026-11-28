@@ -1,0 +1,21 @@
+{
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "show_search": false,
+        "cta_label": "Start building",
+        "cta_link": "https://accounts.in1s.com",
+        "color_scheme": "scheme-1",
+        "menu_list": "tools",
+        "menu_list_label": "Tools",
+        "menu_list_all_label": "All tools"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}
