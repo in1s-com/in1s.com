@@ -359,24 +359,31 @@
 
 .tool-upload[hidden] { display: none; }
 
+/* A native <progress>: the element is the track, the browser's own part is the fill (one rule per engine, since a
+   rule naming both engines' parts is dropped by each). */
 .tool-upload__track {
-  height: 8px;
-  overflow: hidden;
+  display: block;
+  inline-size: 100%;
+  block-size: 8px;
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
   border-radius: 9999px;
   background: var(--tool-line);
 }
 
-.tool-upload__fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
+.tool-upload__track::-webkit-progress-bar { background: transparent; }
+
+.tool-upload__track::-webkit-progress-value {
+  border-radius: 9999px;
   background: var(--color-text);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left center;
-  transition: transform 0.2s ease;
+  transition: inline-size 0.2s ease;
 }
 
-[dir="rtl"] .tool-upload__fill { transform-origin: right center; }
+.tool-upload__track::-moz-progress-bar {
+  border-radius: 9999px;
+  background: var(--color-text);
+}
 
 .tool-upload__text {
   text-align: center;
@@ -576,6 +583,25 @@
 }
 
 .tool__wait:empty { display: none; }
+
+/* The way to the page that explains every step: quiet, under the build button and under the checklist. */
+.tool__how { margin-block-start: 16px; text-align: center; }
+
+.tool__how-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tool__how-link svg { flex: none; width: 16px; height: 16px; }
+[dir="rtl"] .tool__how-link svg { transform: scaleX(-1); }
 
 /* ── The app, as soon as the tools service names it ── */
 
@@ -913,6 +939,7 @@
   .tool-step--skeleton .tool-step__bar { animation: none; background: var(--tool-line-strong); }
 
   .tool-tabs__tab,
-  .tool-drop__zone,
-  .tool-upload__fill { transition: none; }
+  .tool-drop__zone { transition: none; }
+
+  .tool-upload__track::-webkit-progress-value { transition: none; }
 }

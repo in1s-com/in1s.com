@@ -3,6 +3,12 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.2.0 - 2026-11-29
+
+- A "How it works" page for the App to website tool (/how-app-to-website-works), linked from the tool under the Build
+  button and under the progress list.
+- The image upload's progress bar is a native `<progress>` element.
+
 ## 1.1.0 - 2026-11-28
 
 - Pricing cards redesigned: prices, lists and buttons line up across cards, check marks on every feature, the

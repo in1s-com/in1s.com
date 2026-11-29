@@ -831,6 +831,16 @@
         },
         "checking_images": {
           "label": "Build pressed while the images are checked"
+        },
+        "how_label": {
+          "label": "Link to how it works",
+          "info": "Shown under the button and under the progress list. Leave empty to hide."
+        },
+        "how_progress_label": {
+          "label": "Link to how it works, while building"
+        },
+        "how_link": {
+          "label": "How it works page"
         }
       }
     },
@@ -1380,6 +1390,215 @@
             }
           }
         }
+      }
+    },
+    "pipeline": {
+      "name": "Process line",
+      "settings": {
+        "input_label": {
+          "label": "What goes in",
+          "info": "Shown before the first stage. Leave empty to hide."
+        },
+        "output_label": {
+          "label": "What comes out",
+          "info": "Shown after the last stage. Leave empty to hide."
+        }
+      },
+      "blocks": {
+        "stage": {
+          "name": "Stage",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "None"
+              },
+              "options__2": {
+                "label": "Reading"
+              },
+              "options__3": {
+                "label": "Design"
+              },
+              "options__4": {
+                "label": "Writing"
+              },
+              "options__5": {
+                "label": "Building"
+              },
+              "options__6": {
+                "label": "Checking"
+              }
+            },
+            "anchor": {
+              "label": "Links to",
+              "info": "The anchor of a part of this page (without #). The stage becomes a link to it."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Process line"
+      }
+    },
+    "engine-chapter": {
+      "name": "Explainer chapter",
+      "settings": {
+        "number": {
+          "label": "Number",
+          "info": "Drawn large above the headline, for example 01. Leave empty to hide."
+        },
+        "text": {
+          "label": "Summary",
+          "info": "Two or three plain sentences: what happens in this chapter."
+        },
+        "illustration": {
+          "label": "Illustration",
+          "options__none": {
+            "label": "None"
+          },
+          "options__input": {
+            "label": "The tool's form"
+          },
+          "options__listing": {
+            "label": "Reading a store listing"
+          },
+          "options__brand": {
+            "label": "Logo and screens to colours and feel"
+          },
+          "options__design": {
+            "label": "Picking a design"
+          },
+          "options__writing": {
+            "label": "A headline that fits"
+          },
+          "options__checks": {
+            "label": "Lines checked"
+          },
+          "options__pictures": {
+            "label": "Screenshots placed"
+          },
+          "options__icon": {
+            "label": "Browser tab icon"
+          },
+          "options__policies": {
+            "label": "A policy copied"
+          },
+          "options__finish": {
+            "label": "Final checks"
+          },
+          "options__result": {
+            "label": "The finished website"
+          }
+        },
+        "layout": {
+          "label": "Summary side",
+          "options__1": {
+            "label": "Start"
+          },
+          "options__2": {
+            "label": "End"
+          }
+        }
+      },
+      "blocks": {
+        "mechanism": {
+          "name": "Detail",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "example": {
+          "name": "Example",
+          "settings": {
+            "label": {
+              "label": "Tag"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "before_label": {
+              "label": "First side's label"
+            },
+            "before": {
+              "label": "What came in"
+            },
+            "after_label": {
+              "label": "Second side's label",
+              "info": "Say the outcome in words too, for example \"Left out\": the mark beside it is a picture only."
+            },
+            "after": {
+              "label": "What the website shows"
+            },
+            "verdict": {
+              "label": "Outcome",
+              "options__1": {
+                "label": "Kept"
+              },
+              "options__2": {
+                "label": "Changed"
+              },
+              "options__3": {
+                "label": "Left out"
+              }
+            }
+          }
+        },
+        "note": {
+          "name": "Note",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Explainer chapter"
+      }
+    },
+    "cta-band": {
+      "name": "Closing band",
+      "blocks": {
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Style",
+              "options__1": {
+                "label": "Primary"
+              },
+              "options__2": {
+                "label": "Accent"
+              },
+              "options__3": {
+                "label": "Outline"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": "Closing band"
       }
     }
   }

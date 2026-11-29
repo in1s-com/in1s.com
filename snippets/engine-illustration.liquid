@@ -1,0 +1,151 @@
+{%- comment -%}
+  A small drawn scene for an engine chapter, made of plain shapes and inline SVG (assets/engine.css). Decoration only:
+  hidden from assistive technology, because the chapter's own text says everything a scene shows; its few words come
+  from the theme's strings (`sections.engine.illustration`). Its parts appear one after another as the scene scrolls
+  into view (`.is-in`, assets/engine.js); under reduced motion, without the script and in the theme editor it is
+  complete from the start.
+  Usage: render 'engine-illustration', kind: section.settings.illustration
+  Kinds: input | listing | brand | design | writing | checks | pictures | icon | policies | finish | result
+  The `checks` lines are one string, separated by |, each starting with + (passes) or - (sent back).
+  (anything else renders nothing)
+{%- endcomment -%}
+{%- capture ep_app_icon -%}
+  <svg class="ep-appicon__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="9" y="11" width="22" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 17h22M15 8v6M25 8v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m15.5 24 3 3 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endcapture -%}
+{%- case kind -%}
+  {%- when 'input' -%}
+    <div class="ep-scene ep-scene--input" aria-hidden="true">
+      <div class="ep-form ep-pop">
+        <span class="ep-form__label">{{ 'sections.engine.illustration.link_label' | t }}</span>
+        <span class="ep-form__field" dir="ltr">{{ 'sections.engine.illustration.link_value' | t }}<i class="ep-caret"></i></span>
+        <span class="ep-form__chips">
+          <span class="ep-chip ep-chip--on ep-pop" style="--ep-delay: 0.3s">{{ 'sections.engine.illustration.feature_blog' | t }}</span>
+          <span class="ep-chip ep-chip--on ep-pop" style="--ep-delay: 0.4s">{{ 'sections.engine.illustration.feature_faq' | t }}</span>
+          <span class="ep-chip ep-pop" style="--ep-delay: 0.5s">{{ 'sections.engine.illustration.feature_search' | t }}</span>
+        </span>
+        <span class="ep-form__tick ep-pop" style="--ep-delay: 0.7s"><b></b>{{ 'sections.engine.illustration.ownership' | t }}</span>
+        <span class="ep-form__button ep-pop" style="--ep-delay: 0.9s">{{ 'sections.engine.illustration.build' | t }}</span>
+      </div>
+    </div>
+  {%- when 'listing' -%}
+    <div class="ep-scene ep-scene--listing" aria-hidden="true">
+      <div class="ep-store ep-pop">
+        <span class="ep-appicon">{{ ep_app_icon }}</span>
+        <span class="ep-store__name">{{ 'sections.engine.illustration.app_name' | t }}</span>
+        <span class="ep-store__meta">{{ 'sections.engine.illustration.store_meta' | t }}</span>
+        <span class="ep-store__shots"><i></i><i></i><i></i></span>
+      </div>
+      {%- assign ep_facts = 'sections.engine.illustration.facts' | t | split: '|' -%}
+      <ul class="ep-facts">
+        {%- for fact in ep_facts limit: 8 -%}
+          <li class="ep-chip ep-pop" style="--ep-delay: {{ forloop.index | times: 0.12 | plus: 0.3 }}s">{{ fact | strip }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- when 'brand' -%}
+    <div class="ep-scene ep-scene--brand" aria-hidden="true">
+      <div class="ep-brand__in ep-pop">
+        <span class="ep-appicon ep-appicon--lg">{{ ep_app_icon }}</span>
+        <span class="ep-phone ep-phone--sm"><i></i><i></i><i></i></span>
+        <span class="ep-phone ep-phone--sm"><i></i><i></i></span>
+      </div>
+      <div class="ep-brand__out">
+        <span class="ep-swatches ep-pop" style="--ep-delay: 0.4s"><i></i><i></i><i></i><i></i></span>
+        {%- assign ep_feel = 'sections.engine.illustration.feel' | t | split: '|' -%}
+        {%- for pair in ep_feel limit: 2 -%}
+          {%- assign ep_ends = pair | split: '/' -%}
+          <span class="ep-slider ep-pop" style="--ep-delay: {{ forloop.index | times: 0.2 | plus: 0.5 }}s; --ep-at: {% if forloop.first %}32%{% else %}68%{% endif %}"><em>{{ ep_ends[0] | strip }}</em><b><i></i></b><em>{{ ep_ends[1] | strip }}</em></span>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- when 'design' -%}
+    <div class="ep-scene ep-scene--design" aria-hidden="true">
+      <div class="ep-themes">
+        <span class="ep-theme ep-pop"><i></i><i></i><i></i></span>
+        <span class="ep-theme ep-theme--picked ep-pop" style="--ep-delay: 0.15s"><i></i><i></i><i></i><b>{%- render 'icon', icon: 'check' -%}</b></span>
+        <span class="ep-theme ep-pop" style="--ep-delay: 0.3s"><i></i><i></i><i></i></span>
+      </div>
+      <div class="ep-type ep-pop" style="--ep-delay: 0.6s">
+        <span class="ep-type__sample">Aa</span>
+        <span class="ep-type__scripts">{{ 'sections.engine.illustration.scripts' | t }}</span>
+      </div>
+    </div>
+  {%- when 'writing' -%}
+    <div class="ep-scene ep-scene--writing" aria-hidden="true">
+      <div class="ep-page ep-pop">
+        <span class="ep-page__bar"><i></i><i></i><i></i></span>
+        <span class="ep-page__head">{{ 'sections.engine.illustration.headline' | t }}</span>
+        <span class="ep-ruler ep-pop" style="--ep-delay: 0.5s"><b></b><em>{{ 'sections.engine.illustration.limit' | t }}</em></span>
+        <span class="ep-lines"><i></i><i></i><i></i></span>
+      </div>
+      <div class="ep-page ep-page--back ep-pop" style="--ep-delay: 0.25s"><span class="ep-lines"><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  {%- when 'checks' -%}
+    {%- assign ep_rows = 'sections.engine.illustration.checks' | t | split: '|' -%}
+    <div class="ep-scene ep-scene--checks" aria-hidden="true">
+      <ul class="ep-checks">
+        {%- for row in ep_rows limit: 4 -%}
+          {%- assign ep_row = row | strip -%}
+          {%- assign ep_sign = ep_row | slice: 0 -%}
+          {%- assign ep_text = ep_row | remove_first: ep_sign | strip -%}
+          <li class="ep-check{% if ep_sign == '+' %} ep-check--yes{% else %} ep-check--no{% endif %} ep-pop" style="--ep-delay: {{ forloop.index0 | times: 0.25 }}s">
+            <span class="ep-check__text">{{ ep_text }}</span>
+            <span class="ep-check__mark">{%- if ep_sign == '+' -%}{%- render 'icon', icon: 'check' -%}{%- else -%}{%- render 'icon', icon: 'close' -%}{%- endif -%}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- when 'pictures' -%}
+    <div class="ep-scene ep-scene--pictures" aria-hidden="true">
+      <span class="ep-shots ep-pop"><i></i><i></i><i></i><i class="ep-shots__wide"></i></span>
+      <span class="ep-phone ep-phone--frame ep-pop" style="--ep-delay: 0.4s"><i></i><i></i><i></i></span>
+      <span class="ep-band ep-pop" style="--ep-delay: 0.6s"><i></i></span>
+      <span class="ep-share ep-pop" style="--ep-delay: 0.8s"><i></i><em>{{ 'sections.engine.illustration.share' | t }}</em></span>
+    </div>
+  {%- when 'icon' -%}
+    <div class="ep-scene ep-scene--icon" aria-hidden="true">
+      <div class="ep-tabs ep-pop">
+        <span class="ep-tab"><span class="ep-tab__plate">{{ ep_app_icon }}</span><em>{{ 'sections.engine.illustration.app_name' | t }}</em></span>
+        <span class="ep-tabs__label">{{ 'sections.engine.illustration.before' | t }}</span>
+      </div>
+      <span class="ep-arrow ep-pop" style="--ep-delay: 0.4s">{%- render 'icon', icon: 'arrow-end' -%}</span>
+      <div class="ep-tabs ep-pop" style="--ep-delay: 0.7s">
+        <span class="ep-tab"><span class="ep-tab__mark">{{ ep_app_icon }}</span><em>{{ 'sections.engine.illustration.app_name' | t }}</em></span>
+        <span class="ep-tabs__label">{{ 'sections.engine.illustration.after' | t }}</span>
+      </div>
+    </div>
+  {%- when 'policies' -%}
+    <div class="ep-scene ep-scene--policies" aria-hidden="true">
+      <div class="ep-doc ep-pop">
+        <span class="ep-doc__title">{{ 'sections.engine.illustration.policy' | t }}</span>
+        <span class="ep-lines"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <span class="ep-arrow ep-pop" style="--ep-delay: 0.4s">{%- render 'icon', icon: 'arrow-end' -%}</span>
+      <div class="ep-page ep-page--site ep-pop" style="--ep-delay: 0.7s">
+        <span class="ep-page__bar"><i></i><i></i><i></i></span>
+        <span class="ep-doc__title">{{ 'sections.engine.illustration.policy' | t }}</span>
+        <span class="ep-lines"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  {%- when 'finish' -%}
+    <div class="ep-scene ep-scene--finish" aria-hidden="true">
+      <div class="ep-page ep-page--tall ep-pop">
+        <span class="ep-page__bar"><i></i><i></i><i></i></span>
+        <span class="ep-block ep-block--hero"></span>
+        <span class="ep-block ep-block--row"><i></i><i></i><i></i></span>
+        <span class="ep-block ep-block--empty ep-pop" style="--ep-delay: 0.4s"><em>{{ 'sections.engine.illustration.removed' | t }}</em></span>
+        <span class="ep-block ep-block--slot ep-pop" style="--ep-delay: 0.7s"><em>{{ 'sections.engine.illustration.placeholder' | t }}</em></span>
+      </div>
+    </div>
+  {%- when 'result' -%}
+    <div class="ep-scene ep-scene--result" aria-hidden="true">
+      <div class="ep-browser ep-pop">
+        <span class="ep-browser__bar"><i></i><i></i><i></i><em dir="ltr">{{ 'sections.engine.illustration.address' | t }}</em></span>
+        <span class="ep-block ep-block--hero"></span>
+        <span class="ep-block ep-block--row"><i></i><i></i><i></i></span>
+      </div>
+      <span class="ep-phone ep-phone--front ep-pop" style="--ep-delay: 0.35s"><i></i><i></i><i></i></span>
+      <span class="ep-keep ep-pop" style="--ep-delay: 0.7s">{{ 'sections.engine.illustration.keep' | t }}</span>
+      <span class="ep-timer ep-pop" style="--ep-delay: 0.9s">{{ 'sections.engine.illustration.timer' | t }}</span>
+    </div>
+{%- endcase -%}

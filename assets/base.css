@@ -1025,14 +1025,20 @@ figure.block { margin: 0; }
   padding-inline: max(20px, calc((100% - var(--page-width, 1200px)) / 2 + 20px));
 }
 
+/* The closing call: the headline, then its button on a line of its own with room to breathe, drawn like every other
+   call to action on the page (the accent pill with its arrow). */
 .site-footer__cta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-block-end: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  margin-block-end: 56px;
 }
+
+.site-footer__cta-button svg { width: 20px; height: 20px; transition: translate 0.2s ease; }
+.site-footer__cta-button:hover svg { translate: 3px 0; }
+[dir="rtl"] .site-footer__cta-button svg { transform: scaleX(-1); }
+[dir="rtl"] .site-footer__cta-button:hover svg { translate: -3px 0; }
 
 .site-footer__title {
   max-width: 12ch;

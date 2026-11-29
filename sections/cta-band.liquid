@@ -1,0 +1,137 @@
+{%- comment -%}
+  A closing band: the large kinetic head (a small line, a headline with an outlined second line, a sentence) and up to
+  two buttons.
+{%- endcomment -%}
+<section class="kx ep-cta color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  {{ 'engine.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in">
+    {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="kx-actions">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank and block.settings.link != blank -%}
+            <a href="{{ block.settings.link | escape }}" class="btn btn--{{ block.settings.style }} btn--large" {{ block.in1s_attributes }}>
+              <span data-setting-id="label" data-setting-type="text">{{ block.settings.label | escape }}</span>
+              {%- if block.settings.style == 'primary' -%}{%- render 'icon', icon: 'arrow-end' -%}{%- endif -%}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.cta-band.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 2,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.kx.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Ready when you are.",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "heading_outline",
+      "label": "t:sections.kx.heading_outline.label",
+      "info": "t:sections.kx.heading_outline.info"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.all.anchor.label",
+      "info": "t:sections.all.anchor.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-3",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 96,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "t:sections.cta-band.blocks.button.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Get started",
+          "label": "t:sections.cta-band.blocks.button.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.cta-band.blocks.button.settings.link.label"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "default": "primary",
+          "label": "t:sections.cta-band.blocks.button.settings.style.label",
+          "options": [
+            { "value": "primary", "label": "t:sections.cta-band.blocks.button.settings.style.options__1.label" },
+            { "value": "accent", "label": "t:sections.cta-band.blocks.button.settings.style.options__2.label" },
+            { "value": "outline", "label": "t:sections.cta-band.blocks.button.settings.style.options__3.label" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cta-band.presets.preset_1",
+      "blocks": [
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

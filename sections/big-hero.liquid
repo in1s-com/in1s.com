@@ -11,6 +11,7 @@
     <h1 class="kx-hero__title">
       {%- for block in section.blocks -%}
         {%- if block.type == 'line' and block.settings.text != blank -%}
+          {%- unless forloop.first %} {% endunless -%}
           <span class="kx-hero__line kx-hero__line--{{ block.settings.style }}" {{ block.in1s_attributes }} data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</span>
         {%- endif -%}
       {%- endfor -%}

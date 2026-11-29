@@ -709,8 +709,7 @@
     function showUpload(fraction) {
       var percent = Math.max(0, Math.min(100, Math.round(fraction * 100)));
       upload.hidden = false;
-      uploadBar.setAttribute('aria-valuenow', String(percent));
-      uploadBar.style.setProperty('--progress', String(percent / 100));
+      uploadBar.value = percent;
       uploadText.textContent = t('uploading', { percent: String(percent) });
       var quarter = Math.floor(percent / 25) * 25;
       if (quarter > state.announcedUpload) {
@@ -722,8 +721,7 @@
     function hideUpload() {
       state.announcedUpload = 0;
       upload.hidden = true;
-      uploadBar.setAttribute('aria-valuenow', '0');
-      uploadBar.style.setProperty('--progress', '0');
+      uploadBar.value = 0;
       uploadText.textContent = '';
     }
 

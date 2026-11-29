@@ -83,7 +83,7 @@
       <div class="tool__message" id="tool-form-message" data-tool-form-message><p class="tool__message-text" role="alert" data-tool-form-error></p><p class="tool__message-meta" data-tool-form-meta></p></div>
 
       <div class="tool-upload" data-tool-upload hidden>
-        <div class="tool-upload__track" role="progressbar" aria-labelledby="tool-upload-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tool-upload-bar><span class="tool-upload__fill"></span></div>
+        <progress class="tool-upload__track" aria-labelledby="tool-upload-text" max="100" value="0" data-tool-upload-bar></progress>
         <p class="tool-upload__text" id="tool-upload-text" data-tool-upload-text></p>
       </div>
 
@@ -95,6 +95,9 @@
       </button>
       <p class="tool__wait" data-tool-wait aria-live="polite"></p>
     </form>
+    {%- if section.settings.how_label != blank and section.settings.how_link != blank -%}
+      <p class="tool__how"><a class="tool__how-link" href="{{ section.settings.how_link | escape }}"><span data-setting-id="how_label" data-setting-type="text">{{ section.settings.how_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a></p>
+    {%- endif -%}
   </div>
 
   {%- comment -%} Live progress: the app as soon as it is found, the checklist, the time so far. Both tabs share it. {%- endcomment -%}
@@ -110,6 +113,9 @@
       {%- endif -%}
     </div>
     <ol class="tool-steps" data-tool-steps aria-live="polite" aria-label="{{ section.settings.steps_label | escape }}"></ol>
+    {%- if section.settings.how_progress_label != blank and section.settings.how_link != blank -%}
+      <p class="tool__how"><a class="tool__how-link" href="{{ section.settings.how_link | escape }}" target="_blank" rel="noopener"><span data-setting-id="how_progress_label" data-setting-type="text">{{ section.settings.how_progress_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a></p>
+    {%- endif -%}
     <p class="tool__meta">
       <span data-tool-elapsed></span>
       <span class="tool__reconnecting" data-tool-reconnecting hidden data-setting-id="reconnecting" data-setting-type="text">{{ section.settings.reconnecting | escape }}</span>
@@ -380,6 +386,9 @@
     },
     { "type": "text", "id": "progress_heading", "default": "Building your website", "label": "t:sections.tool-store-link.settings.progress_heading.label" },
     { "type": "textarea", "id": "progress_text", "default": "This usually takes a few minutes. You can leave this page and come back to the same address to see the result.", "label": "t:sections.tool-store-link.settings.progress_text.label" },
+    { "type": "text", "id": "how_label", "default": "How it works: what we read, check and build", "label": "t:sections.tool-store-link.settings.how_label.label", "info": "t:sections.tool-store-link.settings.how_label.info" },
+    { "type": "text", "id": "how_progress_label", "default": "While you wait: see what happens in each step (opens in a new tab)", "label": "t:sections.tool-store-link.settings.how_progress_label.label", "info": "t:sections.tool-store-link.settings.how_label.info" },
+    { "type": "url", "id": "how_link", "default": "/how-app-to-website-works", "label": "t:sections.tool-store-link.settings.how_link.label" },
     { "type": "text", "id": "steps_label", "default": "Progress", "label": "t:sections.tool-store-link.settings.steps_label.label" },
     { "type": "text", "id": "step_find_app", "default": "Finding your app", "label": "t:sections.tool-store-link.settings.step_find_app.label" },
     { "type": "text", "id": "step_gather", "default": "Reading the store listing", "label": "t:sections.tool-store-link.settings.step_gather.label" },

@@ -9,7 +9,7 @@
 {%- if heading != blank or heading_outline != blank -%}
   <{{ kx_tag }} class="kx-title">
     {%- if heading != blank -%}<span class="kx-title__line" data-setting-id="heading" data-setting-type="text">{{ heading | escape }}</span>{%- endif -%}
-    {%- if heading_outline != blank -%}<span class="kx-title__line kx-outline" data-setting-id="heading_outline" data-setting-type="text">{{ heading_outline | escape }}</span>{%- endif -%}
+    {%- if heading_outline != blank %} <span class="kx-title__line kx-outline" data-setting-id="heading_outline" data-setting-type="text">{{ heading_outline | escape }}</span>{%- endif -%}
   </{{ kx_tag }}>
 {%- endif -%}
 {%- if text != blank -%}<p class="kx-lead" data-setting-id="text" data-setting-type="textarea">{{ text | escape }}</p>{%- endif -%}

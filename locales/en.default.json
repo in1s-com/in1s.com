@@ -57,6 +57,34 @@
         "domain": "yourbrand.com",
         "connected": "Connected"
       }
+    },
+    "engine": {
+      "illustration": {
+        "app_name": "Pocket Planner",
+        "link_label": "Your app's store link",
+        "link_value": "play.google.com/store/apps/details?id=…",
+        "feature_blog": "Blog",
+        "feature_faq": "Questions",
+        "feature_search": "Search",
+        "ownership": "I own this app",
+        "build": "Build my website",
+        "store_meta": "4.8 ★ · 100K+",
+        "facts": "Rating|Installs|Category|Reviews|Release notes|Screenshots|Video|Links",
+        "feel": "Calm / Energetic|Serious / Playful",
+        "scripts": "Aa · أب · अआ · Жж",
+        "headline": "Plan the week's meals in five minutes.",
+        "limit": "fits",
+        "checks": "-1M+ downloads|+100K+ downloads|-“Love it, but sync is slow.”|+“Dinner plans take five minutes now.”",
+        "share": "Link preview",
+        "before": "Before",
+        "after": "In the tab",
+        "policy": "Privacy Policy",
+        "removed": "Empty part",
+        "placeholder": "Your photo here",
+        "address": "pocket-planner.in1s.com",
+        "keep": "Keep and edit",
+        "timer": "24 h"
+      }
     }
   }
 }

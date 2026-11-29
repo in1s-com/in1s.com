@@ -1,0 +1,297 @@
+{%- comment -%}
+  One chapter of a long explanation: a number, a small line, a headline and a plain summary, with a drawn scene
+  (snippets/engine-illustration.liquid) beside the details. The details are blocks: mechanisms (a title and a
+  sentence or two), examples (what came in and what the page shows, with a verdict), and notes (a marked aside, for a
+  case that differs). On wide screens the head and the scene stay in view beside the details; on narrow screens
+  everything stacks. A chapter with no scene lays its mechanisms out two to a row.
+{%- endcomment -%}
+{%- assign ch_art = section.settings.illustration -%}
+{%- if ch_art == blank -%}{%- assign ch_art = 'none' -%}{%- endif -%}
+<section class="kx ep-ch{% if ch_art == 'none' %} ep-ch--plain{% endif %}{% if section.settings.layout == 'end' %} ep-ch--end{% endif %} color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-ep{% if is_editing %} data-ep-static{% endif %}>
+  {{ 'engine.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in ep-ch__grid">
+    <div class="ep-ch__head">
+      <div class="ep-ch__sticky">
+        {%- if section.settings.number != blank -%}
+          <p class="ep-ch__number" aria-hidden="true" data-setting-id="number" data-setting-type="text">{{ section.settings.number | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="kx-eyebrow" data-setting-id="eyebrow" data-setting-type="text">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ep-ch__title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="ep-ch__lead" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- unless ch_art == 'none' -%}
+          <div class="ep-ch__art">{%- render 'engine-illustration', kind: ch_art -%}</div>
+        {%- endunless -%}
+      </div>
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="ep-ch__body">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'mechanism' -%}
+              <div class="ep-mech" {{ block.in1s_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <h3 class="ep-mech__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="ep-mech__text rte" data-setting-id="text" data-setting-type="richtext">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            {%- when 'example' -%}
+              {%- assign ex_verdict = block.settings.verdict | default: 'kept' -%}
+              <figure class="ep-ex ep-ex--{{ ex_verdict | escape }}" {{ block.in1s_attributes }}>
+                <figcaption class="ep-ex__caption">
+                  {%- if block.settings.label != blank -%}<span class="ep-ex__label" data-setting-id="label" data-setting-type="text">{{ block.settings.label | escape }}</span><span class="visually-hidden">: </span>{%- endif %}
+                  {% if block.settings.title != blank -%}<span class="ep-ex__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</span>{%- endif -%}
+                </figcaption>
+                <dl class="ep-ex__pair">
+                  <div class="ep-ex__side ep-ex__side--before">
+                    <dt><span data-setting-id="before_label" data-setting-type="text">{{ block.settings.before_label | escape }}</span><span class="visually-hidden">: </span></dt>
+                    <dd data-setting-id="before" data-setting-type="textarea">{{ block.settings.before | escape | newline_to_br }}</dd>
+                  </div>
+                  <div class="ep-ex__side ep-ex__side--after">
+                    <dt>
+                      <span class="ep-ex__verdict" aria-hidden="true">
+                        {%- case ex_verdict -%}
+                          {%- when 'left_out' -%}{%- render 'icon', icon: 'close' -%}
+                          {%- when 'changed' -%}{%- render 'icon', icon: 'arrow-end' -%}
+                          {%- else -%}{%- render 'icon', icon: 'check' -%}
+                        {%- endcase -%}
+                      </span>
+                      <span data-setting-id="after_label" data-setting-type="text">{{ block.settings.after_label | escape }}</span><span class="visually-hidden">: </span>
+                    </dt>
+                    <dd data-setting-id="after" data-setting-type="textarea">{{ block.settings.after | escape | newline_to_br }}</dd>
+                  </div>
+                </dl>
+              </figure>
+            {%- when 'note' -%}
+              <aside class="ep-note" {{ block.in1s_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <p class="ep-note__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="ep-note__text rte" data-setting-id="text" data-setting-type="richtext">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </aside>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- unless ch_art == 'none' -%}
+    <script src="{{ 'engine.js' | asset_url }}" defer></script>
+  {%- endunless -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.engine-chapter.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 16,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "number",
+      "label": "t:sections.engine-chapter.settings.number.label",
+      "info": "t:sections.engine-chapter.settings.number.info"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.kx.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "A chapter",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.engine-chapter.settings.text.label",
+      "info": "t:sections.engine-chapter.settings.text.info"
+    },
+    {
+      "type": "select",
+      "id": "illustration",
+      "default": "none",
+      "label": "t:sections.engine-chapter.settings.illustration.label",
+      "options": [
+        { "value": "none", "label": "t:sections.engine-chapter.settings.illustration.options__none.label" },
+        { "value": "input", "label": "t:sections.engine-chapter.settings.illustration.options__input.label" },
+        { "value": "listing", "label": "t:sections.engine-chapter.settings.illustration.options__listing.label" },
+        { "value": "brand", "label": "t:sections.engine-chapter.settings.illustration.options__brand.label" },
+        { "value": "design", "label": "t:sections.engine-chapter.settings.illustration.options__design.label" },
+        { "value": "writing", "label": "t:sections.engine-chapter.settings.illustration.options__writing.label" },
+        { "value": "checks", "label": "t:sections.engine-chapter.settings.illustration.options__checks.label" },
+        { "value": "pictures", "label": "t:sections.engine-chapter.settings.illustration.options__pictures.label" },
+        { "value": "icon", "label": "t:sections.engine-chapter.settings.illustration.options__icon.label" },
+        { "value": "policies", "label": "t:sections.engine-chapter.settings.illustration.options__policies.label" },
+        { "value": "finish", "label": "t:sections.engine-chapter.settings.illustration.options__finish.label" },
+        { "value": "result", "label": "t:sections.engine-chapter.settings.illustration.options__result.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "default": "start",
+      "label": "t:sections.engine-chapter.settings.layout.label",
+      "options": [
+        { "value": "start", "label": "t:sections.engine-chapter.settings.layout.options__1.label" },
+        { "value": "end", "label": "t:sections.engine-chapter.settings.layout.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.all.anchor.label",
+      "info": "t:sections.all.anchor.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label",
+      "info": "t:sections.all.color_scheme.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.text.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_top.label",
+      "info": "t:sections.all.padding_top.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "default": 80,
+      "label": "t:sections.all.padding_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mechanism",
+      "name": "t:sections.engine-chapter.blocks.mechanism.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "What happens",
+          "label": "t:sections.engine-chapter.blocks.mechanism.settings.title.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>How it works, in a sentence or two.</p>",
+          "label": "t:sections.engine-chapter.blocks.mechanism.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "name": "t:sections.engine-chapter.blocks.example.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Example",
+          "label": "t:sections.engine-chapter.blocks.example.settings.label.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.engine-chapter.blocks.example.settings.title.label"
+        },
+        {
+          "type": "text",
+          "id": "before_label",
+          "default": "What came in",
+          "label": "t:sections.engine-chapter.blocks.example.settings.before_label.label"
+        },
+        {
+          "type": "textarea",
+          "id": "before",
+          "default": "The input.",
+          "label": "t:sections.engine-chapter.blocks.example.settings.before.label"
+        },
+        {
+          "type": "text",
+          "id": "after_label",
+          "default": "What the website shows",
+          "label": "t:sections.engine-chapter.blocks.example.settings.after_label.label"
+        },
+        {
+          "type": "textarea",
+          "id": "after",
+          "default": "The result.",
+          "label": "t:sections.engine-chapter.blocks.example.settings.after.label"
+        },
+        {
+          "type": "select",
+          "id": "verdict",
+          "default": "kept",
+          "label": "t:sections.engine-chapter.blocks.example.settings.verdict.label",
+          "options": [
+            { "value": "kept", "label": "t:sections.engine-chapter.blocks.example.settings.verdict.options__1.label" },
+            { "value": "changed", "label": "t:sections.engine-chapter.blocks.example.settings.verdict.options__2.label" },
+            { "value": "left_out", "label": "t:sections.engine-chapter.blocks.example.settings.verdict.options__3.label" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "t:sections.engine-chapter.blocks.note.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "A different case",
+          "label": "t:sections.engine-chapter.blocks.note.settings.title.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>What changes in that case.</p>",
+          "label": "t:sections.engine-chapter.blocks.note.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.engine-chapter.presets.preset_1",
+      "blocks": [
+        { "type": "mechanism" },
+        { "type": "mechanism" },
+        { "type": "example" }
+      ]
+    }
+  ]
+}
+{% endschema %}

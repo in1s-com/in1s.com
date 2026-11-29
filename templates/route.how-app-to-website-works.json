@@ -1,0 +1,1007 @@
+{
+  "sections": {
+    "hero": {
+      "type": "big-hero",
+      "settings": {
+        "layout": "stacked",
+        "text": "Paste your app's store link, and a finished website appears a few minutes later. This page shows everything that happens in between: what we read, how we choose, what we check, and what you get.",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "scroll_motion": false
+      },
+      "blocks": {
+        "line-1": {
+          "type": "line",
+          "settings": {
+            "text": "How App to website",
+            "style": "plain"
+          }
+        },
+        "line-2": {
+          "type": "line",
+          "settings": {
+            "text": "builds your website,",
+            "style": "outline"
+          }
+        },
+        "line-3": {
+          "type": "line",
+          "settings": {
+            "text": "step by step.",
+            "style": "mark"
+          }
+        },
+        "button-4": {
+          "type": "button",
+          "settings": {
+            "label": "Try it with your app",
+            "link": "/tools/app",
+            "style": "primary"
+          }
+        },
+        "button-5": {
+          "type": "button",
+          "settings": {
+            "label": "See the five stages",
+            "link": "#stages",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "line-1",
+        "line-2",
+        "line-3",
+        "button-4",
+        "button-5"
+      ]
+    },
+    "pipeline": {
+      "type": "pipeline",
+      "settings": {
+        "eyebrow": "The whole process",
+        "heading": "Five stages.",
+        "heading_outline": "One finished website.",
+        "text": "Every website goes through the same five stages, in the same order. Choose a stage to read what happens in it.",
+        "input_label": "Your store link, or your app's details",
+        "output_label": "A website you can keep",
+        "anchor": "stages",
+        "color_scheme": "scheme-4",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "stage-1": {
+          "type": "stage",
+          "settings": {
+            "title": "Reading",
+            "text": "Your store listing, your logo and your screenshots, and from them, your brand.",
+            "icon": "stage-read",
+            "anchor": "read"
+          }
+        },
+        "stage-2": {
+          "type": "stage",
+          "settings": {
+            "title": "Designing",
+            "text": "A theme, a style, fonts and the parts of each page that suit your app.",
+            "icon": "stage-design",
+            "anchor": "design"
+          }
+        },
+        "stage-3": {
+          "type": "stage",
+          "settings": {
+            "title": "Writing",
+            "text": "Every page in your voice, then every line checked against your listing.",
+            "icon": "stage-write",
+            "anchor": "write"
+          }
+        },
+        "stage-4": {
+          "type": "stage",
+          "settings": {
+            "title": "Building",
+            "text": "Your pictures, your icon and your own policies, each put where it fits.",
+            "icon": "stage-build",
+            "anchor": "build"
+          }
+        },
+        "stage-5": {
+          "type": "stage",
+          "settings": {
+            "title": "Checking",
+            "text": "Every page rendered and tested, then published as your private preview.",
+            "icon": "stage-check",
+            "anchor": "check"
+          }
+        }
+      },
+      "block_order": [
+        "stage-1",
+        "stage-2",
+        "stage-3",
+        "stage-4",
+        "stage-5"
+      ]
+    },
+    "c01": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "01",
+        "eyebrow": "Before it starts",
+        "heading": "What you give us",
+        "text": "There are two ways to start: paste your app's Google Play or App Store link, or, if your app is not out yet, tell us its name and what it does. Then choose what the website should include.",
+        "illustration": "input",
+        "layout": "start",
+        "anchor": "start",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "A store link, or both",
+            "text": "<p>Paste one Google Play link, one App Store link, or one of each when your app is in both stores. If the two links turn out to be two different apps, we stop and show you both apps, so you can choose the one you meant.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your app, before it is published",
+            "text": "<p>On the <strong>My app isn't published yet</strong> tab, give the app's name, a few sentences on what it does (20 to 1,000 characters), its logo, and up to 6 screenshots in the order you want them shown. Images can be PNG, JPEG or WebP, up to 8 MB each.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "What the website includes",
+            "text": "<p>With a store link you can ask for a blog, a contact form, search, questions and answers, and reviews. For an app that is not published yet: a blog, a contact form, questions and answers, and a launch sign-up, so people can hear when the app is out.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Two quick confirmations",
+            "text": "<p>You confirm that the app is yours, or that you may use its listing, and you pass a short security check. Your input is checked before the security check, so a mistyped link does not use up a try. You can build up to three websites a day from one internet connection, on each of the two tabs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4"
+      ]
+    },
+    "c02": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "02",
+        "eyebrow": "Reading · 1 of 5",
+        "heading": "Reading your store listing",
+        "text": "We open your app's store pages and gather what they say: the words, the pictures and what users think. What we gather becomes the only source of truth for your website.",
+        "illustration": "listing",
+        "layout": "start",
+        "anchor": "read",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "What we read",
+            "text": "<p>The app's name, developer, description and summary, its category, its rating and number of ratings, its installs, the latest release notes, the icon, the screenshots and the store banner, a video if there is one, and the links the listing gives: privacy policy, support, website.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "What users say",
+            "text": "<p>We collect up to 10 reviews, 4 and 5 stars first, and only a 4- or 5-star review can ever be quoted on your website. A long review is shortened only at the end of a sentence.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Both stores at once",
+            "text": "<p>When you paste both links, they are merged with care: one rating, from the store with more ratings; the newest release notes; and links from both pages only when both belong to the same company.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your own policy pages",
+            "text": "<p>If your listing links your privacy policy or your terms, we fetch those pages too, so your website can carry your own text (see <a href=\"#policies\">your own policies</a>).</p>"
+          }
+        },
+        "mechanism-5": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your listing is the reference",
+            "text": "<p>Every number and every claim on your website is later checked against what your listing states. Reviews can be quoted, but they never count as proof of a fact.</p>"
+          }
+        },
+        "note-6": {
+          "type": "note",
+          "settings": {
+            "title": "Not published yet?",
+            "text": "<p>Nothing is looked up. We use only the name, description, logo and screenshots you gave us, and the website is written for a launch: <em>coming soon</em>, with no ratings, installs or store links.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "mechanism-5",
+        "note-6"
+      ]
+    },
+    "c03": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "03",
+        "eyebrow": "Reading · 1 of 5",
+        "heading": "Reading your brand from your logo and screenshots",
+        "text": "Two readings run side by side. One works out who your app is for and how it should sound and feel. The other looks at every picture you have, one at a time.",
+        "illustration": "brand",
+        "layout": "end",
+        "anchor": "brand",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your brand, in words",
+            "text": "<p>From your listing, logo and screenshots we work out the app's personality, voice, audience and the feeling it gives, and where it sits on three scales: calm or energetic, serious or playful, airy or dense. This decides which designs and which words fit.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your colours, from your logo",
+            "text": "<p>We measure the main colour of your logo, pixel by pixel, and give it to the design's brand colour. A grey, black or white logo takes the colour your screenshots share instead; if they share none, the design keeps its own colours.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Every picture, described",
+            "text": "<p>Each picture is labelled: a bare app screen, a poster with a headline, a photo, an illustration. We note any text it prints and any claim it makes, and whether it is cut off, out of date, an error screen or another company's ad. Those notes decide where each picture may go.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your name, without the tagline",
+            "text": "<p>Store titles often carry a tagline. The website uses your app's own name, without it.</p>"
+          }
+        },
+        "example-5": {
+          "type": "example",
+          "settings": {
+            "label": "Example · Pocket Planner, an imaginary app",
+            "title": "The name",
+            "before_label": "Store title",
+            "before": "Pocket Planner – Meal plans & lists",
+            "after_label": "Changed: the name on the website",
+            "after": "Pocket Planner",
+            "verdict": "changed"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "example-5"
+      ]
+    },
+    "c04": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "04",
+        "eyebrow": "Designing · 2 of 5",
+        "heading": "Choosing a design that fits",
+        "text": "The design is chosen by rules first and by judgement second. Rules narrow the choice to designs that suit your kind of app and the features you asked for; only then is one picked.",
+        "illustration": "design",
+        "layout": "start",
+        "anchor": "design",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Only designs that can do the job",
+            "text": "<p>Only themes made for your kind of website are considered, and those that carry every feature you asked for come first; a feature no theme can add is left out, and the tool says so. Styles are ranked by how close their colours and feel are to your brand, and a style far from it is left out while closer ones remain.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "A choice among the best",
+            "text": "<p>The pick is made from that shortlist only; an answer outside it falls back to the best-scoring option. When two designs fit equally well, your app's name decides, so similar apps do not all look the same.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "The parts of your home page",
+            "text": "<p>We decide which sections the home page needs, usually between 6 and 10, and in what order. Something you sent that belongs on the website, such as a video, reviews or a strong rating, keeps its place.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Fonts that hold your letters",
+            "text": "<p>If your website is written in Arabic, Hebrew, Greek, Russian or another Cyrillic language, or Hindi or another Devanagari language, only fonts that have those letters are offered.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4"
+      ]
+    },
+    "c05": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "05",
+        "eyebrow": "Writing · 3 of 5",
+        "heading": "Writing every page",
+        "text": "The home page and the other pages are written at the same time, in your app's voice, from your listing. Every piece of text has a place with a size, and has to fit it.",
+        "illustration": "writing",
+        "layout": "end",
+        "anchor": "write",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Written together",
+            "text": "<p>The home page, the other pages and the design details are worked on side by side. That is a large part of why a whole website takes minutes.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "It fits, or it is cut cleanly",
+            "text": "<p>A headline or a sentence too long for its place is shortened. If it still does not fit, it is cut where a sentence or a phrase ends, never in the middle of one. With no clean place to cut, it is left out and a neutral stand-in shows instead.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "No page left thin",
+            "text": "<p>If a page comes out thin, it gets one repair: up to two more sections, written once.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Stand-ins, never inventions",
+            "text": "<p>Where the design has a place your listing has nothing for, a neutral stand-in shows for you to replace. It states no fact about your app.</p>"
+          }
+        },
+        "example-5": {
+          "type": "example",
+          "settings": {
+            "label": "Example",
+            "title": "A headline that fits",
+            "before_label": "Too long for its place",
+            "before": "Plan the week's meals in five minutes, then turn the plan into one shopping list for every store",
+            "after_label": "Changed: cut where the phrase ends",
+            "after": "Plan the week's meals in five minutes",
+            "verdict": "changed"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "example-5"
+      ]
+    },
+    "c06": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "06",
+        "eyebrow": "Writing · 3 of 5",
+        "heading": "Checking every word",
+        "text": "Before anything is saved, every line is checked against your listing. A line that says something your listing does not is rewritten or taken out. This is what keeps your website honest.",
+        "illustration": "checks",
+        "layout": "start",
+        "anchor": "checks",
+        "color_scheme": "scheme-3",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Numbers",
+            "text": "<p>Every number on your website must appear in what we read. Installs can only be stated as a floor: with “100,000+” installs in the store, “100K+ downloads” passes, but “1M+ downloads”, “100K active users” or “100K downloads a day” do not.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Ratings",
+            "text": "<p>Only your store rating is quoted, and only when it is 4.0 or higher from at least 20 ratings.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Claims",
+            "text": "<p>A feature only paying users get stays marked that way, and conditions such as “for a limited time” or a region are kept. Platforms are checked too: a line describing an Android-only app as running on iPhone is sent back.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Reviews, word for word",
+            "text": "<p>A review is quoted exactly as written, from the start of a sentence to its end, with no “…” and no edits. Only plain praise is quoted: a sentence that turns to a complaint or asks for a missing feature is never part of a quote, and a review found to be misspelled is left out. The same review is not used twice, and names that look random are hidden.</p>"
+          }
+        },
+        "mechanism-5": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Counts that add up",
+            "text": "<p>A heading that counts the items under it is corrected when it miscounts them: “Four easy steps” over three steps becomes “Three easy steps”.</p>"
+          }
+        },
+        "mechanism-6": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Links, dates and stock phrases",
+            "text": "<p>Every link to another website must be one we found in your listing. A span of years that has already ended, told as news, is sent back, and so are tired stock phrases.</p>"
+          }
+        },
+        "example-7": {
+          "type": "example",
+          "settings": {
+            "label": "Example",
+            "title": "A review that turns",
+            "before_label": "Review in the store",
+            "before": "“Love it, but sync is slow.”",
+            "after_label": "Left out: it turns to a complaint",
+            "after": "Not quoted anywhere on the website.",
+            "verdict": "left_out"
+          }
+        },
+        "example-8": {
+          "type": "example",
+          "settings": {
+            "label": "Example",
+            "title": "A review of plain praise",
+            "before_label": "Review in the store",
+            "before": "“Dinner plans take five minutes now. I can't imagine my week without it.”",
+            "after_label": "Kept: quoted word for word",
+            "after": "“Dinner plans take five minutes now. I can't imagine my week without it.”",
+            "verdict": "kept"
+          }
+        },
+        "example-9": {
+          "type": "example",
+          "settings": {
+            "label": "Example",
+            "title": "A number the store does not state",
+            "before_label": "First draft",
+            "before": "Join 1M+ happy users",
+            "after_label": "Changed: the store states 100,000+ installs",
+            "after": "100K+ downloads",
+            "verdict": "changed"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "mechanism-5",
+        "mechanism-6",
+        "example-7",
+        "example-8",
+        "example-9"
+      ]
+    },
+    "c07": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "07",
+        "eyebrow": "Building · 4 of 5",
+        "heading": "Placing your best pictures",
+        "text": "Each picture goes only where it fits, and only where it says nothing untrue. Bare app screens fill the phone frames, your banner takes the wide places, and the cleanest wide picture becomes the preview people see when your link is shared.",
+        "illustration": "pictures",
+        "layout": "start",
+        "anchor": "build",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Bare screens in the phone",
+            "text": "<p>Only a bare app screen of phone proportions goes inside a phone frame. A marketing poster is cut to the phone screen it shows, or shown on its own.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Pictures that never appear",
+            "text": "<p>A picture that prints a claim your listing does not make, is cut off, shows an error or carries another company's ad is not placed. A picture advertising an offer that has ended never opens a page and never becomes the link preview.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Each view once",
+            "text": "<p>We avoid showing the same screen twice on a page.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "The link preview",
+            "text": "<p>When someone shares your website, the preview image is your store banner, else another wide picture, else your logo: never a tall screenshot, never a picture with a claim your listing does not make.</p>"
+          }
+        },
+        "mechanism-5": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Small pictures are kept and noted",
+            "text": "<p>A picture smaller than its place is still used, and noted, so you can swap in a sharper copy later.</p>"
+          }
+        },
+        "mechanism-6": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your brand stays yours",
+            "text": "<p>A reviewer's photo is never used as your app's picture.</p>"
+          }
+        },
+        "note-7": {
+          "type": "note",
+          "settings": {
+            "title": "Not published yet?",
+            "text": "<p>Your screenshots are shown in the order you uploaded them.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "mechanism-5",
+        "mechanism-6",
+        "note-7"
+      ]
+    },
+    "c08": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "08",
+        "eyebrow": "Building · 4 of 5",
+        "heading": "Your icon, everywhere it belongs",
+        "text": "Your store icon becomes your website's icon, in the browser and on a phone's home screen. If it sits on a solid square, the browser tab gets a cleaner version.",
+        "illustration": "icon",
+        "layout": "end",
+        "anchor": "icon",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Favicon and home screen",
+            "text": "<p>Your store icon is the website's favicon, and the icon a phone shows when someone adds your website to the home screen.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "A clean mark for the tab",
+            "text": "<p>Many app icons sit on a solid square, which looks like a white tile in a dark browser tab. In a design with its own tab icon, an icon with no transparent parts is redrawn once as a simple vector mark without its square, for the tab only.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Checked before it is used",
+            "text": "<p>The drawing is kept only if it is nothing but shapes and colours: no text, no embedded pictures, no styles and nothing loaded from outside. If it fails, the tab simply shows your favicon.</p>"
+          }
+        },
+        "example-4": {
+          "type": "example",
+          "settings": {
+            "label": "Example",
+            "title": "The browser tab",
+            "before_label": "Your store icon",
+            "before": "A calendar mark on a white square, shown as a white tile in a dark tab",
+            "after_label": "Changed: in the browser tab",
+            "after": "The calendar mark alone, sharp at any size",
+            "verdict": "changed"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "example-4"
+      ]
+    },
+    "c09": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "09",
+        "eyebrow": "Building · 4 of 5",
+        "heading": "Your own privacy policy and terms",
+        "text": "If your listing links your privacy policy or your terms, your website carries your own text, not a template.",
+        "illustration": "policies",
+        "layout": "start",
+        "anchor": "policies",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Copied faithfully",
+            "text": "<p>We fetch your policy pages and copy their text onto your website's policy pages (pages of 150 to 12,000 words). A copy that does not match the original is rebuilt from your own lines. Headings at the top that only repeat the page's title are removed, because the page already shows its title.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "When a page cannot be copied",
+            "text": "<p>If the text cannot be fetched but we know where it lives, the menu links to your real page. If we know neither, the page keeps a placeholder line for you to fill in, or is left out. A policy is never invented.</p>"
+          }
+        },
+        "note-3": {
+          "type": "note",
+          "settings": {
+            "title": "Not published yet?",
+            "text": "<p>There is no listing to link a policy, so the policy pages start with a placeholder line for you to fill in, or are left out.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "note-3"
+      ]
+    },
+    "c10": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "10",
+        "eyebrow": "Checking · 5 of 5",
+        "heading": "Finishing touches and a final check",
+        "text": "Before you see anything, the whole website is tidied, rendered and tested page by page. Only a website that passes is published as your preview.",
+        "illustration": "finish",
+        "layout": "end",
+        "anchor": "check",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Tidy pages",
+            "text": "<p>Rows are evened out so none is left half-empty, sections left empty are removed, and each page keeps one calm background through its middle sections.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Ready for search engines",
+            "text": "<p>Your pages get a search title and description (up to 20 pages), checked like any other text. Search engines are told your website is about a mobile app, with your store links, and a price only when one is stated.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Menus that lead somewhere",
+            "text": "<p>Menus keep only links that lead to a page.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your language throughout",
+            "text": "<p>Buttons, menus and form labels are translated when your website's language needs it.</p>"
+          }
+        },
+        "mechanism-5": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Every page rendered and tested",
+            "text": "<p>Every page is rendered, and its text and links are checked once more. A problem is repaired by rules first, then by one more rewrite. Placeholders are added last, in any place that still needs your content.</p>"
+          }
+        },
+        "mechanism-6": {
+          "type": "mechanism",
+          "settings": {
+            "title": "When it cannot finish",
+            "text": "<p>A build that runs out of time, cannot pass its checks or finds no design that fits stops without publishing anything, and the tool page tells you what happened.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "mechanism-5",
+        "mechanism-6"
+      ]
+    },
+    "c11": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "11",
+        "eyebrow": "The result",
+        "heading": "What you get",
+        "text": "A finished website on its own address, ready to look at in a phone and a desktop view. You have 24 hours to keep it, for free.",
+        "illustration": "result",
+        "layout": "start",
+        "anchor": "result",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "A real website, not a mock-up",
+            "text": "<p>Your preview is a live website on its own in1s address, with its pages, menus, forms and the features you asked for.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Phone and desktop",
+            "text": "<p>Switch between a phone and a desktop view right on the tool page, or open the website in a tab of its own.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Keep it",
+            "text": "<p>Press <strong>Keep and edit this website</strong> to make it yours with a free account. Then change anything, text, photos, pages and colours, in the live editor or with your own AI agent. Your own domain comes with a plan that includes it.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Or let it go",
+            "text": "<p>If you do nothing, the preview is deleted once 24 hours have passed since it was made, at the next hourly clean-up.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4"
+      ]
+    },
+    "c12": {
+      "type": "engine-chapter",
+      "settings": {
+        "number": "12",
+        "eyebrow": "Your data",
+        "heading": "What we keep, and for how long",
+        "text": "We keep only what it takes to build and show your website, and delete it on a fixed schedule.",
+        "illustration": "none",
+        "layout": "start",
+        "anchor": "data",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "mechanism-1": {
+          "type": "mechanism",
+          "settings": {
+            "title": "The preview",
+            "text": "<p>Deleted at the first hourly clean-up after 24 hours, with every file in it, unless you keep it.</p>"
+          }
+        },
+        "mechanism-2": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your uploads",
+            "text": "<p>The images you upload, and the pictures we download from the stores, are deleted when the build no longer needs them, within minutes.</p>"
+          }
+        },
+        "mechanism-3": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your private link",
+            "text": "<p>The link to your build lives in your browser's address, after the <strong>#</strong>, which is never sent to in1s.com; only the service that builds your website reads it, to report progress. Anyone you share that address with can see the build, so share it with care.</p>"
+          }
+        },
+        "mechanism-4": {
+          "type": "mechanism",
+          "settings": {
+            "title": "The build record",
+            "text": "<p>A record of the build, what was sent and what was done, is kept for 30 days after the build ends, to fix problems and improve quality, then deleted. Pictures are not kept in it.</p>"
+          }
+        },
+        "mechanism-5": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Store pages we read",
+            "text": "<p>Store listings and the policy pages we fetch are kept for 24 hours, so a second try does not read them again.</p>"
+          }
+        },
+        "mechanism-6": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Your progress page",
+            "text": "<p>The tool remembers your build for 25 hours after its last change, so you can come back to the same address.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "mechanism-1",
+        "mechanism-2",
+        "mechanism-3",
+        "mechanism-4",
+        "mechanism-5",
+        "mechanism-6"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions",
+        "art": "none",
+        "anchor": "questions",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take?",
+            "answer": "<p>Usually a few minutes, most of it writing and checking the pages. You can leave the page and come back to the same address.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Is anything on my website made up?",
+            "answer": "<p>No fact is. Numbers, ratings, claims, reviews and links are checked against your listing. Where your listing has nothing for a place in the design, a placeholder shows for you to replace. When no review can be quoted, as with an app not published yet, a design may show sample reviews, labelled <em>Sample</em>, until you add real ones.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "What if the build fails?",
+            "answer": "<p>Nothing is published, and the tool page tells you what happened. If we could not find or read your app, the stores or our service were busy, or something went wrong on our side, the try is given back.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I try again?",
+            "answer": "<p>Yes. After a failure, <strong>Try again</strong> keeps what you entered; <strong>Start over</strong> clears the form for another link or other choices. You can build up to three websites a day from one internet connection, on each of the two tabs.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need an account?",
+            "answer": "<p>Not to build and look. You create a free account only when you keep the website.</p>"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "Who owns the website?",
+            "answer": "<p>Once you keep it, the website is yours: its text, pictures and design. Before building, you confirm that you may use your app's name, listing and images.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question-6"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "eyebrow": "Ready?",
+        "heading": "Your app has a listing.",
+        "heading_outline": "Now give it a website.",
+        "text": "Paste your store link and watch the five stages run. It is free, and you keep the website only if you like it.",
+        "color_scheme": "scheme-3",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "button-1": {
+          "type": "button",
+          "settings": {
+            "label": "Try it with your app",
+            "link": "/tools/app",
+            "style": "primary"
+          }
+        },
+        "button-2": {
+          "type": "button",
+          "settings": {
+            "label": "My app isn't published yet",
+            "link": "/tools/app?mode=new",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "button-1",
+        "button-2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "pipeline",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "faq",
+    "cta"
+  ]
+}

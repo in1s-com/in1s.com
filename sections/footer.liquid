@@ -14,7 +14,7 @@
           {%- if section.settings.heading_accent != blank -%}<span class="site-footer__title-accent" data-setting-id="heading_accent" data-setting-type="text">{{ section.settings.heading_accent | escape }}</span>{%- endif -%}
         </h2>
         {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
-          <a href="{{ section.settings.cta_link | escape }}" class="btn btn--accent btn--large" data-setting-id="cta_label" data-setting-type="text">{{ section.settings.cta_label | escape }}</a>
+          <a href="{{ section.settings.cta_link | escape }}" class="btn btn--accent btn--large site-footer__cta-button"><span data-setting-id="cta_label" data-setting-type="text">{{ section.settings.cta_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a>
         {%- endif -%}
       </div>
     {%- endif -%}

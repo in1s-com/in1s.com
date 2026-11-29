@@ -14,7 +14,9 @@
         "built_with_text": "This website is built with in1s — the same builder you can use.",
         "color_scheme": "scheme-3",
         "heading_accent": "Live today.",
-        "scroll_fill": true
+        "scroll_fill": true,
+        "built_with_link_label": "By EvoKey.tech",
+        "built_with_link": "https://evokey.tech"
       },
       "blocks": {
         "legal": {
