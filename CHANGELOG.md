@@ -3,6 +3,11 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.3.0 - 2026-12-01
+
+- The "How it works" page moved under the App to website tool, to /tools/app/how-it-works. The tool's links follow
+  the page wherever it lives, instead of naming a path.
+
 ## 1.2.0 - 2026-11-29
 
 - A "How it works" page for the App to website tool (/how-app-to-website-works), linked from the tool under the Build

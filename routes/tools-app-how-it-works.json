@@ -1,0 +1,12 @@
+{
+  "path": "tools/app/how-it-works",
+  "handle": "app-how-it-works",
+  "parent": {
+    "data_list": "tools",
+    "entry": "app"
+  },
+  "slug": "how-it-works",
+  "title": {
+    "en": "How App to website works"
+  }
+}
