@@ -257,6 +257,11 @@
         "type": "url",
         "id": "social_tiktok",
         "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_github",
+        "label": "GitHub"
       }
     ]
   },

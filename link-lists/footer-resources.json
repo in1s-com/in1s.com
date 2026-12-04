@@ -1,0 +1,22 @@
+{
+  "handle": "footer-resources",
+  "title": {
+    "en": "Resources"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Docs"
+      },
+      "type": "http_link",
+      "value": "https://docs.in1s.com"
+    },
+    {
+      "title": {
+        "en": "GitHub"
+      },
+      "type": "http_link",
+      "value": "https://github.com/in1s-com"
+    }
+  ]
+}

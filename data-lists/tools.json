@@ -25,6 +25,22 @@
       "filterable": false
     },
     {
+      "id": "cover",
+      "type": "image_picker",
+      "label": "Cover",
+      "required": false,
+      "translatable": false,
+      "filterable": false
+    },
+    {
+      "id": "button_label",
+      "type": "text",
+      "label": "Button text",
+      "required": false,
+      "translatable": true,
+      "filterable": false
+    },
+    {
       "id": "icon",
       "type": "select",
       "label": "Icon",
@@ -55,7 +71,8 @@
       "is_published": true,
       "data": {
         "card_title": "App to website",
-        "summary": "Paste your app's Google Play or App Store link and watch a website for it being built in a few minutes.",
+        "summary": "Paste your app's Google Play or App Store link and watch a website being built for it in a few minutes.",
+        "button_label": "Build a website for your app",
         "icon": "app-to-website"
       }
     }

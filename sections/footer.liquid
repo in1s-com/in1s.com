@@ -29,6 +29,7 @@
           {%- if settings.social_linkedin != blank -%}<a href="{{ settings.social_linkedin | escape }}" class="icon-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social.linkedin' | t }}">{%- render 'icon-linkedin' -%}</a>{%- endif -%}
           {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube | escape }}" class="icon-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social.youtube' | t }}">{%- render 'icon-youtube' -%}</a>{%- endif -%}
           {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok | escape }}" class="icon-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social.tiktok' | t }}">{%- render 'icon-tiktok' -%}</a>{%- endif -%}
+          {%- if settings.social_github != blank -%}<a href="{{ settings.social_github | escape }}" class="icon-link" target="_blank" rel="noopener" aria-label="{{ 'accessibility.social.github' | t }}">{%- render 'icon-github' -%}</a>{%- endif -%}
         </div>
       </div>
       {%- comment -%} A page linked from an earlier column is not listed again: two menus often both end with Contact. A menu without a heading is not a column: it reads as the fine print, so it sits in the bottom line beside the copyright. {%- endcomment -%}

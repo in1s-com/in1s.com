@@ -1,0 +1,50 @@
+{%- comment -%}
+  The cover of one tool on the tools list: the entry's own `cover` image when it has one (its alt is the tool's name),
+  else a drawn scene. The app tool (handle `app`, or the "Phone to website" icon) gets a store listing on a phone, an
+  arrow and the website made from it; any other tool gets a browser window holding its icon. The drawings are decorative
+  (hidden from screen readers) and take their colours from the color scheme, so they follow the section's scheme.
+  Usage: render 'tool-cover', entry: entry, featured: true
+{%- endcomment -%}
+{%- if entry.cover != blank -%}
+  {%- assign cover_alt = entry.card_title | default: entry.title -%}
+  {%- if featured -%}
+    {{ entry.cover | image_url: width: 1400 | image_tag: width: entry.cover.width, height: entry.cover.height, widths: '500,800,1100,1400', sizes: '(min-width: 860px) 660px, 100vw', alt: cover_alt, loading: 'eager', class: 'tool-cover__image' }}
+  {%- else -%}
+    {{ entry.cover | image_url: width: 800 | image_tag: width: entry.cover.width, height: entry.cover.height, widths: '400,600,800', sizes: '(min-width: 1100px) 360px, (min-width: 700px) 50vw, 100vw', alt: cover_alt, loading: 'lazy', class: 'tool-cover__image' }}
+  {%- endif -%}
+{%- elsif entry.handle == 'app' or entry.icon == 'app-to-website' -%}
+  <div class="tool-art" aria-hidden="true">
+    <div class="tool-art__phone">
+      <div class="tool-art__listing">
+        <span class="tool-art__app-icon"></span>
+        <span class="tool-art__lines"><span class="tool-art__bar tool-art__bar--name"></span><span class="tool-art__bar tool-art__bar--muted"></span></span>
+      </div>
+      <span class="tool-art__install"></span>
+      <span class="tool-art__shots"><span class="tool-art__shot"></span><span class="tool-art__shot"></span></span>
+      <span class="tool-art__bar tool-art__bar--muted tool-art__bar--wide"></span>
+      <span class="tool-art__bar tool-art__bar--muted tool-art__bar--mid"></span>
+    </div>
+    <svg class="tool-art__arrow" viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 12h48M40 3l10 9-10 9"/></svg>
+    <div class="tool-art__browser">
+      <span class="tool-art__chrome"><span class="tool-art__dot"></span><span class="tool-art__dot"></span><span class="tool-art__dot"></span></span>
+      <span class="tool-art__page">
+        <span class="tool-art__copy">
+          <span class="tool-art__bar tool-art__bar--heading"></span>
+          <span class="tool-art__bar tool-art__bar--heading tool-art__bar--short"></span>
+          <span class="tool-art__bar tool-art__bar--muted tool-art__bar--wide tool-art__bar--gap"></span>
+          <span class="tool-art__bar tool-art__bar--muted tool-art__bar--mid"></span>
+          <span class="tool-art__cta"></span>
+        </span>
+        <span class="tool-art__device"></span>
+      </span>
+    </div>
+  </div>
+{%- else -%}
+  {%- assign cover_icon = entry.icon | default: 'tool' -%}
+  <div class="tool-art" aria-hidden="true">
+    <div class="tool-art__browser tool-art__browser--plain">
+      <span class="tool-art__chrome"><span class="tool-art__dot"></span><span class="tool-art__dot"></span><span class="tool-art__dot"></span></span>
+      <span class="tool-art__page tool-art__page--icon"><span class="tool-art__icon">{%- render 'icon', icon: cover_icon -%}</span></span>
+    </div>
+  </div>
+{%- endif -%}

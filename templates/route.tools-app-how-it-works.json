@@ -14,14 +14,14 @@
         "line-1": {
           "type": "line",
           "settings": {
-            "text": "How App to website",
+            "text": "How we build",
             "style": "plain"
           }
         },
         "line-2": {
           "type": "line",
           "settings": {
-            "text": "builds your website,",
+            "text": "a website for your app,",
             "style": "outline"
           }
         },

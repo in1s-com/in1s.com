@@ -19,6 +19,13 @@
         "built_with_link": "https://evokey.tech"
       },
       "blocks": {
+        "resources": {
+          "type": "menu",
+          "settings": {
+            "title": "Resources",
+            "menu": "footer-resources"
+          }
+        },
         "legal": {
           "type": "menu",
           "settings": {
@@ -28,6 +35,7 @@
         }
       },
       "block_order": [
+        "resources",
         "legal"
       ]
     }

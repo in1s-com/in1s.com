@@ -3,7 +3,7 @@
     {%- if section.settings.eyebrow != blank -%}
       <p class="hero__eyebrow" data-setting-id="eyebrow" data-setting-type="text">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
-    <h1 class="hero__title" data-setting-id="heading" data-setting-type="inline_richtext">{{ section.settings.heading }}</h1>
+    {% if section.settings.heading != blank %}<h1 class="hero__title" data-setting-id="heading" data-setting-type="inline_richtext">{{ section.settings.heading }}</h1>{% endif %}
     {%- if section.settings.text != blank -%}
       <p class="hero__text" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
     {%- endif -%}

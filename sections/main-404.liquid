@@ -1,9 +1,9 @@
 <section class="section notfound color-{{ section.settings.color_scheme }}" style="--pt: 120px; --pb: 120px;" {{ section.in1s_attributes }}>
   <div class="notfound__inner">
     <p class="notfound__code" aria-hidden="true">404</p>
-    <h1 class="page-title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.heading != blank %}<h1 class="page-title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h1>{% endif %}
     <p class="notfound__text" data-setting-id="text" data-setting-type="textarea">{{ section.settings.text | escape }}</p>
-    <a href="{{ routes.root_url | escape }}" class="btn btn--primary" data-setting-id="button_label" data-setting-type="text">{{ section.settings.button_label | escape }}</a>
+    {% if section.settings.button_label != blank %}<a href="{{ routes.root_url | escape }}" class="btn btn--primary" data-setting-id="button_label" data-setting-type="text">{{ section.settings.button_label | escape }}</a>{% endif %}
   </div>
 </section>
 

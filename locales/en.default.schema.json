@@ -357,7 +357,12 @@
         "text": {
           "label": "Text"
         },
+        "featured_badge": {
+          "info": "Shown on the first tool, which is drawn large. Leave empty to show none.",
+          "label": "First tool's label"
+        },
         "open_label": {
+          "info": "Used by a tool with no button text of its own.",
           "label": "Card action"
         },
         "empty_text": {

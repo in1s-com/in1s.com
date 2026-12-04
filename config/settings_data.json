@@ -79,6 +79,7 @@
     "font_body_scale": 100,
     "page_width": 1200,
     "border_radius": 28,
+    "social_github": "https://github.com/in1s-com",
     "sections": {}
   },
   "presets": {

@@ -658,26 +658,26 @@ figure.block { margin: 0; }
 
 .notfound .page-title { margin: 0; }
 
-/* ── Tools: the /tools list, one card per tool; the whole card is the link ── */
+/* ── Tools: the /tools list. The first tool is drawn large (cover beside its text), the rest as cards with the cover on
+   top; the title's link covers the whole card ── */
 
-.tools__inner { max-width: 1000px; margin: 0 auto; }
+.tools__inner { max-width: 1120px; margin: 0 auto; }
 
-.tools__head { margin-block-end: 32px; text-align: center; }
+.tools__head { max-width: 720px; margin-block-end: 48px; }
 
-.tools__title { margin-block-end: 12px; }
+.tools__title { margin-block-end: 14px; }
 
 .tools__lead {
-  max-width: 560px;
-  margin: 0 auto;
-  font-size: 1.125rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: var(--color-text-secondary);
 }
 
 .tools__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 360px));
-  justify-content: center;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -687,9 +687,7 @@ figure.block { margin: 0; }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 200px;
-  padding: 24px;
+  overflow: hidden;
   border-radius: var(--radius-card, 20px);
   background: var(--color-card-background);
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
@@ -697,20 +695,40 @@ figure.block { margin: 0; }
 
 .tool-card:hover { background: color-mix(in srgb, var(--color-card-background) 85%, var(--color-text)); }
 
-.tool-card__title { font-size: 1.5rem; }
-
-.tool-card__icon {
+.tool-card__cover {
+  position: relative;
+  container-type: inline-size;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-block-end: 8px;
-  border-radius: 14px;
-  background: #ffe3f8;
-  color: #000;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
-.tool-card__icon svg { width: 28px; height: 28px; }
+.tool-cover__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.tool-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+}
+
+.tool-card__badge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tool-card__title { font-size: 1.5rem; }
 
 .tool-card__link { text-decoration: none; }
 
@@ -727,14 +745,163 @@ figure.block { margin: 0; }
 .tool-card__text { color: var(--color-text-secondary); }
 
 .tool-card__go {
+  display: inline-flex;
   align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
   margin-block-start: auto;
-  padding: 8px 18px;
+  padding: 10px 20px;
   border-radius: 9999px;
   background: var(--color-primary-button);
   color: var(--color-primary-button-text);
   font-weight: 500;
 }
+
+.tool-card__go svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.tool-card--featured { grid-column: 1 / -1; }
+
+.tool-card--featured .tool-card__body { justify-content: center; gap: 16px; padding: 40px; }
+
+.tool-card--featured .tool-card__title { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; }
+
+.tool-card--featured .tool-card__text { font-size: 1.1875rem; line-height: 1.5; color: var(--color-text); }
+
+.tool-card--featured .tool-card__go { margin-block-start: 8px; padding: 14px 22px; font-size: 1.0625rem; }
+
+@media (min-width: 860px) {
+  .tool-card--featured { flex-direction: row; }
+
+  .tool-card--featured .tool-card__cover { flex: 1.45 1 0; min-width: 0; min-height: 380px; aspect-ratio: auto; }
+
+  .tool-card--featured .tool-card__body { flex: 1 1 0; min-width: 0; padding: 44px 40px; }
+}
+
+@media (max-width: 599px) {
+  .tool-card--featured .tool-card__body { padding: 28px 20px; }
+
+  .tool-card--featured .tool-card__text { font-size: 1.0625rem; }
+
+  .tool-card--featured .tool-card__go { padding: 12px 18px; font-size: 1rem; }
+}
+
+/* The drawn covers: one unit (em) is a hundredth of the cover's width at most, so a drawing scales with its card */
+
+.tool-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.8em;
+  padding: 4em;
+  font-size: min(10px, 1.5cqi);
+}
+
+.tool-art__phone,
+.tool-art__browser {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 0.3em solid var(--color-text);
+  background: var(--color-background);
+}
+
+.tool-art__phone {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 15em;
+  height: 30em;
+  padding: 1.8em 1.4em;
+  border-radius: 2.8em;
+}
+
+.tool-art__listing { display: flex; align-items: center; gap: 1em; }
+
+.tool-art__app-icon { width: 4em; height: 4em; border-radius: 1em; background: var(--color-text); }
+
+.tool-art__lines,
+.tool-art__copy { display: flex; flex: 1; flex-direction: column; gap: 0.8em; }
+
+.tool-art__lines { gap: 0.5em; }
+
+.tool-art__bar { display: block; height: 0.6em; border-radius: 0.4em; background: var(--color-text); }
+
+.tool-art__bar--name { width: 5.6em; height: 0.7em; }
+
+.tool-art__bar--muted { width: 4em; background: var(--color-text-secondary); opacity: 0.45; }
+
+.tool-art__bar--wide { width: 90%; }
+
+.tool-art__bar--mid { width: 70%; }
+
+.tool-art__bar--heading { width: 100%; height: 1.2em; border-radius: 0.6em; }
+
+.tool-art__bar--short { width: 80%; }
+
+.tool-art__bar--gap { margin-block-start: 0.6em; }
+
+.tool-art__install { display: block; height: 2.6em; border-radius: 1.3em; background: var(--color-text); }
+
+.tool-art__shots { display: flex; gap: 0.6em; }
+
+.tool-art__shot {
+  flex: 1;
+  height: 9.6em;
+  border: 0.2em solid var(--color-text);
+  border-radius: 0.8em;
+  background: var(--color-card-background);
+}
+
+.tool-art__arrow { flex-shrink: 0; width: 5.6em; height: 2.4em; color: var(--color-accent-text); }
+
+.tool-art__browser {
+  display: flex;
+  flex-direction: column;
+  width: 30em;
+  height: 22em;
+  overflow: hidden;
+  border-radius: 1.6em;
+}
+
+.tool-art__chrome {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.4em;
+  padding: 0 1em;
+  border-block-end: 0.3em solid var(--color-text);
+}
+
+.tool-art__dot { width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--color-text); }
+
+.tool-art__page { display: flex; flex: 1; gap: 1.4em; padding: 1.6em; }
+
+.tool-art__copy { padding-block-start: 0.6em; }
+
+.tool-art__cta {
+  width: 6.4em;
+  height: 2em;
+  margin-block-start: 0.8em;
+  box-sizing: border-box;
+  border: 0.2em solid var(--color-text);
+  border-radius: 1em;
+  background: var(--color-accent);
+}
+
+.tool-art__device {
+  flex-shrink: 0;
+  width: 6.6em;
+  height: 13.2em;
+  box-sizing: border-box;
+  border: 0.3em solid var(--color-text);
+  border-radius: 1.4em;
+  background: var(--color-card-background);
+}
+
+.tool-art__page--icon { align-items: center; justify-content: center; color: var(--color-text); }
+
+.tool-art__icon svg { width: 8em; height: 8em; }
 
 /* ── Home bands: a centred headline over cards, numbered steps, plans or questions ── */
 

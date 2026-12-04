@@ -10,14 +10,29 @@
       {%- if data_list.entries.size > 0 -%}
         <ul class="tools__grid">
           {%- for entry in data_list.entries -%}
-            <li class="tool-card"{{ entry.in1s_attributes }}>
-              {%- assign tool_icon = entry.icon | default: 'tool' -%}
-              <span class="tool-card__icon" aria-hidden="true">{%- render 'icon', icon: tool_icon -%}</span>
-              <h2 class="tool-card__title"><a class="tool-card__link" href="{{ entry.url | escape }}">{{ entry.card_title | default: entry.title | escape }}</a></h2>
-              {%- if entry.summary != blank -%}
-                <p class="tool-card__text">{{ entry.summary | escape }}</p>
-              {%- endif -%}
-              <span class="tool-card__go" aria-hidden="true">{{ section.settings.open_label | escape }}</span>
+            {%- assign tool_featured = false -%}
+            {%- if forloop.first and paginate.current_page == 1 -%}
+              {%- assign tool_featured = true -%}
+            {%- endif -%}
+            <li class="tool-card{% if tool_featured %} tool-card--featured{% endif %}"{{ entry.in1s_attributes }}>
+              <div class="tool-card__cover">{%- render 'tool-cover', entry: entry, featured: tool_featured -%}</div>
+              <div class="tool-card__body">
+                {%- if tool_featured and section.settings.featured_badge != blank -%}
+                  <span class="tool-card__badge" data-setting-id="featured_badge" data-setting-type="text">{{ section.settings.featured_badge | escape }}</span>
+                {%- endif -%}
+                <h2 class="tool-card__title"><a class="tool-card__link" href="{{ entry.url | escape }}">{{ entry.card_title | default: entry.title | escape }}</a></h2>
+                {%- if entry.summary != blank -%}
+                  <p class="tool-card__text">{{ entry.summary | escape }}</p>
+                {%- endif -%}
+                <span class="tool-card__go" aria-hidden="true">
+                  {%- if entry.button_label != blank -%}
+                    <span>{{ entry.button_label | escape }}</span>
+                  {%- else -%}
+                    <span data-setting-id="open_label" data-setting-type="text">{{ section.settings.open_label | escape }}</span>
+                  {%- endif -%}
+                  {%- render 'icon', icon: 'arrow-end' -%}
+                </span>
+              </div>
             </li>
           {%- endfor -%}
         </ul>
@@ -57,14 +72,22 @@
     {
       "type": "textarea",
       "id": "text",
-      "default": "Small tools that turn what you already have into a website. No account needed to try them.",
+      "default": "Free tools that build you a website from what you already have, like your app's store listing. No account needed to try them.",
       "label": "t:sections.main-tools.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "featured_badge",
+      "default": "Free · No account needed",
+      "label": "t:sections.main-tools.settings.featured_badge.label",
+      "info": "t:sections.main-tools.settings.featured_badge.info"
     },
     {
       "type": "text",
       "id": "open_label",
       "default": "Open the tool",
-      "label": "t:sections.main-tools.settings.open_label.label"
+      "label": "t:sections.main-tools.settings.open_label.label",
+      "info": "t:sections.main-tools.settings.open_label.info"
     },
     {
       "type": "text",

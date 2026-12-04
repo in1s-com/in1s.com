@@ -10,7 +10,7 @@
         {%- for block in section.blocks -%}
           <li {{ block.in1s_attributes }}>
             {%- if block.settings.link != blank -%}<a class="kx-row" href="{{ block.settings.link | escape }}">{%- else -%}<div class="kx-row">{%- endif -%}
-              <h3 class="kx-row__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>
+              {% if block.settings.title != blank %}<h3 class="kx-row__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h3>{% endif %}
               {%- if block.settings.text != blank -%}<p class="kx-row__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape }}</p>{%- endif -%}
               {%- if block.settings.link != blank -%}<span class="kx-row__arrow" aria-hidden="true">{%- render 'icon', icon: 'arrow-end' -%}</span>{%- endif -%}
             {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}

@@ -3,6 +3,14 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.5.0 - 2026-12-04
+
+- The tools list leads with its first tool as a wide card: a cover beside the text, a badge and the tool's own button
+  text; further tools are cards with the cover on top. A tool's cover is its optional `cover` image, else a drawing.
+- The app tool's pages say what it does: it builds a website for your app ("Build a website for your app").
+- The footer has a Resources menu (Docs, GitHub) and a GitHub link among the social icons (`social_github`).
+- A heading, link or button whose text setting is cleared renders no empty element.
+
 ## 1.4.0 - 2026-12-04
 
 - The theme marks the records it shows, so the in1s theme editor can say where their content is edited: each entry
