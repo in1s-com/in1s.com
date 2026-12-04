@@ -1,6 +1,6 @@
 <section class="section main-page color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
   <div class="main-page__inner width--{{ section.settings.width }}">
-    {%- if section.settings.show_title and route.title != blank -%}<h1 class="page-title">{{ route.title | escape }}</h1>{%- endif -%}
+    {%- if section.settings.show_title and route.title != blank -%}<h1 class="page-title"{{ route.in1s_attributes }}>{{ route.title | escape }}</h1>{%- endif -%}
     {% content_for 'blocks' %}
   </div>
 </section>

@@ -24,7 +24,7 @@
       {%- assign plan_columns = plans.size -%}{%- if plan_columns > 3 -%}{%- assign plan_columns = 3 -%}{%- endif -%}
       <div class="plans{% if section.settings.scroll_rise %} plans--sx{% endif %}" style="--plan-columns: {{ plan_columns }}"{% if section.settings.scroll_rise %} data-sx-p="enter"{% endif %}>
         {%- for plan in plans -%}
-          <article class="plan{% if plan.highlighted %} plan--highlighted{% endif %}"{% if section.settings.scroll_rise %} style="--sx-d: {{ forloop.index0 | modulo: plan_columns | times: 0.15 }}"{% endif %}>
+          <article class="plan{% if plan.highlighted %} plan--highlighted{% endif %}"{% if section.settings.scroll_rise %} style="--sx-d: {{ forloop.index0 | modulo: plan_columns | times: 0.15 }}"{% endif %}{{ plan.in1s_attributes }}>
             <div class="plan__top">
               <div class="plan__head">
                 <h3 class="plan__name">{{ plan.title | escape }}</h3>

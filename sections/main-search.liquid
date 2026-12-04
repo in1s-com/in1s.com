@@ -10,7 +10,7 @@
       {%- if search.results_count > 0 -%}
         <p class="search__status">{{ search.results_count }} {% if search.results_count == 1 %}{{ 'search.result_for' | t }}{% else %}{{ 'search.results_for' | t }}{% endif %} &ldquo;{{ search.terms | escape }}&rdquo;</p>
         <ul class="search__results">
-          {%- for result in search.results -%}<li><a href="{{ result.url | escape }}">{{ result.title | escape }}</a></li>{%- endfor -%}
+          {%- for result in search.results -%}<li{{ result.in1s_attributes }}><a href="{{ result.url | escape }}">{{ result.title | escape }}</a></li>{%- endfor -%}
         </ul>
         {%- paginate search.results by search.page_size -%}
           

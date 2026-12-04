@@ -41,6 +41,7 @@ demos and data-driven pricing, with no front-end framework.
 | `feature-rows` | Full-width rows that fill with pink on hover |
 | `steps`, `card-grid`, `faq`, `rich-text` | The plainer building blocks |
 | `pricing` | One card per plan, read from the **Pricing** data list |
+| `pipeline`, `engine-chapter`, `cta-band` | The How it works page: the process line, one explainer chapter per stage, the closing band |
 | `main-route`, `main-tools`, `tool-store-link`, `main-search`, `main-404` | Legal pages, the tools page, the app-link tool, search and not found |
 
 <img src=".github/images/tool.webp" alt="The app-link tool section on black: Paste a link. Get a website., with the tool's form beside a browser preview" width="100%">
@@ -86,7 +87,7 @@ assets/        base.css and base.js, the section styles and scripts, the in1s lo
 config/        theme settings and the in1s style
 locales/       English text and the theme editor's labels
 data-lists/    Tools and Pricing, with their entries
-routes/        terms, policy, cookies
+routes/        terms, policy, cookies, and How it works (under the tools list's App entry: /tools/app/how-it-works)
 link-lists/    the main and footer menus
 ```
 

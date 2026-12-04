@@ -3,6 +3,13 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.4.0 - 2026-12-04
+
+- The theme marks the records it shows, so the in1s theme editor can say where their content is edited: each entry
+  ({{ entry.in1s_attributes }}), a list page's heading ({{ data_list.in1s_attributes }}), a page's heading
+  ({{ route.in1s_attributes }}) and the site's name and contact text ({{ site.in1s_attributes }}). The attributes
+  print nothing for visitors, so a visitor's page is unchanged.
+
 ## 1.3.0 - 2026-12-01
 
 - The "How it works" page moved under the App to website tool, to /tools/app/how-it-works. The tool's links follow

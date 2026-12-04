@@ -73,7 +73,7 @@
       {%- comment -%} A name that already ends a sentence (NIGHT VISION!, or in Arabic, Urdu or full-width script) takes no full stop after it. {%- endcomment -%}
       {%- assign copyright_end = shop.name | strip | slice: -1, 1 -%}
       {%- assign copyright_sep = '. ' -%}{%- if copyright_end != '' and '.!?…؟۔！' contains copyright_end -%}{%- assign copyright_sep = ' ' -%}{%- endif -%}
-      <p class="site-footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if copyright_extra != blank %}{{ copyright_sep }}<span data-setting-id="copyright_text" data-setting-type="text">{{ copyright_extra }}</span>{% endif %}</p>
+      <p class="site-footer__copyright"{{ site.in1s_attributes }}>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if copyright_extra != blank %}{{ copyright_sep }}<span data-setting-id="copyright_text" data-setting-type="text">{{ copyright_extra }}</span>{% endif %}</p>
       {%- comment -%} The site says what it is built with, and offers the same builder: one muted line under the fine print. Text and link each hide when left empty; the arrow is decoration, so the link reads as its label. {%- endcomment -%}
       {%- if section.settings.show_built_with -%}
         {%- assign built_with_text = section.settings.built_with_text | strip -%}

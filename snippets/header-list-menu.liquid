@@ -8,7 +8,7 @@
   {%- for entry in entries limit: 8 -%}
     {%- if entry.url == blank -%}{%- continue -%}{%- endif -%}
     {%- assign entry_icon = entry.icon | default: 'tool' -%}
-    <li>
+    <li{{ entry.in1s_attributes }}>
       <a class="list-menu__item" href="{{ entry.url | escape }}">
         <span class="list-menu__icon">{%- render 'icon', icon: entry_icon -%}</span>
         <span class="list-menu__body">

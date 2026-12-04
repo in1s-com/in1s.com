@@ -10,7 +10,7 @@
       {%- if data_list.entries.size > 0 -%}
         <ul class="tools__grid">
           {%- for entry in data_list.entries -%}
-            <li class="tool-card">
+            <li class="tool-card"{{ entry.in1s_attributes }}>
               {%- assign tool_icon = entry.icon | default: 'tool' -%}
               <span class="tool-card__icon" aria-hidden="true">{%- render 'icon', icon: tool_icon -%}</span>
               <h2 class="tool-card__title"><a class="tool-card__link" href="{{ entry.url | escape }}">{{ entry.card_title | default: entry.title | escape }}</a></h2>
