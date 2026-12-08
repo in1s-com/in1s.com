@@ -203,6 +203,15 @@
     });
   }
 
+  /** The visitor's time zone as the browser names it, which their website starts in; null when it names none. */
+  function timeZone() {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function modeFromAddress() {
     var params = new URLSearchParams(window.location.search);
     return params.get(MODE_PARAM) === 'new' ? 'new' : 'link';
@@ -651,9 +660,10 @@
     }
 
     /** `store-link`: the JSON body. */
-    function postJson(request, token, key) {
+    function postJson(request, token, key, zone) {
       var body = { tool: request.tool, inputs: request.inputs, ownership: true, bot_token: token, client_key: key };
       if (request.wanted !== null) body.wanted = request.wanted;
+      if (zone !== null) body.timezone = zone;
       return fetch(apiBase + '/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -668,7 +678,7 @@
      * `app-details`: the multipart form, the fields first and the files after them, as the service requires. Sent with
      * XMLHttpRequest, the one browser API that reports an upload's progress; the browser writes the boundary.
      */
-    function postForm(request, token, key) {
+    function postForm(request, token, key, zone) {
       return new Promise(function (resolve, reject) {
         var body = new FormData();
         body.append('tool', request.tool);
@@ -680,6 +690,7 @@
           if (request.wanted.length === 0) body.append('wanted[]', '');
           request.wanted.forEach(function (name) { body.append('wanted[]', name); });
         }
+        if (zone !== null) body.append('timezone', zone);
         body.append('logo', request.files.logo, request.files.logo.name);
         request.files.screenshots.forEach(function (file) { body.append('screenshots', file, file.name); });
 
@@ -733,9 +744,16 @@
       wait.textContent = '';
       var key = clientKeyFor(request);
       state.localIcon = request.files && state.files.logo.length ? state.files.logo[0].url : null;
-      var posting = request.files ? postForm(request, token, key) : postJson(request, token, key);
+      var post = request.files ? postForm : postJson;
+      var zone = timeZone();
 
-      posting
+      post(request, token, key, zone)
+        .then(function (answer) {
+          // A service that does not know the time zone yet refuses the whole request, before it spends the bot token:
+          // sent again without it.
+          var refused = zone !== null && answer.status === 400 && answer.body && answer.body.error === 'bad_request';
+          return refused && generation === state.generation ? post(request, token, key, null) : answer;
+        })
         .then(function (answer) {
           if (generation !== state.generation) return;
           hideUpload();

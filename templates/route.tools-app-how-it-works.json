@@ -231,7 +231,7 @@
           "type": "note",
           "settings": {
             "title": "Not published yet?",
-            "text": "<p>Nothing is looked up. We use only the name, description, logo and screenshots you gave us, and the website is written for a launch: <em>coming soon</em>, with no ratings, installs or store links.</p>"
+            "text": "<p>Nothing is looked up. The website is made only from the name, description, logo and screenshots you gave us, and written for a launch: <em>coming soon</em>, with no ratings, installs or store links.</p>"
           }
         }
       },
@@ -742,8 +742,8 @@
         "mechanism-4": {
           "type": "mechanism",
           "settings": {
-            "title": "Your language throughout",
-            "text": "<p>Buttons, menus and form labels are translated when your website's language needs it.</p>"
+            "title": "Your language and your time zone",
+            "text": "<p>Buttons, menus and form labels are translated when your website's language needs it. Your website starts in the time zone your browser reports, and you can change it in the website's settings.</p>"
           }
         },
         "mechanism-5": {

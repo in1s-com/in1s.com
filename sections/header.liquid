@@ -56,7 +56,7 @@
       {%- endif -%}
       {%- if section.settings.menu != blank -%}
         <details class="drawer" data-drawer>
-          <summary class="icon-link" aria-label="{{ 'accessibility.open_menu' | t | escape }}" data-open-label="{{ 'accessibility.open_menu' | t | escape }}" data-close-label="{{ 'accessibility.close_menu' | t | escape }}">{%- render 'icon', icon: 'menu' -%}</summary>
+          <summary class="icon-link" aria-label="{{ 'accessibility.open_menu' | t }}" data-open-label="{{ 'accessibility.open_menu' | t }}" data-close-label="{{ 'accessibility.close_menu' | t }}">{%- render 'icon', icon: 'menu' -%}</summary>
           <nav class="drawer__panel color-{{ section.settings.color_scheme }}" aria-label="{{ 'accessibility.mobile_navigation' | t }}">
             {%- if menu_list_size > 0 -%}
               <p class="drawer__group">{{ section.settings.menu_list_label | default: menu_list_source.title | escape }}</p>

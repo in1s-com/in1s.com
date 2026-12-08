@@ -3,6 +3,12 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.6.0 - 2026-12-08
+
+- The app tool sends the browser's time zone, which the website it builds starts in; the "How it works" page and the privacy
+  policy say so.
+- The label of the menu button shows accented letters as they are.
+
 ## 1.5.0 - 2026-12-04
 
 - The tools list leads with its first tool as a wide card: a cover beside the text, a badge and the tool's own button
