@@ -3,6 +3,10 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.7.0 - 2026-12-10
+
+- The home page's list of themes names Haven, the new theme for a business people book a time with.
+
 ## 1.6.0 - 2026-12-08
 
 - The app tool sends the browser's time zone, which the website it builds starts in; the "How it works" page and the privacy

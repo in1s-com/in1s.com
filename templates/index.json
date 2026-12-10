@@ -487,6 +487,12 @@
           "settings": {
             "text": "Atlas"
           }
+        },
+        "item-9": {
+          "type": "item",
+          "settings": {
+            "text": "Haven"
+          }
         }
       },
       "block_order": [
@@ -497,7 +503,8 @@
         "item-5",
         "item-6",
         "item-7",
-        "item-8"
+        "item-8",
+        "item-9"
       ]
     },
     "how": {
