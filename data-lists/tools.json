@@ -1,6 +1,7 @@
 {
   "handle": "tools",
   "name": "Tools",
+  "singular_name": "Tool",
   "description": "The free tools on in1s.com, one entry per tool page",
   "route_prefix": "tools",
   "page_config": "both",

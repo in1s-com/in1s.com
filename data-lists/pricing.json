@@ -1,6 +1,7 @@
 {
   "handle": "pricing",
   "name": "Pricing",
+  "singular_name": "Plan",
   "description": "The plans the home page's pricing section shows, one entry per plan in display order. Kept by hand: change it when the plans change.",
   "page_config": "none",
   "default_sort_field": null,

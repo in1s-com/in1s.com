@@ -493,6 +493,12 @@
           "settings": {
             "text": "Haven"
           }
+        },
+        "item-10": {
+          "type": "item",
+          "settings": {
+            "text": "Gather"
+          }
         }
       },
       "block_order": [
@@ -504,7 +510,8 @@
         "item-6",
         "item-7",
         "item-8",
-        "item-9"
+        "item-9",
+        "item-10"
       ]
     },
     "how": {

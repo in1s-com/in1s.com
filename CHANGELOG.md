@@ -3,6 +3,10 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.8.0 - 2026-12-11
+
+- The home page's list of themes names Gather, the new theme for an event: a conference, a festival, a concert series or a meetup.
+
 ## 1.7.0 - 2026-12-10
 
 - The home page's list of themes names Haven, the new theme for a business people book a time with.
