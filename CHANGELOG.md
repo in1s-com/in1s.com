@@ -3,6 +3,10 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.9.1 - 2026-12-12
+
+- The README links the [Features page](https://in1s.com/features), which is now live.
+
 ## 1.9.0 - 2026-12-12
 
 - Websites can take payments into their owner's own Stripe account: the home page and the plans say so, and the terms,

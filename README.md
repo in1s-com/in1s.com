@@ -38,7 +38,7 @@ demos and data-driven pricing, with no front-end framework.
 | `agent-showcase` | A chat beside a live preview: an agent building a site, step by step |
 | `tool-showcase` | The app-link tool shown working: a store link becomes a website |
 | `stat-cards` | Big numbers that count up when shown |
-| `feature-cards` | Cards that draw a feature instead of describing it: eight small ones on the home page, fourteen large ones on the Features page |
+| `feature-cards` | Cards that draw a feature instead of describing it: eight small ones on the home page, fourteen large ones on the [Features page](https://in1s.com/features) |
 | `feature-index` | Ruled rows, an area's name beside a list of short names |
 | `steps`, `card-grid`, `faq`, `rich-text` | The plainer building blocks |
 | `pricing` | One card per plan, read from the **Pricing** data list |
