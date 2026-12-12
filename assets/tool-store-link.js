@@ -38,7 +38,7 @@
   var ADDRESS_PAUSE_MS = 400;
   var ADDRESS_MIN = 3;
   /** Answers that stop a build until the address is changed or emptied; with any other the closest free name is used. */
-  var ADDRESS_REFUSED = ['taken', 'reserved', 'long', 'short', 'letters'];
+  var ADDRESS_REFUSED = ['taken', 'reserved', 'short', 'letters'];
   /** The failed-job codes whose words the request errors already own (the same meaning in both tables). */
   var SHARED_FAILURES = { busy_today: 'error_busy_today', unavailable: 'error_unavailable', internal: 'error_internal' };
 
@@ -826,7 +826,7 @@
         .replace(/^-/, '');
     }
 
-    /** The name as it is judged, checked and sent: without the hyphen a second word may still follow. */
+    /** The name as it is judged, checked and sent: without the hyphen another word may still follow. */
     function addressName() {
       return cleanAddress(addressInput.value).replace(/-$/, '');
     }
@@ -886,7 +886,6 @@
       stopAddressCheck();
       state.addressName = name;
       if (name === '') return setAddress(typed.trim() === '' ? 'empty' : 'letters');
-      if (name.split('-').length > 2) return setAddress('long');
       if (name.length < ADDRESS_MIN) return setAddress('short');
       if (state.addressAnswers[name]) return setAddress(state.addressAnswers[name]);
       setAddress('checking');

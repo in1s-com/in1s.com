@@ -907,9 +907,6 @@
         "address_reserved": {
           "label": "Address is reserved"
         },
-        "address_long": {
-          "label": "More than two words"
-        },
         "address_short": {
           "label": "Too short"
         },

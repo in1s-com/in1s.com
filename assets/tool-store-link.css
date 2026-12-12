@@ -279,10 +279,10 @@
 [data-state="unchecked"] .tool-address__mark { border: 2px solid currentColor; color: var(--color-text-secondary); }
 [data-state="unchecked"] .tool-address__mark::before { content: "!"; font-weight: 700; line-height: 1; }
 
-.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address { border-color: var(--tool-danger); box-shadow: 0 0 0 1px var(--tool-danger); }
-.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__mark { background: var(--tool-danger); }
-.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__mark svg:last-child { display: block; }
-.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__message { color: var(--tool-danger); }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="letters"]) .tool-address { border-color: var(--tool-danger); box-shadow: 0 0 0 1px var(--tool-danger); }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="letters"]) .tool-address__mark { background: var(--tool-danger); }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="letters"]) .tool-address__mark svg:last-child { display: block; }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="letters"]) .tool-address__message { color: var(--tool-danger); }
 
 /* Room for one line is kept, so the form does not move while a name is typed. */
 .tool-address__message { min-height: 1.5em; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); }

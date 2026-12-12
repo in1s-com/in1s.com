@@ -75,7 +75,7 @@
       </div>
 
       {%- comment -%}
-        The website's address: one or two words, checked as it is typed (data-tool-address). Optional: left empty, or
+        The website's address, checked as it is typed (data-tool-address). Optional: left empty, or
         taken by the time the website is built, the closest free short name is used.
       {%- endcomment -%}
       <div class="tool__field" data-tool-address data-check-url="{{ section.settings.address_check_url | escape }}" data-domain="{{ section.settings.address_domain | escape }}" data-state="empty">
@@ -270,7 +270,6 @@
       "address_free": {{ section.settings.address_free | json }},
       "address_taken": {{ section.settings.address_taken | json }},
       "address_reserved": {{ section.settings.address_reserved | json }},
-      "address_long": {{ section.settings.address_long | json }},
       "address_short": {{ section.settings.address_short | json }},
       "address_letters": {{ section.settings.address_letters | json }},
       "address_unchecked": {{ section.settings.address_unchecked | json }},
@@ -425,15 +424,14 @@
     },
     { "type": "text", "id": "address_label", "default": "Your website’s address", "label": "t:sections.tool-store-link.settings.address_label.label" },
     { "type": "text", "id": "address_optional", "default": "(optional)", "label": "t:sections.tool-store-link.settings.address_optional.label" },
-    { "type": "text", "id": "address_hint", "default": "One or two words. Leave it empty and we choose a short one from your app’s name.", "label": "t:sections.tool-store-link.settings.address_hint.label" },
+    { "type": "text", "id": "address_hint", "default": "One or two words work best. Leave it empty and we choose a short one from your app’s name.", "label": "t:sections.tool-store-link.settings.address_hint.label" },
     { "type": "text", "id": "address_placeholder", "default": "your-app", "label": "t:sections.tool-store-link.settings.address_placeholder.label" },
     { "type": "text", "id": "address_checking", "default": "Checking…", "label": "t:sections.tool-store-link.settings.address_checking.label" },
     { "type": "text", "id": "address_free", "default": "{address} is free.", "label": "t:sections.tool-store-link.settings.address_free.label", "info": "t:sections.tool-store-link.settings.address_free.info" },
     { "type": "text", "id": "address_taken", "default": "{address} is taken. Try another name.", "label": "t:sections.tool-store-link.settings.address_taken.label", "info": "t:sections.tool-store-link.settings.address_taken.info" },
     { "type": "text", "id": "address_reserved", "default": "That name is reserved. Try another one.", "label": "t:sections.tool-store-link.settings.address_reserved.label" },
-    { "type": "text", "id": "address_long", "default": "Use one or two words, like tidy-habits.", "label": "t:sections.tool-store-link.settings.address_long.label" },
     { "type": "text", "id": "address_short", "default": "Use at least 3 letters or numbers.", "label": "t:sections.tool-store-link.settings.address_short.label" },
-    { "type": "text", "id": "address_letters", "default": "Use the letters a to z, numbers and one hyphen.", "label": "t:sections.tool-store-link.settings.address_letters.label" },
+    { "type": "text", "id": "address_letters", "default": "Use the letters a to z, numbers and hyphens.", "label": "t:sections.tool-store-link.settings.address_letters.label" },
     { "type": "text", "id": "address_unchecked", "default": "We could not check it. You can still build: if it is taken, we use the closest free name.", "label": "t:sections.tool-store-link.settings.address_unchecked.label" },
     { "type": "text", "id": "address_domain", "default": "in1s.com", "label": "t:sections.tool-store-link.settings.address_domain.label", "info": "t:sections.tool-store-link.settings.address_domain.info" },
     { "type": "text", "id": "address_check_url", "default": "https://accounts.in1s.com/api/domains/is-available/{address}", "label": "t:sections.tool-store-link.settings.address_check_url.label", "info": "t:sections.tool-store-link.settings.address_check_url.info" },

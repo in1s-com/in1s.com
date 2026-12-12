@@ -3,6 +3,11 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.11.1 - 2026-12-12
+
+- The app tool takes a website address of any number of words, up to 30 characters. One or two words is now only the
+  hint under the field, and the `address_long` setting is gone.
+
 ## 1.11.0 - 2026-12-12
 
 - New Contact page at `/contact-us`, linked from the main and footer menus: the ways to reach us beside a form, then

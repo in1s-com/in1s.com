@@ -173,7 +173,7 @@
           "type": "mechanism",
           "settings": {
             "title": "Its address",
-            "text": "<p>Choose the website's in1s address, in one or two words, and the form tells you at once whether it is free. Leave it empty and we make a short one from your app's name. If a name is taken by the time your website is built, it gets the closest free one.</p>"
+            "text": "<p>Choose the website's in1s address (one or two words work best) and the form tells you at once whether it is free. Leave it empty and we make a short one from your app's name. If a name is taken by the time your website is built, it gets the closest free one.</p>"
           }
         }
       },
