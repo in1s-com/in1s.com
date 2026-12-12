@@ -171,6 +171,7 @@
   margin-block-start: 32px;
 }
 
+[dir="rtl"] .kx-agent__foot .btn svg { transform: scaleX(-1); }
 .kx-agent__protocol { flex: 1 1 320px; max-width: 62ch; margin: 0; color: var(--color-text-secondary); }
 
 /* Played in: armed by the script, then released step by step. */

@@ -164,8 +164,8 @@
 .sx-card:nth-child(3n + 3) { --sx-ground: var(--color-text); --sx-ink: var(--color-background); --color-text-secondary: color-mix(in srgb, var(--color-background) 72%, transparent); }
 .sx-card:nth-child(3n + 3) .sx-ill > *, .sx-card:nth-child(3n + 3) .sx-ill__page { background: transparent; }
 .sx-card:nth-child(3n + 3) .sx-ill__url, .sx-card:nth-child(3n + 3) .sx-ill__domain { border-color: var(--color-accent); }
-.sx-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-.sx-card__top .sx-ill { flex: 0 1 58%; }
+/* In the grid a card is too narrow for the number beside the scene, which needs its full width: they stack. */
+.sx-card__top { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 /* The number is drawn like every outline in this theme: the card's own ground as the fill, the stroke under it. */
 .sx-card__number { font-family: var(--font-heading); font-size: clamp(5rem, 9vw, 8.75rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.06em; color: var(--sx-ground); -webkit-text-stroke: 4px var(--sx-ink); paint-order: stroke fill; }
 .sx-card__title { margin-block-end: 10px; font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.05; letter-spacing: -0.03em; }
@@ -246,6 +246,8 @@
     flex: none;
     width: max(4px, calc((100vw - var(--page-width, 1200px)) / 2 + 4px));
   }
+  .sx-armed .sx-steps--pin .sx-card__top { flex-direction: row; justify-content: space-between; }
+  .sx-armed .sx-steps--pin .sx-card__top .sx-ill { flex: 0 1 58%; }
   .sx-armed .sx-steps--pin .sx-card { flex: none; width: min(640px, 70vw); min-height: min(400px, calc(100svh - var(--sx-head, 0px) - 220px)); }
 
   .plans--sx .plan { transform: translateY(calc((1 - clamp(0, calc((var(--sx, 1) - var(--sx-d, 0)) / (1 - var(--sx-d, 0))), 1)) * 160px)); }
@@ -254,8 +256,6 @@
 @media (max-width: 899px) {
   .sx-build__stage { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 56px; }
   .sx-mock { box-shadow: 8px 8px 0 var(--color-text); }
-  .sx-card__top { flex-direction: column; }
-  .sx-card__top .sx-ill { flex: none; }
   .faq-band--art .band__inner { grid-template-columns: minmax(0, 1fr); }
   .sx-qmark { position: relative; inset-block-start: 0; font-size: 12rem; }
 }

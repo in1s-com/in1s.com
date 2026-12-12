@@ -114,7 +114,6 @@ a.ep-stage__card:focus-visible .ep-stage__title::after { opacity: 1; }
 /* ── Closing band ── */
 
 .ep-cta .kx__in { display: grid; justify-items: start; }
-.ep-cta .kx-actions .btn svg { width: 18px; height: 18px; }
 [dir="rtl"] .ep-cta .kx-actions .btn svg { transform: scaleX(-1); }
 
 /* ── Scenes ──

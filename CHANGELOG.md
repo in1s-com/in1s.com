@@ -3,6 +3,12 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.8.1 - 2026-12-12
+
+- The icon in the agent band's button has the size every button's icon has.
+- On a phone, the marked line of the opening headline is underlined along its words on each line.
+- With reduced motion, each step's number stands above its scene, which has room for all of it.
+
 ## 1.8.0 - 2026-12-11
 
 - The home page's list of themes names Gather, the new theme for an event: a conference, a festival, a concert series or a meetup.

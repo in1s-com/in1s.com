@@ -173,6 +173,9 @@ p { margin: 0; }
   font-size: 1.125rem;
 }
 
+/* An icon in a button has a size of its own, whichever section draws the button. */
+.btn svg { flex: none; width: 18px; height: 18px; }
+
 .btn--full { display: flex; width: 100%; }
 
 .icon-link {
@@ -1123,7 +1126,7 @@ figure.block { margin: 0; }
 .plan__action { align-self: end; }
 
 .plan .btn { min-height: 52px; }
-.plan .btn svg { width: 18px; height: 18px; transition: translate 0.2s ease; }
+.plan .btn svg { transition: translate 0.2s ease; }
 .plan .btn:hover svg { translate: 3px 0; }
 [dir="rtl"] .plan .btn svg { transform: scaleX(-1); }
 [dir="rtl"] .plan .btn:hover svg { translate: -3px 0; }
@@ -1403,7 +1406,6 @@ figure.block { margin: 0; }
   gap: 10px;
 }
 
-.kx-actions .btn svg { width: 18px; height: 18px; }
 [dir="rtl"] .kx-actions .btn svg { transform: scaleX(-1); }
 
 /* Big hero */
@@ -2033,6 +2035,10 @@ a.kx-row:hover .kx-row__arrow { transform: rotate(-45deg); background: var(--col
   .kx-demo__phone { width: 96px; inset-inline-end: 0; }
   .kx-demo__phonescreen { height: 180px; }
   .kx-hero__side .btn { width: 100%; }
+
+  /* A marked line wraps here: an underline follows the words of each line, where one bar would run the column's width. */
+  .kx-hero__line--mark { text-decoration: underline var(--color-accent) 0.26em; text-decoration-skip-ink: none; text-underline-offset: -0.22em; }
+  .kx-hero__line--mark::after { content: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
