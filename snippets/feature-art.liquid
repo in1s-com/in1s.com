@@ -1,0 +1,99 @@
+{%- comment -%}
+  A feature card's drawing, by name. It is decoration (the card's title and sentence say what it shows), so it is hidden
+  from assistive technology. Its words are the theme's translations, apart from the languages' own names, the times and the
+  code. One markup serves both sizes: in a compact card the
+  stylesheet leaves out the parts marked `ft-art__full` and sets the rest in one line.
+  Usage: render 'feature-art', art: 'bookings', compact: false
+{%- endcomment -%}
+<div class="ft-art ft-art--{{ art }}{% if compact %} ft-art--compact{% endif %}" aria-hidden="true">
+  {%- case art -%}
+    {%- when 'store' -%}
+      <div class="ft-products">
+        <div class="ft-product">
+          <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="ft-fill" d="M14 46V30C6 26 8 12 20 12h40c12 0 14 14 6 18v16z"/><path d="m27 21 5 8M39 21l5 8M51 21l5 8"/></svg>
+          <span class="ft-art__full">{{ 'sections.feature_art.store.item_1' | t }}<b>{{ 'sections.feature_art.store.price_1' | t }}</b></span>
+        </div>
+        <div class="ft-product">
+          <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28h48v20H16z"/><path class="ft-fill" d="M16 28h48v6c-4 6-8 6-12 0-4 6-8 6-12 0-4 6-8 6-12 0-4 6-8 6-12 0z"/><path d="M40 28V16M8 48h64"/><circle cx="40" cy="11" r="1.5"/></svg>
+          <span class="ft-art__full">{{ 'sections.feature_art.store.item_2' | t }}<b>{{ 'sections.feature_art.store.price_2' | t }}</b></span>
+        </div>
+      </div>
+      <span class="ft-cart">{%- render 'icon', icon: 'cart' -%}<span class="ft-art__full">{{ 'sections.feature_art.store.button' | t }}</span></span>
+    {%- when 'payments' -%}
+      <p class="ft-line ft-art__full"><span>{{ 'sections.feature_art.payments.item_1' | t }}</span><span>{{ 'sections.feature_art.payments.price_1' | t }}</span></p>
+      <p class="ft-line ft-line--last ft-art__full"><span>{{ 'sections.feature_art.payments.item_2' | t }}</span><span>{{ 'sections.feature_art.payments.price_2' | t }}</span></p>
+      <p class="ft-line ft-line--total"><span class="ft-art__full">{{ 'sections.feature_art.payments.total' | t }}</span><span>{{ 'sections.feature_art.payments.price_total' | t }}</span></p>
+      <p class="ft-pay">{{ 'sections.feature_art.payments.button' | t }}<span class="ft-art__full">&nbsp;{{ 'sections.feature_art.payments.button_more' | t }}</span></p>
+    {%- when 'bookings' -%}
+      <p class="ft-caption ft-art__full"><b>{{ 'sections.feature_art.bookings.day' | t }}</b><span>{{ 'sections.feature_art.bookings.left' | t }}</span></p>
+      <ul class="ft-slots" dir="ltr">
+        <li class="is-taken ft-art__full">9:00</li><li>9:30</li><li class="is-taken ft-art__full">10:00</li><li class="is-chosen">10:30</li><li>11:00</li><li class="ft-art__full">11:30</li>
+      </ul>
+    {%- when 'events' -%}
+      <div class="ft-ticket">
+        <p class="ft-ticket__name"><b>{{ 'sections.feature_art.events.name' | t }}</b><span class="ft-art__full">{{ 'sections.feature_art.events.when' | t }}</span></p>
+        <span class="ft-ticket__code"><svg viewBox="0 0 17 17" fill="currentColor" shape-rendering="crispEdges"><path d="M8 1h1v1h-1zM8 2h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM15 10h1v1h-1zM11 11h1v1h-1zM14 11h2v1h-2zM8 12h1v1h-1zM14 12h2v1h-2zM7 13h9v1h-9zM7 14h1v1h-1zM14 14h2v1h-2zM10 15h2v1h-2zM15 15h1v1h-1zM8 16h2v1h-2zM13 16h2v1h-2zM16 16h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM10 0h7v7h-7zM11 1v5h5v-5zM12 2h3v3h-3zM0 10h7v7h-7zM1 11v5h5v-5zM2 12h3v3h-3z"/></svg></span>
+      </div>
+      <p class="ft-caption ft-art__full"><b>{{ 'sections.feature_art.events.left' | t }}</b></p>
+    {%- when 'speed' -%}
+      <p class="ft-speed"><b>{{ 'sections.feature_art.speed.value' | t }}</b><i>{{ 'sections.feature_art.speed.unit' | t }}</i></p>
+      <div class="ft-bars ft-art__full">
+        <p class="ft-caption"><span>{{ 'sections.feature_art.speed.cached' | t }}</span><b>{{ 'sections.feature_art.speed.cached_time' | t }}</b></p>
+        <span class="ft-bar ft-bar--short"></span>
+        <p class="ft-caption"><span>{{ 'sections.feature_art.speed.fresh' | t }}</span><b>{{ 'sections.feature_art.speed.fresh_time' | t }}</b></p>
+        <span class="ft-bar"></span>
+      </div>
+      <p class="ft-note">{%- if compact -%}{{ 'sections.feature_art.speed.note_short' | t }}{%- else -%}{{ 'sections.feature_art.speed.note' | t }}{%- endif -%}</p>
+    {%- when 'seo' -%}
+      <div class="ft-result">
+        <p class="ft-result__address">{{ 'sections.feature_art.seo.address' | t }}</p>
+        <p class="ft-result__title">{{ 'sections.feature_art.seo.title' | t }}</p>
+        <p class="ft-result__text ft-art__full">{{ 'sections.feature_art.seo.text' | t }}</p>
+      </div>
+    {%- when 'analytics' -%}
+      {%- assign heights = '34,46,40,58,52,78,66,61,84,72,96,88' | split: ',' -%}
+      <div class="ft-chart">{%- for height in heights -%}<i style="height: {{ height }}%"></i>{%- endfor -%}</div>
+      {%- assign measures = 'sections.feature_art.analytics.measures' | t | split: '|' -%}
+      <p class="ft-caption ft-art__full">{%- for measure in measures -%}<span>{{ measure | strip }}</span>{%- endfor -%}</p>
+    {%- when 'roles' -%}
+      {%- assign role_names = 'sections.feature_art.roles.names' | t | split: '|' -%}
+      {%- assign role_rows = 'sections.feature_art.roles.rows' | t | split: '|' -%}
+      <div class="ft-roles">
+        <span></span>{%- for name in role_names limit: 3 -%}<b>{{ name | strip }}</b>{%- endfor -%}
+        {%- for row in role_rows limit: 3 -%}
+          {%- assign row_number = forloop.index -%}
+          <span>{{ row | strip }}</span>
+          {%- for i in (1..3) -%}{%- assign reach = row_number | plus: i -%}<i{% if reach < 5 %} class="is-on"{% endif %}>{%- if reach < 5 -%}{%- render 'icon', icon: 'check' -%}{%- endif -%}</i>{%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- when 'languages' -%}
+      <ul class="ft-langs"><li lang="en">English</li><li lang="ar" class="is-chosen">العربية</li><li lang="hi">हिन्दी</li><li lang="es">Español</li><li lang="fr">Français</li><li lang="pt">Português</li><li lang="ru">Русский</li><li lang="bn">বাংলা</li></ul>
+    {%- when 'forms' -%}
+      <ol class="ft-flow">
+        {%- for i in (1..4) -%}
+          {%- assign step_title = 'sections.feature_art.forms.step_' | append: i -%}
+          {%- assign step_text = step_title | append: '_text' -%}
+          <li><b>{{ step_title | t }}</b><span>{{ step_text | t }}</span></li>
+        {%- endfor -%}
+      </ol>
+    {%- when 'agents' -%}
+      {%- assign files = 'sections.feature_art.agents.files' | t | split: '|' -%}
+      <ul class="ft-files" dir="ltr">{%- for file in files -%}<li>{{ file | strip }}</li>{%- endfor -%}</ul>
+    {%- when 'health' -%}
+      {%- assign issues = 'sections.feature_art.health.issues' | t | split: '|' -%}
+      {%- assign places = 'sections.feature_art.health.places' | t | split: '|' -%}
+      <ul class="ft-issues">
+        {%- for issue in issues limit: 3 -%}
+          <li><span><b>{{ issue | strip }}</b>{{ places[forloop.index0] | strip }}</span><em>{{ 'sections.feature_art.health.button' | t }}</em></li>
+        {%- endfor -%}
+      </ul>
+    {%- when 'marketing' -%}
+      <div class="ft-popup">
+        <p class="ft-popup__title">{{ 'sections.feature_art.marketing.title' | t }}</p>
+        <p class="ft-popup__form"><span>{{ 'sections.feature_art.marketing.field' | t }}</span><b>{{ 'sections.feature_art.marketing.button' | t }}</b></p>
+      </div>
+      <p class="ft-pills"><span class="ft-pills__chat">{{ 'sections.feature_art.marketing.chat' | t }}</span><span>{{ 'sections.feature_art.marketing.cookies' | t }}</span></p>
+    {%- when 'code' -%}
+      <div class="ft-code" dir="ltr"><p>sections/hero.liquid</p><code>&lt;h1&gt;<br><b>{% raw %}{{ section.settings.title }}{% endraw %}</b><br>&lt;/h1&gt;</code></div>
+  {%- endcase -%}
+</div>

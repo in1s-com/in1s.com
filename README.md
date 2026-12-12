@@ -38,13 +38,21 @@ demos and data-driven pricing, with no front-end framework.
 | `agent-showcase` | A chat beside a live preview: an agent building a site, step by step |
 | `tool-showcase` | The app-link tool shown working: a store link becomes a website |
 | `stat-cards` | Big numbers that count up when shown |
-| `feature-rows` | Full-width rows that fill with pink on hover |
+| `feature-cards` | Cards that draw a feature instead of describing it: eight small ones on the home page, fourteen large ones on the Features page |
+| `feature-index` | Ruled rows, an area's name beside a list of short names |
 | `steps`, `card-grid`, `faq`, `rich-text` | The plainer building blocks |
 | `pricing` | One card per plan, read from the **Pricing** data list |
 | `pipeline`, `engine-chapter`, `cta-band` | The How it works page: the process line, one explainer chapter per stage, the closing band |
+| `feature-rows` | Full-width rows that fill with pink on hover; not on the site today, ready for any page |
 | `main-route`, `main-tools`, `tool-store-link`, `main-search`, `main-404` | Legal pages, the tools page, the app-link tool, search and not found |
 
 <img src=".github/images/tool.webp" alt="The app-link tool section on black: Paste a link. Get a website., with the tool's form beside a browser preview" width="100%">
+
+<img src=".github/images/features.webp" alt="The Features page: cards for speed, search engines, an online store, payments, bookings and events, each with a small drawing such as a search result, a cart, a list of times and a ticket with a code" width="100%">
+
+The drawings are plain HTML, CSS and inline SVG in `snippets/feature-art.liquid`: no image files and no script. One markup
+serves both card sizes, its words are translations (apart from the languages' own names, the times and the code), and all
+of it is hidden from screen readers, which hear the card's title and sentence instead.
 
 ## Design
 
@@ -79,15 +87,15 @@ Download the ZIP (**Code → Download ZIP**, or the ZIP of a
 
 ```
 layout/        theme.liquid, password.liquid
-sections/      the home page sections, the header and footer groups, legal pages, tools, search, 404
+sections/      the home and Features page sections, the header and footer groups, legal pages, tools, search, 404
 blocks/        heading, text, button, image and group blocks
-snippets/      fonts, icons, SEO tags, structured data, the language switcher
+snippets/      fonts, icons, feature drawings, SEO tags, structured data, the language switcher
 templates/     home, route pages, the tools list and entry, search, 404
 assets/        base.css and base.js, the section styles and scripts, the in1s logo, LICENSE.txt
 config/        theme settings and the in1s style
 locales/       English text and the theme editor's labels
 data-lists/    Tools and Pricing, with their entries
-routes/        terms, policy, cookies, and How it works (under the tools list's App entry: /tools/app/how-it-works)
+routes/        features, terms, policy, cookies, and How it works (under the tools list's App entry: /tools/app/how-it-works)
 link-lists/    the main and footer menus
 ```
 

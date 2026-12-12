@@ -13,6 +13,13 @@
     },
     {
       "title": {
+        "en": "Features"
+      },
+      "type": "http_link",
+      "value": "/features"
+    },
+    {
+      "title": {
         "en": "Pricing"
       },
       "type": "http_link",

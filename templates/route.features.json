@@ -1,0 +1,336 @@
+{
+  "sections": {
+    "hero": {
+      "type": "big-hero",
+      "settings": {
+        "layout": "stacked",
+        "text": "No plugins to choose, update or pay for separately. Use it by hand, or let your AI agent do the work.",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "scroll_motion": false
+      },
+      "blocks": {
+        "line-1": {
+          "type": "line",
+          "settings": {
+            "text": "What in1s can do.",
+            "style": "plain"
+          }
+        },
+        "line-2": {
+          "type": "line",
+          "settings": {
+            "text": "All on one page.",
+            "style": "outline"
+          }
+        },
+        "button-1": {
+          "type": "button",
+          "settings": {
+            "label": "Start free",
+            "link": "https://accounts.in1s.com",
+            "style": "primary"
+          }
+        },
+        "button-2": {
+          "type": "button",
+          "settings": {
+            "label": "Connect my AI agent",
+            "link": "https://docs.in1s.com/docs/ai-tools",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "line-1",
+        "line-2",
+        "button-1",
+        "button-2"
+      ]
+    },
+    "cards": {
+      "type": "feature-cards",
+      "settings": {
+        "size": "large",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Fast before you touch anything.",
+            "text": "Pages are kept ready to send, and refresh themselves the moment you change something. You can see how often it helps, and clear the cache yourself.",
+            "art": "speed",
+            "color_scheme": "scheme-3",
+            "width": "seven",
+            "tags": "HTTP/3\n103 Early Hints\nSelf-refreshing page cache\nCDN files\nZstandard",
+            "anchor": "speed"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Made to be found.",
+            "text": "Write a title and a description for each page in every language, and choose its share image. The technical half is done for you.",
+            "art": "seo",
+            "color_scheme": "scheme-4",
+            "width": "five",
+            "tags": "Sitemaps\nStructured data\nShare images\nLanguage links\nAutomatic redirects",
+            "anchor": "seo"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Open an online store.",
+            "text": "Products with sizes, colours, sale prices and stock. Collections, a cart, a checkout and order statuses.",
+            "art": "store",
+            "color_scheme": "scheme-4",
+            "width": "quarter",
+            "anchor": "store"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Get paid.",
+            "text": "On a paid plan, money goes straight to your own Stripe account. in1s takes no cut.",
+            "art": "payments",
+            "color_scheme": "scheme-3",
+            "width": "quarter",
+            "anchor": "payments"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "title": "Take bookings.",
+            "text": "Set your hours and closed dates. Visitors choose a free time and get a calendar invite.",
+            "art": "bookings",
+            "color_scheme": "scheme-1",
+            "width": "quarter",
+            "anchor": "bookings"
+          }
+        },
+        "card-6": {
+          "type": "card",
+          "settings": {
+            "title": "Run events.",
+            "text": "Take registrations until the places run out, then keep a waiting list. Guests get a QR ticket.",
+            "art": "events",
+            "color_scheme": "scheme-2",
+            "width": "quarter",
+            "anchor": "events"
+          }
+        },
+        "card-7": {
+          "type": "card",
+          "settings": {
+            "title": "Analytics without cookies.",
+            "text": "See who visits and where they came from. No IP address is stored.",
+            "art": "analytics",
+            "color_scheme": "scheme-1",
+            "width": "third",
+            "anchor": "analytics"
+          }
+        },
+        "card-8": {
+          "type": "card",
+          "settings": {
+            "title": "The right keys for each person.",
+            "text": "On a paid plan, invite your team. Start with three roles or make your own, down to a single list or form.",
+            "art": "roles",
+            "color_scheme": "scheme-1",
+            "width": "third",
+            "anchor": "roles"
+          }
+        },
+        "card-9": {
+          "type": "card",
+          "settings": {
+            "title": "Eight languages, both directions.",
+            "text": "On a paid plan, every page can have its own words and its own address in each language.",
+            "art": "languages",
+            "color_scheme": "scheme-1",
+            "width": "third",
+            "anchor": "languages"
+          }
+        },
+        "card-10": {
+          "type": "card",
+          "settings": {
+            "title": "Forms that do the follow-up.",
+            "text": "Start from a ready-made form for quotes, surveys, applications or messages. Choose what happens after someone presses send.",
+            "art": "forms",
+            "color_scheme": "scheme-4",
+            "width": "two-thirds",
+            "anchor": "forms"
+          }
+        },
+        "card-11": {
+          "type": "card",
+          "settings": {
+            "title": "Readable by AI assistants.",
+            "text": "Pages get a plain-text copy, and an index that assistants can follow.",
+            "art": "agents",
+            "color_scheme": "scheme-2",
+            "width": "third",
+            "anchor": "ai-readable"
+          }
+        },
+        "card-12": {
+          "type": "card",
+          "settings": {
+            "title": "It checks itself every week.",
+            "text": "Broken links, missing search text, redirect loops: each one comes with the way to fix it.",
+            "art": "health",
+            "color_scheme": "scheme-2",
+            "width": "third",
+            "anchor": "site-check"
+          }
+        },
+        "card-13": {
+          "type": "card",
+          "settings": {
+            "title": "Marketing without add-ons.",
+            "text": "Popups, a chat button, newsletter sign-up and a cookie banner, with nothing extra to pay for.",
+            "art": "marketing",
+            "color_scheme": "scheme-4",
+            "width": "third",
+            "anchor": "marketing"
+          }
+        },
+        "card-14": {
+          "type": "card",
+          "settings": {
+            "title": "The code is yours to open.",
+            "text": "Edit the theme's code in your browser, with a history of every file. Free themes export as files.",
+            "art": "code",
+            "color_scheme": "scheme-3",
+            "width": "third",
+            "anchor": "code"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5",
+        "card-6",
+        "card-7",
+        "card-8",
+        "card-9",
+        "card-10",
+        "card-11",
+        "card-12",
+        "card-13",
+        "card-14"
+      ]
+    },
+    "index": {
+      "type": "feature-index",
+      "settings": {
+        "heading": "And the rest of the box.",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "title": "Design",
+            "items": "Live editor\nType on the page\nTheme styles\nLight and dark styles\nCustom fonts\nDrafts and preview links\nVersion history\nOpen-source themes"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "title": "Content",
+            "items": "Your own content types\nNested pages\nScheduled publishing\nFilters and sorting\nInstant site search\nFeeds\nComments\nCSV import and export"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "title": "Online store",
+            "items": "Product pages\nCollections\nCart drawer\nGuest checkout\nOrder statuses\nOrder emails\nOrder numbers"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "title": "Bookings and events",
+            "items": "Opening hours\nClosed dates\nPlaces left\nWaiting lists\nCalendar invites\nDoor check-in\nCancel by link"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "title": "Forms and automation",
+            "items": "Conditional fields\nCalculated totals\nFile uploads\nSaved progress\nPrivate notes\nSpam protection\nScheduled workflows\nWebhooks"
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "title": "Marketing",
+            "items": "Popup targeting and schedules\nChat hours\nDouble opt-in\nMailchimp and Brevo\nGoogle Analytics and Tag Manager\nMeta Pixel\nYour own scripts"
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "title": "Domains, email and media",
+            "items": "Custom domains on a paid plan\nAutomatic certificates\nEmail from your domain\nYour own mail server\nMedia library\nCrop and focal point\nVideo"
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "title": "Security and privacy",
+            "items": "Two-step verification\nNew-device alerts\nPassword-protected sites\nActivity log\nEdit locks\nVisitor data export and erase\nRetention periods"
+          }
+        },
+        "button-1": {
+          "type": "button",
+          "settings": {
+            "label": "Explore the docs",
+            "link": "https://docs.in1s.com",
+            "style": "primary"
+          }
+        },
+        "button-2": {
+          "type": "button",
+          "settings": {
+            "label": "Compare the plans",
+            "link": "/#pricing",
+            "style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7",
+        "row-8",
+        "button-1",
+        "button-2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "cards",
+    "index"
+  ]
+}

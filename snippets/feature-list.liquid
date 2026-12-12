@@ -1,0 +1,15 @@
+{%- comment -%}
+  A list written one item to a line in a textarea setting, set as running text with a star between the items. The star is
+  drawn by the stylesheet (assets/features.css), so a screen reader hears a plain list.
+  `setting_id` names the setting the list is written in, for the editor's click to edit.
+  Usage: render 'feature-list', items: section.settings.more, setting_id: 'more'
+{%- endcomment -%}
+{%- assign lines = items | newline_to_br | strip_newlines | split: '<br />' -%}
+{%- if lines.size > 0 -%}
+  <ul class="ft-list" data-setting-id="{{ setting_id }}" data-setting-type="textarea">
+    {%- for line in lines -%}
+      {%- assign item = line | strip -%}
+      {%- if item != blank %} <li>{{ item | escape }}</li>{%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

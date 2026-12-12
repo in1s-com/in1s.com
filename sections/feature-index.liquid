@@ -1,0 +1,99 @@
+{%- comment -%}
+  Everything else, in as little room as it takes: a headline over ruled rows, each an area's name beside a list of short
+  names (one to a line in its setting), then up to two buttons. Without a headline the rows' titles are second-level.
+{%- endcomment -%}
+{%- assign row_heading = 'h3' -%}
+{%- if section.settings.heading == blank and section.settings.heading_outline == blank -%}{%- assign row_heading = 'h2' -%}{%- endif -%}
+<section class="kx color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  {{ 'features.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in">
+    {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
+    {%- assign rows = section.blocks | where: 'type', 'row' -%}
+    {%- if rows.size > 0 -%}
+      <div class="ft-index">
+        {%- for block in rows -%}
+          <div class="ft-index__row" {{ block.in1s_attributes }}>
+            {%- if block.settings.title != blank -%}<{{ row_heading }} class="ft-index__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</{{ row_heading }}>{%- endif -%}
+            {%- render 'feature-list', items: block.settings.items, setting_id: 'items' -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- assign buttons = section.blocks | where: 'type', 'button' -%}
+    {%- if buttons.size > 0 -%}
+      <div class="kx-actions ft-index__actions">
+        {%- for block in buttons -%}
+          {%- if block.settings.label != blank and block.settings.link != blank -%}
+            <a href="{{ block.settings.link | escape }}" class="btn btn--{{ block.settings.style }} btn--large" {{ block.in1s_attributes }}>
+              <span data-setting-id="label" data-setting-type="text">{{ block.settings.label | escape }}</span>
+              {%- if block.settings.style == 'primary' -%}{%- render 'icon', icon: 'arrow-end' -%}{%- endif -%}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.feature-index.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "max_blocks": 16,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label" },
+    { "type": "text", "id": "heading_outline", "label": "t:sections.kx.heading_outline.label", "info": "t:sections.kx.heading_outline.info" },
+    { "type": "textarea", "id": "text", "label": "t:sections.all.subheading.label" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
+    { "type": "header", "content": "t:sections.all.text.spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96, "label": "t:sections.all.padding_top.label", "info": "t:sections.all.padding_top.info" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 96, "label": "t:sections.all.padding_bottom.label" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "t:sections.feature-index.blocks.row.name",
+      "settings": [
+        { "type": "text", "id": "title", "default": "An area", "label": "t:sections.feature-index.blocks.row.settings.title.label" },
+        { "type": "textarea", "id": "items", "label": "t:sections.feature-index.blocks.row.settings.items.label", "info": "t:sections.feature-index.blocks.row.settings.items.info" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.feature-index.blocks.button.name",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:sections.feature-index.blocks.button.settings.label.label" },
+        { "type": "url", "id": "link", "label": "t:sections.feature-index.blocks.button.settings.link.label" },
+        {
+          "type": "select",
+          "id": "style",
+          "default": "primary",
+          "label": "t:sections.feature-index.blocks.button.settings.style.label",
+          "options": [
+            { "value": "primary", "label": "t:sections.feature-index.blocks.button.settings.style.options__1.label" },
+            { "value": "accent", "label": "t:sections.feature-index.blocks.button.settings.style.options__2.label" },
+            { "value": "outline", "label": "t:sections.feature-index.blocks.button.settings.style.options__3.label" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.feature-index.presets.preset_1",
+      "blocks": [
+        { "type": "row" },
+        { "type": "row" },
+        { "type": "row" }
+      ]
+    }
+  ]
+}
+{% endschema %}

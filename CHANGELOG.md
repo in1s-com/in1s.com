@@ -3,6 +3,17 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.9.0 - 2026-12-12
+
+- Websites can take payments into their owner's own Stripe account: the home page and the plans say so, and the terms,
+  the privacy policy and the cookie policy say how.
+- New Features page at `/features`, linked from the main menu: fourteen cards, each with a small drawing of what it
+  describes, then everything else in an index of short names.
+- The home page's "What is in the box" band is now eight small cards that lead to it: online store, payments, bookings,
+  events, speed, SEO, analytics and languages.
+- Two new sections, `feature-cards` (small or large cards, fourteen drawings, no image files and no script) and
+  `feature-index`. `feature-rows` stays in the theme for any page.
+
 ## 1.8.1 - 2026-12-12
 
 - The icon in the agent band's button has the size every button's icon has.

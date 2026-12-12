@@ -1605,6 +1605,174 @@
       "presets": {
         "preset_1": "Closing band"
       }
+    },
+    "feature-cards": {
+      "name": "Feature cards",
+      "presets": {
+        "preset_1": "Feature cards"
+      },
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "size": {
+          "label": "Card size",
+          "info": "Small cards sit four in a row, two on a phone. Large cards use each card's own width.",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Large"
+          }
+        },
+        "more_label": {
+          "label": "Words before the closing list"
+        },
+        "more": {
+          "label": "Closing list",
+          "info": "One name to a line, shown under the cards. Leave empty to hide."
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "art": {
+              "label": "Drawing",
+              "options__1": {
+                "label": "None"
+              },
+              "options__2": {
+                "label": "Online store"
+              },
+              "options__3": {
+                "label": "Payment"
+              },
+              "options__4": {
+                "label": "Booking times"
+              },
+              "options__5": {
+                "label": "Event ticket"
+              },
+              "options__6": {
+                "label": "Speed"
+              },
+              "options__7": {
+                "label": "Search result"
+              },
+              "options__8": {
+                "label": "Analytics chart"
+              },
+              "options__9": {
+                "label": "Team roles"
+              },
+              "options__10": {
+                "label": "Languages"
+              },
+              "options__11": {
+                "label": "Form follow-up"
+              },
+              "options__12": {
+                "label": "Files for AI assistants"
+              },
+              "options__13": {
+                "label": "Site check"
+              },
+              "options__14": {
+                "label": "Marketing"
+              },
+              "options__15": {
+                "label": "Theme code"
+              }
+            },
+            "link": {
+              "label": "Link",
+              "info": "Optional. With a link, the whole card is the link."
+            },
+            "color_scheme": {
+              "label": "Colour scheme"
+            },
+            "header__1": {
+              "content": "Large cards"
+            },
+            "width": {
+              "label": "Width",
+              "info": "On a wide screen. Widths in a row should add up: a quarter is 3 of 12, a third 4, then 5, 7 and 8.",
+              "options__1": {
+                "label": "Quarter (3 of 12)"
+              },
+              "options__2": {
+                "label": "Third (4 of 12)"
+              },
+              "options__3": {
+                "label": "5 of 12"
+              },
+              "options__4": {
+                "label": "7 of 12"
+              },
+              "options__5": {
+                "label": "Two thirds (8 of 12)"
+              }
+            },
+            "tags": {
+              "label": "Tags",
+              "info": "One to a line, shown under the drawing."
+            }
+          }
+        }
+      }
+    },
+    "feature-index": {
+      "name": "Feature index",
+      "presets": {
+        "preset_1": "Feature index"
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "items": {
+              "label": "Names",
+              "info": "One to a line."
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Style",
+              "options__1": {
+                "label": "Primary"
+              },
+              "options__2": {
+                "label": "Accent"
+              },
+              "options__3": {
+                "label": "Outline"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

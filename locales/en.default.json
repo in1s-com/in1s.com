@@ -86,6 +86,81 @@
         "keep": "Keep and edit",
         "timer": "24 h"
       }
+    },
+    "feature_art": {
+      "store": {
+        "item_1": "Sourdough",
+        "price_1": "$7.00",
+        "item_2": "Birthday cake",
+        "price_2": "$38.00",
+        "button": "Add to cart"
+      },
+      "payments": {
+        "item_1": "Sourdough × 2",
+        "price_1": "$14.00",
+        "item_2": "Birthday cake",
+        "price_2": "$38.00",
+        "total": "Total",
+        "price_total": "$52.00",
+        "button": "Pay",
+        "button_more": "by card with Stripe"
+      },
+      "bookings": {
+        "day": "Friday",
+        "left": "4 times left"
+      },
+      "events": {
+        "name": "Bread workshop",
+        "when": "Saturday, 10:00",
+        "left": "3 of 24 places left"
+      },
+      "speed": {
+        "value": "9",
+        "unit": "ms",
+        "cached": "Page from the cache",
+        "cached_time": "about 9 ms",
+        "fresh": "Same page built fresh",
+        "fresh_time": "about 170 ms",
+        "note": "Time on our server, before the network.",
+        "note_short": "from our server's cache"
+      },
+      "seo": {
+        "address": "yourbakery.com",
+        "title": "Fresh bread, baked daily",
+        "text": "Sourdough, pastries and birthday cakes. See today's menu and order for pickup."
+      },
+      "analytics": {
+        "measures": "Pages|Sources|Countries|Devices"
+      },
+      "roles": {
+        "names": "Admin|Editor|Viewer",
+        "rows": "See analytics|Edit content|Edit theme code"
+      },
+      "forms": {
+        "step_1": "Quote requested",
+        "step_1_text": "A cake for 40 people",
+        "step_2": "Email the customer",
+        "step_2_text": "With their answers",
+        "step_3": "Tell your system",
+        "step_3_text": "A signed webhook",
+        "step_4": "Move it along",
+        "step_4_text": "From new to confirmed"
+      },
+      "agents": {
+        "files": "yourbakery.com/llms.txt|/index.md|/menu.md"
+      },
+      "health": {
+        "issues": "Broken link|Image without a description|Missing translation",
+        "places": "On the menu page|On the home page|Contact, in Arabic",
+        "button": "Fix it"
+      },
+      "marketing": {
+        "title": "New bread every Friday",
+        "field": "Your email",
+        "button": "Join",
+        "chat": "Chat on WhatsApp",
+        "cookies": "Cookie choices"
+      }
     }
   }
 }

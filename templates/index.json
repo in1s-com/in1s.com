@@ -363,72 +363,112 @@
       ]
     },
     "features": {
-      "type": "feature-rows",
+      "type": "feature-cards",
       "settings": {
         "eyebrow": "What is in the box",
-        "heading": "Everything a site needs. All of it open to your agent.",
+        "heading": "Everything built in.",
+        "heading_outline": "Nothing to install.",
+        "button_label": "See all features",
+        "button_link": "/features",
+        "size": "compact",
+        "more_label": "Also inside:",
+        "more": "Team roles\nForms\nAI-readable pages\nWeekly site check\nMarketing tools\nOpen theme code",
         "anchor": "features",
         "color_scheme": "scheme-1",
         "padding_top": 96,
         "padding_bottom": 96
       },
       "blocks": {
-        "row-1": {
-          "type": "row",
+        "card-1": {
+          "type": "card",
           "settings": {
-            "title": "Live theme editor",
-            "text": "Click any text, drag sections, and watch the real page change. Undo anything. Your agent edits the same sections and settings.",
-            "link": "https://docs.in1s.com/docs/theme-editor"
+            "title": "Online store",
+            "text": "Products, cart and checkout",
+            "art": "store",
+            "color_scheme": "scheme-4",
+            "link": "/features#store"
           }
         },
-        "row-2": {
-          "type": "row",
+        "card-2": {
+          "type": "card",
           "settings": {
-            "title": "Content lists",
-            "text": "Services, posts, team, products. Typed fields, filters and their own pages. Your agent can define a list and fill it.",
-            "link": "https://docs.in1s.com/docs/data-lists"
+            "title": "Payments",
+            "text": "Straight to your own Stripe",
+            "art": "payments",
+            "color_scheme": "scheme-3",
+            "link": "/features#payments"
           }
         },
-        "row-3": {
-          "type": "row",
+        "card-3": {
+          "type": "card",
           "settings": {
-            "title": "Forms",
-            "text": "Conditional fields, uploads, CAPTCHA, multi-step. Every answer lands in your inbox. Your agent can build the form and read the answers you allow.",
-            "link": "https://docs.in1s.com/docs/forms"
+            "title": "Bookings",
+            "text": "Visitors choose a free time",
+            "art": "bookings",
+            "color_scheme": "scheme-1",
+            "link": "/features#bookings"
           }
         },
-        "row-4": {
-          "type": "row",
+        "card-4": {
+          "type": "card",
           "settings": {
-            "title": "Automation",
-            "text": "When someone submits, in1s emails you, updates content, sets a status or calls another service: nine actions your agent can wire together.",
-            "link": "https://docs.in1s.com/docs/workflows"
+            "title": "Events",
+            "text": "Sign-ups and QR tickets",
+            "art": "events",
+            "color_scheme": "scheme-2",
+            "link": "/features#events"
           }
         },
-        "row-5": {
-          "type": "row",
+        "card-5": {
+          "type": "card",
           "settings": {
-            "title": "Media and search",
-            "text": "Images and video served fast, and a search box that finds anything on your site. Your agent can upload and place media.",
-            "link": "https://docs.in1s.com/docs/media"
+            "title": "Speed",
+            "text": "Pages wait ready to send",
+            "art": "speed",
+            "color_scheme": "scheme-3",
+            "link": "/features#speed"
           }
         },
-        "row-6": {
-          "type": "row",
+        "card-6": {
+          "type": "card",
           "settings": {
-            "title": "Your domain, your team",
-            "text": "On a paid plan, connect a domain with its certificate and invite people with the right role.",
-            "link": "https://docs.in1s.com/docs/custom-domains"
+            "title": "SEO",
+            "text": "Sitemaps, share images, redirects",
+            "art": "seo",
+            "color_scheme": "scheme-2",
+            "link": "/features#seo"
+          }
+        },
+        "card-7": {
+          "type": "card",
+          "settings": {
+            "title": "Analytics",
+            "text": "Visits and sources, no cookies",
+            "art": "analytics",
+            "color_scheme": "scheme-4",
+            "link": "/features#analytics"
+          }
+        },
+        "card-8": {
+          "type": "card",
+          "settings": {
+            "title": "Languages",
+            "text": "Eight, right to left included",
+            "art": "languages",
+            "color_scheme": "scheme-1",
+            "link": "/features#languages"
           }
         }
       },
       "block_order": [
-        "row-1",
-        "row-2",
-        "row-3",
-        "row-4",
-        "row-5",
-        "row-6"
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5",
+        "card-6",
+        "card-7",
+        "card-8"
       ]
     },
     "themes": {
