@@ -119,7 +119,7 @@
           "type": "card",
           "settings": {
             "title": "Run events.",
-            "text": "Take registrations until the places run out, then keep a waiting list. Guests get a QR ticket.",
+            "text": "Take registrations until the places run out, then offer each freed place to the next person waiting. Guests get a QR ticket.",
             "art": "events",
             "color_scheme": "scheme-2",
             "width": "quarter",

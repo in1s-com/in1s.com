@@ -3,6 +3,10 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.11.2 - 2026-12-12
+
+- The Features page: a freed place is offered to the next person waiting.
+
 ## 1.11.1 - 2026-12-12
 
 - The app tool takes a website address of any number of words, up to 30 characters. One or two words is now only the
