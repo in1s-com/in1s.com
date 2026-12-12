@@ -168,11 +168,19 @@
             "title": "Two quick confirmations",
             "text": "<p>You confirm that the app is yours, or that you may use its listing, and you pass a short security check. Your input is checked before the security check, so a mistyped link does not use up a try. You can build up to three websites a day from one internet connection, on each of the two tabs.</p>"
           }
+        },
+        "address": {
+          "type": "mechanism",
+          "settings": {
+            "title": "Its address",
+            "text": "<p>Choose the website's in1s address, in one or two words, and the form tells you at once whether it is free. Leave it empty and we make a short one from your app's name. If a name is taken by the time your website is built, it gets the closest free one.</p>"
+          }
         }
       },
       "block_order": [
         "mechanism-1",
         "mechanism-2",
+        "address",
         "mechanism-3",
         "mechanism-4"
       ]

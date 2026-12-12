@@ -31,7 +31,14 @@
   /** The orb shape (thinking-orbs.js) on each running step; a step not listed here gets `working`. */
   var STEP_ORBS = { find_app: 'searching', gather: 'connecting', check_files: 'solving', read: 'listening', design: 'shaping', writing: 'composing', building: 'weaving', checking: 'working' };
   /** How long the result's frame glows when a website is ready. */
-  var RESULT_BEAM_MS = 4000;
+  var RESULT_LIGHT_MS = 4000;
+  /** The build's notices that it had no review to quote: no section, stand-in reviews marked as samples, or an empty section. */
+  var NO_REVIEWS = ['reviews_section_removed', 'sample_reviews', 'reviews_section_kept'];
+  /** The website's address: how long typing pauses before it is checked, and the shortest name. */
+  var ADDRESS_PAUSE_MS = 400;
+  var ADDRESS_MIN = 3;
+  /** Answers that stop a build until the address is changed or emptied; with any other the closest free name is used. */
+  var ADDRESS_REFUSED = ['taken', 'reserved', 'long', 'short', 'letters'];
   /** The failed-job codes whose words the request errors already own (the same meaning in both tables). */
   var SHARED_FAILURES = { busy_today: 'error_busy_today', unavailable: 'error_unavailable', internal: 'error_internal' };
 
@@ -248,6 +255,9 @@
     var uploadText = root.querySelector('[data-tool-upload-text]');
     var live = root.querySelector('[data-tool-live]');
     var platforms = root.querySelector('[data-tool-platforms]');
+    var address = root.querySelector('[data-tool-address]');
+    var addressInput = root.querySelector('[data-tool-address-input]');
+    var addressMessage = root.querySelector('[data-tool-address-message]');
     var ownership = form.querySelector('input[name="ownership"]');
     var build = root.querySelector('[data-tool-build]');
     var buildText = root.querySelector('[data-tool-build-text]');
@@ -261,7 +271,9 @@
     var reconnecting = root.querySelector('[data-tool-reconnecting]');
     var frameWrap = root.querySelector('[data-tool-frame-wrap]');
     var frame = root.querySelector('[data-tool-frame]');
-    var keep = root.querySelector('[data-tool-keep]');
+    var keeps = Array.prototype.slice.call(root.querySelectorAll('[data-tool-keep]'));
+    var resultAddress = root.querySelector('[data-tool-result-address]');
+    var readyItems = Array.prototype.slice.call(root.querySelectorAll('[data-tool-ready]'));
     var open = root.querySelector('[data-tool-open]');
     var expires = root.querySelector('[data-tool-expires]');
     var stopHeading = root.querySelector('[data-tool-stop-heading]');
@@ -304,6 +316,13 @@
       waitingForBot: false,
       clientKey: null,
       clientKeyFor: null,
+      /** The address box: where its check stands (`data-state`), the check's timer and request, and the answers so far. */
+      address: 'empty',
+      /** The name judged last; null when the box must be judged again. */
+      addressName: null,
+      addressTimer: null,
+      addressCheck: null,
+      addressAnswers: {},
       view: 'desktop',
     };
 
@@ -317,11 +336,11 @@
       return text;
     }
 
-    /* ── Effects: a beam round the start screen and the ready website, an orb on the busy button and the running step ── */
+    /* ── Effects: a light round the start screen and the ready website, an orb on the busy button and the running step ── */
 
-    /** Each is optional: without its script, or without a canvas, the tool keeps its plain spinner and shows no beam. */
-    var startBeam = window.in1sBorderBeam ? window.in1sBorderBeam.attach(root, 'tool-start') : null;
-    var resultBeam = window.in1sBorderBeam ? window.in1sBorderBeam.attach(frameWrap, 'tool-result') : null;
+    /** Each is optional: without its script, or without a canvas, the tool keeps its plain spinner and shows no light. */
+    var startLight = window.in1sBorderLight ? window.in1sBorderLight.attach(root) : null;
+    var resultLight = window.in1sBorderLight ? window.in1sBorderLight.attach(frameWrap) : null;
     var buildOrb = createOrb();
     var stepOrb = createOrb();
     placeOrb(buildOrb, build.querySelector('.tool__spinner'), 'working');
@@ -366,10 +385,10 @@
       placeOrb(stepOrb, row ? row.querySelector('.tool-step__mark') : null, row ? (STEP_ORBS[row.dataset.step] || 'working') : 'working');
     }
 
-    function syncStartBeam() {
-      if (!startBeam) return;
-      if (state.screen === 'start') startBeam.on();
-      else startBeam.off();
+    function syncStartLight() {
+      if (!startLight) return;
+      if (state.screen === 'start') startLight.on();
+      else startLight.off();
     }
 
     /* ── Screens ── */
@@ -381,7 +400,7 @@
         element.hidden = !active;
         element.classList.toggle('is-entering', active);
       });
-      syncStartBeam();
+      syncStartLight();
       if (screen === 'start') ensureBot();
       var current = root.querySelector('[data-tool-screen="' + screen + '"]');
       if (focus === false) return;
@@ -597,7 +616,7 @@
 
     /** The ticked features of the shown tab; null when the tab offers none, so the service keeps every feature. */
     function wanted() {
-      var inputs = activePanel().querySelectorAll('input[name="wanted"]');
+      var inputs = root.querySelectorAll('[data-tool-features="' + state.mode + '"] input[name="wanted"]');
       if (inputs.length === 0) return null;
       return Array.prototype.filter.call(inputs, function (input) { return input.checked; }).map(function (input) { return input.value; });
     }
@@ -615,6 +634,11 @@
       if (state.busy || Date.now() < state.blockedUntil) return;
       clearFormError();
       var read = state.mode === 'new' ? readDetailsRequest() : readLinkRequest();
+      if (read.request) {
+        var name = settleAddress();
+        if (name !== '' && ADDRESS_REFUSED.indexOf(state.address) !== -1) read = { error: addressMessage.textContent, field: addressInput };
+        else if (name !== '') read.request.subdomain = name;
+      }
       if (read.waitForChecks) {
         state.submitAfterChecks = true;
         wait.textContent = t('checking_images');
@@ -646,7 +670,7 @@
       var files = request.files ? [request.files.logo].concat(request.files.screenshots).map(function (file) {
         return [file.name, file.size, file.lastModified].join(':');
       }) : null;
-      return JSON.stringify({ tool: request.tool, inputs: request.inputs, wanted: request.wanted, files: files });
+      return JSON.stringify({ tool: request.tool, inputs: request.inputs, wanted: request.wanted, subdomain: request.subdomain, files: files });
     }
 
     /** The same request after a lost answer keeps its `client_key`, so the service gives back the job it may have made. */
@@ -659,11 +683,20 @@
       return state.clientKey;
     }
 
+    /** What the service may not know yet: sent when there is something to send, and left out of a second try. */
+    function extras(request) {
+      var fields = {};
+      var zone = timeZone();
+      if (zone !== null) fields.timezone = zone;
+      if (request.subdomain) fields.subdomain = request.subdomain;
+      return fields;
+    }
+
     /** `store-link`: the JSON body. */
-    function postJson(request, token, key, zone) {
+    function postJson(request, token, key, extra) {
       var body = { tool: request.tool, inputs: request.inputs, ownership: true, bot_token: token, client_key: key };
       if (request.wanted !== null) body.wanted = request.wanted;
-      if (zone !== null) body.timezone = zone;
+      Object.keys(extra).forEach(function (name) { body[name] = extra[name]; });
       return fetch(apiBase + '/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -678,7 +711,7 @@
      * `app-details`: the multipart form, the fields first and the files after them, as the service requires. Sent with
      * XMLHttpRequest, the one browser API that reports an upload's progress; the browser writes the boundary.
      */
-    function postForm(request, token, key, zone) {
+    function postForm(request, token, key, extra) {
       return new Promise(function (resolve, reject) {
         var body = new FormData();
         body.append('tool', request.tool);
@@ -690,7 +723,7 @@
           if (request.wanted.length === 0) body.append('wanted[]', '');
           request.wanted.forEach(function (name) { body.append('wanted[]', name); });
         }
-        if (zone !== null) body.append('timezone', zone);
+        Object.keys(extra).forEach(function (name) { body.append(name, extra[name]); });
         body.append('logo', request.files.logo, request.files.logo.name);
         request.files.screenshots.forEach(function (file) { body.append('screenshots', file, file.name); });
 
@@ -745,14 +778,14 @@
       var key = clientKeyFor(request);
       state.localIcon = request.files && state.files.logo.length ? state.files.logo[0].url : null;
       var post = request.files ? postForm : postJson;
-      var zone = timeZone();
+      var extra = extras(request);
 
-      post(request, token, key, zone)
+      post(request, token, key, extra)
         .then(function (answer) {
-          // A service that does not know the time zone yet refuses the whole request, before it spends the bot token:
-          // sent again without it.
-          var refused = zone !== null && answer.status === 400 && answer.body && answer.body.error === 'bad_request';
-          return refused && generation === state.generation ? post(request, token, key, null) : answer;
+          // A service that does not know one of the extra fields yet refuses the whole request, before it spends the bot
+          // token: sent again without them.
+          var refused = Object.keys(extra).length > 0 && answer.status === 400 && answer.body && answer.body.error === 'bad_request';
+          return refused && generation === state.generation ? post(request, token, key, {}) : answer;
         })
         .then(function (answer) {
           if (generation !== state.generation) return;
@@ -760,8 +793,9 @@
           var id = answer.body && answer.body.id;
           if ((answer.status === 200 || answer.status === 202) && typeof id === 'string' && JOB_ID.test(id)) {
             state.clientKey = null;
+            forgetAddresses();
             setBusy(false);
-            window.history.replaceState(window.history.state, '', addressWithoutHash() + '#job=' + id);
+            window.history.replaceState(historyState(request.wanted), '', addressWithoutHash() + '#job=' + id);
             follow(id, answer.body.poll_after_ms);
             return;
           }
@@ -777,6 +811,116 @@
           setBusy(false);
           showFormError(t('error_network'), '', null);
         });
+    }
+
+    /* ── Start: the website's address, checked as it is typed ── */
+
+    /** The name as an address holds it: small letters, digits and single hyphens, accents folded away. */
+    function cleanAddress(value) {
+      return String(value || '')
+        .normalize('NFKD')
+        .toLowerCase()
+        .replace(/[\s_.]+/g, '-')
+        .replace(/[^a-z0-9-]/g, '')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-/, '');
+    }
+
+    /** The name as it is judged, checked and sent: without the hyphen a second word may still follow. */
+    function addressName() {
+      return cleanAddress(addressInput.value).replace(/-$/, '');
+    }
+
+    /** The domain every address ends in, or '' when the section names none. */
+    function addressDomain() {
+      return (address.getAttribute('data-domain') || '').trim().replace(/^\.+/, '');
+    }
+
+    function fullAddress(name) {
+      return name + '.' + addressDomain();
+    }
+
+    /** Shows where the name judged last stands: the mark and the line's colour follow `data-state`, the words are said politely. */
+    function setAddress(next) {
+      state.address = next;
+      address.setAttribute('data-state', next);
+      addressInput.setAttribute('aria-invalid', ADDRESS_REFUSED.indexOf(next) !== -1 && next !== 'short' ? 'true' : 'false');
+      addressMessage.textContent = next === 'empty' ? '' : t('address_' + next, { address: fullAddress(state.addressName) });
+    }
+
+    function stopAddressCheck() {
+      window.clearTimeout(state.addressTimer);
+      if (state.addressCheck) state.addressCheck.abort();
+      state.addressCheck = null;
+    }
+
+    /** Typing: the box keeps only what an address can hold (the caret stays where it was), then the name is judged. */
+    function onAddressInput() {
+      var typed = addressInput.value;
+      var text = cleanAddress(typed);
+      if (text !== typed) {
+        var caret = cleanAddress(typed.slice(0, addressInput.selectionStart || 0)).length;
+        addressInput.value = text;
+        if (document.activeElement === addressInput) addressInput.setSelectionRange(caret, caret);
+      }
+      judgeAddress(addressName(), typed);
+    }
+
+    /** Text an input method is still composing is left alone, and nothing is said about it until it is done. */
+    function onAddressComposing() {
+      stopAddressCheck();
+      state.addressName = null;
+      setAddress('empty');
+    }
+
+    /** The box as it is sent: cleaned, without a last hyphen, and judged when that changed it. */
+    function settleAddress() {
+      var typed = addressInput.value;
+      var name = addressName();
+      if (name !== typed) addressInput.value = name;
+      if (name !== state.addressName) judgeAddress(name, typed);
+      return name;
+    }
+
+    function judgeAddress(name, typed) {
+      stopAddressCheck();
+      state.addressName = name;
+      if (name === '') return setAddress(typed.trim() === '' ? 'empty' : 'letters');
+      if (name.split('-').length > 2) return setAddress('long');
+      if (name.length < ADDRESS_MIN) return setAddress('short');
+      if (state.addressAnswers[name]) return setAddress(state.addressAnswers[name]);
+      setAddress('checking');
+      state.addressTimer = window.setTimeout(function () { checkAddress(name); }, ADDRESS_PAUSE_MS);
+    }
+
+    /** Asks whether the name is free. No clear answer is no refusal: the build goes on, and a taken name becomes the closest free one. */
+    function checkAddress(name) {
+      var url = (address.getAttribute('data-check-url') || '').trim().replace('{address}', encodeURIComponent(fullAddress(name)));
+      if (url === '' || addressDomain() === '') return setAddress('unchecked');
+      var check = new AbortController();
+      state.addressCheck = check;
+      fetch(url, { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: check.signal })
+        .then(readJson)
+        .then(function (answer) {
+          if (state.addressCheck !== check) return;
+          state.addressCheck = null;
+          var body = answer.status === 200 && answer.body ? answer.body : {};
+          var said = body.isAvailable === true ? 'free' : body.reason === 'taken' || body.reason === 'reserved' ? body.reason : null;
+          if (said !== null) state.addressAnswers[name] = said;
+          setAddress(said || 'unchecked');
+        })
+        .catch(function () {
+          if (state.addressCheck !== check) return;
+          state.addressCheck = null;
+          setAddress('unchecked');
+        });
+    }
+
+    /** After a build the answers so far are old: this visitor's own website may hold the name now. */
+    function forgetAddresses() {
+      stopAddressCheck();
+      state.addressAnswers = {};
+      state.addressName = null;
     }
 
     /* ── Start: the images of the "not published yet" tab ── */
@@ -1323,13 +1467,44 @@
       }
       frame.src = preview;
       open.href = preview;
-      keep.href = claim;
+      keeps.forEach(function (link) { link.href = claim; });
+      showAddress(preview);
+      showReady(result.notices);
       var left = timeLeft(result.expires_at);
       expires.textContent = left;
       expires.hidden = left === '';
       setView(state.view);
       show('result');
-      if (resultBeam) resultBeam.flash(RESULT_BEAM_MS);
+      if (resultLight) resultLight.flash(RESULT_LIGHT_MS);
+    }
+
+    /** The address the website really got, read from its preview: a chosen name that was taken by then became another. */
+    function showAddress(preview) {
+      var host = new URL(preview).hostname;
+      var text = t('address_result', { address: host });
+      var ours = host.slice(-(fullAddress('').length)) === fullAddress('');
+      resultAddress.textContent = ours ? text : '';
+      resultAddress.hidden = !ours || text === '';
+    }
+
+    /**
+     * The "Already on your website" items that name a feature: shown for the features asked for with this build. The
+     * choice is kept with the address in the browser's history, so a reload knows it; a link opened elsewhere does not,
+     * and shows the items every website has. Reviews are listed only when the website quotes real ones.
+     */
+    function showReady(notices) {
+      var saved = window.history.state && window.history.state.toolWanted;
+      var asked = Array.isArray(saved) ? saved : [];
+      var noReviews = Array.isArray(notices) && notices.some(function (notice) { return notice && NO_REVIEWS.indexOf(notice.code) !== -1; });
+      readyItems.forEach(function (item) {
+        var feature = item.getAttribute('data-tool-ready');
+        item.hidden = asked.indexOf(feature) === -1 || (feature === 'testimonials' && noReviews);
+      });
+    }
+
+    /** The history entry of a build: what was asked for beside what the entry already held. */
+    function historyState(asked) {
+      return Object.assign({}, window.history.state, { toolWanted: asked || [] });
     }
 
     /**
@@ -1450,7 +1625,7 @@
     function leaveResult() {
       stopFollowing();
       frame.removeAttribute('src');
-      keep.removeAttribute('href');
+      keeps.forEach(function (link) { link.removeAttribute('href'); });
       open.removeAttribute('href');
       window.history.replaceState(window.history.state, '', addressWithoutHash());
     }
@@ -1461,12 +1636,15 @@
       clearFormError();
       setBusy(false);
       state.clientKey = null;
+      forgetAddresses();
+      settleAddress();
       show('start', build);
     }
 
     function startOver() {
       leaveResult();
       form.reset();
+      onAddressInput();
       clearFiles();
       updateCount();
       clearFormError();
@@ -1499,6 +1677,10 @@
     /** Editing the form clears a message about it; a countdown stays until it has run out. */
     function onInput(event) {
       if (event.target === description) updateCount();
+      if (event.target === addressInput) {
+        if (event.isComposing) onAddressComposing();
+        else onAddressInput();
+      }
       if (event.target.hasAttribute('data-tool-file')) return;
       if (formError.textContent !== '' && Date.now() >= state.blockedUntil) showFormError('', '', null);
     }
@@ -1507,6 +1689,8 @@
     form.addEventListener('submit', onSubmit);
     form.addEventListener('input', onInput);
     form.addEventListener('change', onFileChangeIfFile);
+    addressInput.addEventListener('compositionend', onAddressInput);
+    addressInput.addEventListener('change', settleAddress);
     tabList.addEventListener('keydown', onTabKey);
     root.addEventListener('click', onClick);
     dragEvents.forEach(function (name) { document.addEventListener(name, onDrag); });
@@ -1523,6 +1707,8 @@
     if (window.matchMedia && window.matchMedia('(max-width: 599px)').matches) state.view = 'phone';
     setMode(modeFromAddress(), false);
     updateCount();
+    // The browser may put back what was typed before a reload.
+    if (addressInput.value !== '') onAddressInput();
     var initial = jobIdFromHash();
     if (initial !== null && JOB_ID.test(initial)) {
       follow(initial);
@@ -1530,10 +1716,10 @@
       if (initial !== null) window.history.replaceState(window.history.state, '', addressWithoutHash());
       ensureBot();
     }
-    syncStartBeam();
+    syncStartLight();
 
     return function cleanup() {
-      [startBeam, resultBeam].forEach(function (beam) { if (beam) beam.destroy(); });
+      [startLight, resultLight].forEach(function (light) { if (light) light.destroy(); });
       [buildOrb, stepOrb].forEach(function (effect) { if (effect) effect.orb.destroy(); });
       stopFollowing();
       stopCountdown();
@@ -1542,6 +1728,9 @@
       form.removeEventListener('submit', onSubmit);
       form.removeEventListener('input', onInput);
       form.removeEventListener('change', onFileChangeIfFile);
+      addressInput.removeEventListener('compositionend', onAddressInput);
+      addressInput.removeEventListener('change', settleAddress);
+      stopAddressCheck();
       tabList.removeEventListener('keydown', onTabKey);
       dragEvents.forEach(function (name) { document.removeEventListener(name, onDrag); });
       document.removeEventListener('dragend', onDragEnd);

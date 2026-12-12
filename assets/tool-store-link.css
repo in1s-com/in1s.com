@@ -58,6 +58,58 @@
 .tool__meta[hidden],
 .tool__reconnecting[hidden] { display: none; }
 
+/* ── Start: the form, and beside it what the website comes with ── */
+
+.tool-start__main { max-width: 640px; margin-inline: auto; }
+
+.tool-start__aside {
+  max-width: 640px;
+  margin: 48px auto 0;
+  padding: 28px 24px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-card, 20px);
+  background: #ffe3f8;
+}
+
+.tool-start__aside .btn { margin-block-start: 26px; }
+[dir="rtl"] .tool-start__aside .btn svg { transform: scaleX(-1); }
+
+@media (min-width: 1080px) {
+  .tool-start--aside {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .tool-start--aside .tool-start__main { margin: 0; }
+  .tool-start--aside .tool__head { align-items: flex-start; text-align: start; }
+  .tool-start__aside { position: sticky; inset-block-start: 96px; margin: 0; padding: 32px; }
+}
+
+/* ── A list of what the website has or can have: beside the form, and under the result ── */
+
+.tool-list__title { margin-block-end: 22px; font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.tool-list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.tool-list__item { display: flex; gap: 14px; align-items: flex-start; }
+.tool-list__item[hidden] { display: none; }
+
+.tool-list__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.tool-list__mark svg { width: 16px; height: 16px; }
+.tool-list__mark--more { border: 1.5px solid #000; background: #fff; color: #000; }
+.tool-list__name { font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+.tool-list__text { font-size: 0.9375rem; line-height: 1.45; color: #4a4a4f; }
+
 /* ── Start: the two tabs, a segmented switch like the result's Phone / Desktop ── */
 
 .tool-tabs {
@@ -160,6 +212,82 @@
 }
 
 .tool__count.is-over { color: var(--tool-danger); font-weight: 600; }
+
+/* ── Start: the website's address, one line that ends in the domain and the mark of its check ── */
+
+.tool__optional { font-weight: 400; color: var(--color-text-secondary); }
+
+.tool-address {
+  display: flex;
+  align-items: center;
+  margin-block-start: 4px;
+  border: 1px solid var(--tool-line-strong);
+  border-radius: var(--radius-field, 14px);
+  background: var(--color-background);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-address:hover { border-color: var(--color-text-secondary); }
+.tool-address:focus-within { border-color: var(--color-text); box-shadow: 0 0 0 1px var(--color-text); }
+
+.tool-address__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 0 12px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* The box around it shows the focus. */
+.tool-address__input:focus,
+.tool-address__input:focus-visible { outline: none; box-shadow: none; }
+.tool-address__input::placeholder { color: var(--color-text-secondary); opacity: 0.8; font-weight: 400; }
+
+.tool-address__domain { flex: none; padding-inline: 2px 14px; color: var(--color-text-secondary); cursor: text; }
+
+.tool-address__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 14px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.tool-address__mark svg { display: none; width: 15px; height: 15px; }
+
+[data-state="empty"] .tool-address__mark,
+[data-state="short"] .tool-address__mark { display: none; }
+
+[data-state="free"] .tool-address__mark { background: #0f7a3d; }
+[data-state="free"] .tool-address__mark svg:first-child { display: block; }
+
+[data-state="checking"] .tool-address__mark {
+  border: 3px solid var(--tool-line-strong);
+  border-block-start-color: var(--color-text);
+  animation: tool-spin 0.8s linear infinite;
+}
+
+[data-state="unchecked"] .tool-address__mark { border: 2px solid currentColor; color: var(--color-text-secondary); }
+[data-state="unchecked"] .tool-address__mark::before { content: "!"; font-weight: 700; line-height: 1; }
+
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address { border-color: var(--tool-danger); box-shadow: 0 0 0 1px var(--tool-danger); }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__mark { background: var(--tool-danger); }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__mark svg:last-child { display: block; }
+.tool__field:is([data-state="taken"], [data-state="reserved"], [data-state="long"], [data-state="letters"]) .tool-address__message { color: var(--tool-danger); }
+
+/* Room for one line is kept, so the form does not move while a name is typed. */
+.tool-address__message { min-height: 1.5em; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+[data-state="empty"] .tool-address__message { min-height: 0; }
+[data-state="free"] .tool-address__message { color: #0f6a35; font-weight: 500; }
 
 /* ── Start: an image field, a drop zone that is the file input's label, and the images added ── */
 
@@ -863,6 +991,32 @@
 
 [dir="rtl"] .tool-frame[data-view="phone"] .tool-frame__iframe { transform: translateX(50%); }
 
+/* ── Result: what the website has, and what it can have ── */
+
+.tool__address { font-weight: 600; overflow-wrap: anywhere; }
+.tool__address[hidden] { display: none; }
+
+.tool-after { margin-block-start: 40px; }
+.tool-after__lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+
+.tool-after__list {
+  padding: 28px 24px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-card, 20px);
+}
+
+.tool-after__list--more { background: #ffe3f8; }
+.tool-after__list .tool-list__title { margin-block-end: 0; }
+.tool-after__text { margin-block: 8px 22px; color: #4a4a4f; }
+.tool-after__list .tool-list__title + .tool-list { margin-block-start: 22px; }
+
+.tool-after__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-block-start: 26px; }
+[dir="rtl"] .tool-after__actions .btn svg { transform: scaleX(-1); }
+
+@media (min-width: 900px) {
+  .tool-after__list { padding: 32px; }
+}
+
 /* ── Stop: the message, the two apps to choose from, and the way on ── */
 
 .tool-picks {
@@ -925,6 +1079,8 @@
   .tool-bar__keep .btn { width: 100%; }
   .tool-frame { height: 70vh; min-height: 440px; }
   .tool__actions .btn { width: 100%; }
+  .tool-after__actions { flex-direction: column; text-align: center; }
+  .tool-after__actions .btn { width: 100%; }
   .tool-pick .btn { width: 100%; }
 }
 
@@ -932,6 +1088,8 @@
   .tool__screen.is-entering,
   .tool-app,
   .tool-step.is-done .tool-step__mark { animation: none; }
+
+  [data-state="checking"] .tool-address__mark { animation: none; }
 
   .tool__build.is-busy .tool__spinner,
   .tool-step.is-running .tool-step__mark::before { animation: none; border-inline-end-color: currentColor; border-block-start-color: transparent; }

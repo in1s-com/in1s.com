@@ -2,13 +2,13 @@
   A tool, shown working. On the start side: a large head, a sentence, the button that opens the tool, a second link and
   short points (one per line). On the end side: a played demo of a store-link tool (assets/kinetic.js): a pointer pastes
   a link and presses Build, the steps run with the orb of each step (assets/thinking-orbs.js) while a website for the app
-  assembles in a laptop and a phone, and the result glows (assets/border-beam.js). Each sample app is a block.
+  assembles in a laptop and a phone, and the result glows (assets/border-light.js). Each sample app is a block.
   The demo is decoration (`inert`, `aria-hidden`), described in one visually hidden sentence; the button is the action.
   Without the scripts, or under reduced motion, the demo shows its finished state, still.
 {%- endcomment -%}
 {%- assign kx_first = section.blocks | where: 'type', 'sample' | first -%}
 <section class="kx kx-tool color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-kx>
-  {{ 'border-beam.css' | asset_url | stylesheet_tag }}
+  {{ 'border-light.css' | asset_url | stylesheet_tag }}
   <div class="kx__in kx-tool__grid">
     <div class="kx-tool__copy">
       {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text -%}
@@ -104,7 +104,7 @@
     {%- endif -%}
   </div>
   <script src="{{ 'thinking-orbs.js' | asset_url }}" defer></script>
-  <script src="{{ 'border-beam.js' | asset_url }}" defer></script>
+  <script src="{{ 'border-light.js' | asset_url }}" defer></script>
   <script src="{{ 'kinetic.js' | asset_url }}" defer></script>
 </section>
 

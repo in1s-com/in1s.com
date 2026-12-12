@@ -1,6 +1,6 @@
 <section class="section tool color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }} data-tool-store-link data-api-base="{{ section.settings.api_base | escape }}" data-site-key="{{ section.settings.turnstile_site_key | escape }}" data-action="tool-store-link" data-action-new="tool-app-details">
   {{ 'tool-store-link.css' | asset_url | stylesheet_tag }}
-  {{ 'border-beam.css' | asset_url | stylesheet_tag }}
+  {{ 'border-light.css' | asset_url | stylesheet_tag }}
 
   {%- comment -%}
     Start: two tabs, "I have a store link" and "My app isn't published yet" (`?mode=new`), each with its own fields and
@@ -11,7 +11,11 @@
   {%- if request.query.mode == 'new' -%}
     {%- assign tool_mode = 'new' -%}
   {%- endif -%}
-  <div class="tool__screen tool__screen--narrow" data-tool-screen="start">
+  {%- assign included = section.blocks | where: 'type', 'included' -%}
+  {%- assign ready_items = section.blocks | where: 'type', 'ready' -%}
+  {%- assign more_items = section.blocks | where: 'type', 'more' -%}
+  <div class="tool__screen tool-start{% if included.size > 0 %} tool-start--aside{% endif %}" data-tool-screen="start">
+    <div class="tool-start__main">
     <div class="tool__head">
       <h1 class="tool__title" data-setting-id="heading" data-setting-type="text">{{ section.settings.heading | escape }}</h1>
       {%- if section.settings.text != blank -%}
@@ -34,7 +38,6 @@
           <p class="tool__hint" id="tool-links-hint" data-setting-id="link_hint" data-setting-type="text">{{ section.settings.link_hint | escape }}</p>
           <textarea id="tool-links" name="links" class="tool__input" rows="2" required aria-describedby="tool-links-hint tool-form-message" placeholder="{{ section.settings.link_placeholder | escape }}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" data-tool-links></textarea>
         </div>
-        {%- render 'tool-features', blocks: section.blocks, tool: 'store-link', legend: section.settings.features_label -%}
       </div>
 
       <div class="tool__panel" role="tabpanel" id="tool-panel-new" aria-labelledby="tool-tab-new" data-tool-panel="new"{% if tool_mode != 'new' %} hidden{% endif %}>
@@ -69,7 +72,27 @@
             {%- render 'tool-chip', name: 'platforms', value: 'android', label: section.settings.platform_android, checked: false -%}
           </div>
         </fieldset>
+      </div>
 
+      {%- comment -%}
+        The website's address: one or two words, checked as it is typed (data-tool-address). Optional: left empty, or
+        taken by the time the website is built, the closest free short name is used.
+      {%- endcomment -%}
+      <div class="tool__field" data-tool-address data-check-url="{{ section.settings.address_check_url | escape }}" data-domain="{{ section.settings.address_domain | escape }}" data-state="empty">
+        <label class="tool__label" for="tool-address"><span data-setting-id="address_label" data-setting-type="text">{{ section.settings.address_label | escape }}</span> <span class="tool__optional" data-setting-id="address_optional" data-setting-type="text">{{ section.settings.address_optional | escape }}</span></label>
+        <p class="tool__hint" id="tool-address-hint" data-setting-id="address_hint" data-setting-type="text">{{ section.settings.address_hint | escape }}</p>
+        <div class="tool-address" dir="ltr">
+          <input type="text" id="tool-address" name="subdomain" class="tool-address__input" maxlength="30" placeholder="{{ section.settings.address_placeholder | escape }}" aria-describedby="tool-address-hint tool-address-message" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-tool-address-input>
+          {%- if section.settings.address_domain != blank -%}<label class="tool-address__domain" for="tool-address">.{{ section.settings.address_domain | escape }}</label>{%- endif -%}
+          <span class="tool-address__mark" aria-hidden="true">{%- render 'icon', icon: 'check' -%}{%- render 'icon', icon: 'close' -%}</span>
+        </div>
+        <p class="tool-address__message" id="tool-address-message" role="status" data-tool-address-message></p>
+      </div>
+
+      <div data-tool-mode-only="link" data-tool-features="link"{% if tool_mode != 'link' %} hidden{% endif %}>
+        {%- render 'tool-features', blocks: section.blocks, tool: 'store-link', legend: section.settings.features_label -%}
+      </div>
+      <div data-tool-mode-only="new" data-tool-features="new"{% if tool_mode != 'new' %} hidden{% endif %}>
         {%- render 'tool-features', blocks: section.blocks, tool: 'app-details', legend: section.settings.features_label -%}
       </div>
 
@@ -97,6 +120,29 @@
     </form>
     {%- if section.settings.how_label != blank and section.settings.how_link != blank -%}
       <p class="tool__how"><a class="tool__how-link" href="{{ section.settings.how_link | escape }}"><span data-setting-id="how_label" data-setting-type="text">{{ section.settings.how_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a></p>
+    {%- endif -%}
+    </div>
+
+    {%- if included.size > 0 -%}
+      <aside class="tool-start__aside"{% if section.settings.included_heading != blank %} aria-labelledby="tool-included-{{ section.id }}"{% endif %}>
+        {%- if section.settings.included_heading != blank -%}
+          <h2 class="tool-list__title" id="tool-included-{{ section.id }}" data-setting-id="included_heading" data-setting-type="text">{{ section.settings.included_heading | escape }}</h2>
+        {%- endif -%}
+        <ul class="tool-list">
+          {%- for block in included -%}
+            <li class="tool-list__item" {{ block.in1s_attributes }}>
+              <span class="tool-list__mark" aria-hidden="true">{%- render 'icon', icon: 'check' -%}</span>
+              <div>
+                <p class="tool-list__name" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</p>
+                {%- if block.settings.text != blank -%}<p class="tool-list__text" data-setting-id="text" data-setting-type="text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.all_label != blank and section.settings.all_link != blank -%}
+          <a class="btn btn--primary" href="{{ section.settings.all_link | escape }}"><span data-setting-id="all_label" data-setting-type="text">{{ section.settings.all_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a>
+        {%- endif -%}
+      </aside>
     {%- endif -%}
   </div>
 
@@ -134,6 +180,7 @@
       {%- if section.settings.result_text != blank -%}
         <p class="tool__lead" data-setting-id="result_text" data-setting-type="textarea">{{ section.settings.result_text | escape }}</p>
       {%- endif -%}
+      <p class="tool__address" data-tool-result-address hidden></p>
       <p class="tool__meta" data-tool-expires hidden></p>
     </div>
     <div class="tool-bar">
@@ -155,6 +202,45 @@
     <div class="tool-frame" data-tool-frame-wrap data-view="desktop">
       <iframe class="tool-frame__iframe" data-tool-frame title="{{ section.settings.frame_title | escape }}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
     </div>
+
+    {%- comment -%}
+      What the website has and what it can have. A "ready" item that names a feature shows only when that feature was
+      asked for (the page script; without it, and when the choice is not known, the item stays hidden).
+    {%- endcomment -%}
+    {%- if ready_items.size > 0 or more_items.size > 0 -%}
+      <div class="tool-after">
+        <div class="tool-after__lists">
+          {%- if ready_items.size > 0 -%}
+            <div class="tool-after__list">
+              {%- if section.settings.ready_heading != blank -%}<h3 class="tool-list__title" data-setting-id="ready_heading" data-setting-type="text">{{ section.settings.ready_heading | escape }}</h3>{%- endif -%}
+              {%- if section.settings.ready_text != blank -%}<p class="tool-after__text" data-setting-id="ready_text" data-setting-type="text">{{ section.settings.ready_text | escape }}</p>{%- endif -%}
+              <ul class="tool-list">
+                {%- for block in ready_items -%}
+                  <li class="tool-list__item"{% if block.settings.feature != blank %} data-tool-ready="{{ block.settings.feature | escape }}"{% unless is_editing %} hidden{% endunless %}{% endif %} {{ block.in1s_attributes }}><span class="tool-list__mark" aria-hidden="true">{%- render 'icon', icon: 'check' -%}</span><p class="tool-list__name" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</p></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+          {%- if more_items.size > 0 -%}
+            <div class="tool-after__list tool-after__list--more">
+              {%- if section.settings.more_heading != blank -%}<h3 class="tool-list__title" data-setting-id="more_heading" data-setting-type="text">{{ section.settings.more_heading | escape }}</h3>{%- endif -%}
+              {%- if section.settings.more_text != blank -%}<p class="tool-after__text" data-setting-id="more_text" data-setting-type="text">{{ section.settings.more_text | escape }}</p>{%- endif -%}
+              <ul class="tool-list">
+                {%- for block in more_items -%}
+                  <li class="tool-list__item" {{ block.in1s_attributes }}><span class="tool-list__mark tool-list__mark--more" aria-hidden="true">{%- render 'icon', icon: 'plus' -%}</span><p class="tool-list__name" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</p></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="tool-after__actions">
+          <a class="btn btn--accent btn--large" data-tool-keep target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span data-setting-id="keep_label" data-setting-type="text">{{ section.settings.keep_label | escape }}</span>{%- render 'icon', icon: 'arrow-end' -%}</a>
+          {%- if section.settings.all_label != blank and section.settings.all_link != blank -%}
+            <a class="text-link" href="{{ section.settings.all_link | escape }}" target="_blank" rel="noopener" data-setting-id="all_label" data-setting-type="text">{{ section.settings.all_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 
   {%- comment -%} A stop: a failed build, an expired or kept result. The words come from the settings below. {%- endcomment -%}
@@ -180,6 +266,15 @@
       "starting": {{ section.settings.starting_label | json }},
       "bot_waiting": {{ section.settings.bot_waiting | json }},
       "bot_unavailable": {{ section.settings.bot_unavailable | json }},
+      "address_checking": {{ section.settings.address_checking | json }},
+      "address_free": {{ section.settings.address_free | json }},
+      "address_taken": {{ section.settings.address_taken | json }},
+      "address_reserved": {{ section.settings.address_reserved | json }},
+      "address_long": {{ section.settings.address_long | json }},
+      "address_short": {{ section.settings.address_short | json }},
+      "address_letters": {{ section.settings.address_letters | json }},
+      "address_unchecked": {{ section.settings.address_unchecked | json }},
+      "address_result": {{ section.settings.address_result | json }},
       "missing_link": {{ section.settings.missing_link | json }},
       "bad_link": {{ section.settings.bad_link | json }},
       "too_many_links": {{ section.settings.too_many_links | json }},
@@ -267,7 +362,7 @@
     }
   </script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
-  <script src="{{ 'border-beam.js' | asset_url }}" defer></script>
+  <script src="{{ 'border-light.js' | asset_url }}" defer></script>
   <script src="{{ 'thinking-orbs.js' | asset_url }}" defer></script>
   <script src="{{ 'tool-store-link.js' | asset_url }}" defer></script>
 </section>
@@ -278,7 +373,7 @@
   "tag": "div",
   "class": "section-wrap",
   "limit": 1,
-  "max_blocks": 12,
+  "max_blocks": 40,
   "enabled_on": {
     "templates": [
       "entry",
@@ -324,6 +419,31 @@
     { "type": "text", "id": "starting_label", "default": "Starting…", "label": "t:sections.tool-store-link.settings.starting_label.label" },
     { "type": "text", "id": "bot_waiting", "default": "Finish the security check above, and the build starts by itself.", "label": "t:sections.tool-store-link.settings.bot_waiting.label" },
     { "type": "text", "id": "bot_unavailable", "default": "The security check did not load. Check your connection, turn off any blocker for this page, then reload it.", "label": "t:sections.tool-store-link.settings.bot_unavailable.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.address"
+    },
+    { "type": "text", "id": "address_label", "default": "Your website’s address", "label": "t:sections.tool-store-link.settings.address_label.label" },
+    { "type": "text", "id": "address_optional", "default": "(optional)", "label": "t:sections.tool-store-link.settings.address_optional.label" },
+    { "type": "text", "id": "address_hint", "default": "One or two words. Leave it empty and we choose a short one from your app’s name.", "label": "t:sections.tool-store-link.settings.address_hint.label" },
+    { "type": "text", "id": "address_placeholder", "default": "your-app", "label": "t:sections.tool-store-link.settings.address_placeholder.label" },
+    { "type": "text", "id": "address_checking", "default": "Checking…", "label": "t:sections.tool-store-link.settings.address_checking.label" },
+    { "type": "text", "id": "address_free", "default": "{address} is free.", "label": "t:sections.tool-store-link.settings.address_free.label", "info": "t:sections.tool-store-link.settings.address_free.info" },
+    { "type": "text", "id": "address_taken", "default": "{address} is taken. Try another name.", "label": "t:sections.tool-store-link.settings.address_taken.label", "info": "t:sections.tool-store-link.settings.address_taken.info" },
+    { "type": "text", "id": "address_reserved", "default": "That name is reserved. Try another one.", "label": "t:sections.tool-store-link.settings.address_reserved.label" },
+    { "type": "text", "id": "address_long", "default": "Use one or two words, like tidy-habits.", "label": "t:sections.tool-store-link.settings.address_long.label" },
+    { "type": "text", "id": "address_short", "default": "Use at least 3 letters or numbers.", "label": "t:sections.tool-store-link.settings.address_short.label" },
+    { "type": "text", "id": "address_letters", "default": "Use the letters a to z, numbers and one hyphen.", "label": "t:sections.tool-store-link.settings.address_letters.label" },
+    { "type": "text", "id": "address_unchecked", "default": "We could not check it. You can still build: if it is taken, we use the closest free name.", "label": "t:sections.tool-store-link.settings.address_unchecked.label" },
+    { "type": "text", "id": "address_domain", "default": "in1s.com", "label": "t:sections.tool-store-link.settings.address_domain.label", "info": "t:sections.tool-store-link.settings.address_domain.info" },
+    { "type": "text", "id": "address_check_url", "default": "https://accounts.in1s.com/api/domains/is-available/{address}", "label": "t:sections.tool-store-link.settings.address_check_url.label", "info": "t:sections.tool-store-link.settings.address_check_url.info" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.included"
+    },
+    { "type": "text", "id": "included_heading", "default": "What your website comes with", "label": "t:sections.tool-store-link.settings.included_heading.label", "info": "t:sections.tool-store-link.settings.included_heading.info" },
+    { "type": "text", "id": "all_label", "default": "See all features", "label": "t:sections.tool-store-link.settings.all_label.label" },
+    { "type": "url", "id": "all_link", "default": "/features", "label": "t:sections.tool-store-link.settings.all_link.label" },
     {
       "type": "header",
       "content": "t:sections.tool-store-link.headers.checks"
@@ -411,6 +531,7 @@
     },
     { "type": "text", "id": "result_heading", "default": "Your website is ready", "label": "t:sections.tool-store-link.settings.result_heading.label" },
     { "type": "textarea", "id": "result_text", "default": "This is a free preview. Keep it to edit anything — text, photos, pages, colours — in the live editor, then publish it on your own domain.", "label": "t:sections.tool-store-link.settings.result_text.label" },
+    { "type": "text", "id": "address_result", "default": "Its address: {address}", "label": "t:sections.tool-store-link.settings.address_result.label", "info": "t:sections.tool-store-link.settings.address_result.info" },
     { "type": "text", "id": "expires_hours", "default": "This preview is deleted in {count} hours unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_hours.label", "info": "t:sections.tool-store-link.settings.expires_hours.info" },
     { "type": "text", "id": "expires_hour", "default": "This preview is deleted in 1 hour unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_hour.label" },
     { "type": "text", "id": "expires_minutes", "default": "This preview is deleted in {count} minutes unless you keep it.", "label": "t:sections.tool-store-link.settings.expires_minutes.label", "info": "t:sections.tool-store-link.settings.expires_minutes.info" },
@@ -423,6 +544,14 @@
     { "type": "text", "id": "open_label", "default": "Open full size", "label": "t:sections.tool-store-link.settings.open_label.label" },
     { "type": "text", "id": "restart_label", "default": "Start over", "label": "t:sections.tool-store-link.settings.restart_label.label" },
     { "type": "text", "id": "frame_title", "default": "Preview of your new website", "label": "t:sections.tool-store-link.settings.frame_title.label" },
+    {
+      "type": "header",
+      "content": "t:sections.tool-store-link.headers.after"
+    },
+    { "type": "text", "id": "ready_heading", "default": "Already on your website", "label": "t:sections.tool-store-link.settings.ready_heading.label" },
+    { "type": "text", "id": "ready_text", "default": "We built these from what you gave us.", "label": "t:sections.tool-store-link.settings.ready_text.label" },
+    { "type": "text", "id": "more_heading", "default": "Add when you are ready", "label": "t:sections.tool-store-link.settings.more_heading.label" },
+    { "type": "text", "id": "more_text", "default": "All built in. Nothing to install.", "label": "t:sections.tool-store-link.settings.more_text.label" },
     {
       "type": "header",
       "content": "t:sections.tool-store-link.headers.stop"
@@ -544,6 +673,29 @@
           "default": true,
           "label": "t:sections.tool-store-link.blocks.feature.settings.checked.label"
         }
+      ]
+    },
+    {
+      "type": "included",
+      "name": "t:sections.tool-store-link.blocks.included.name",
+      "settings": [
+        { "type": "text", "id": "title", "default": "Something it comes with", "label": "t:sections.tool-store-link.blocks.included.settings.title.label" },
+        { "type": "text", "id": "text", "label": "t:sections.tool-store-link.blocks.included.settings.text.label" }
+      ]
+    },
+    {
+      "type": "ready",
+      "name": "t:sections.tool-store-link.blocks.ready.name",
+      "settings": [
+        { "type": "text", "id": "title", "default": "Something it has", "label": "t:sections.tool-store-link.blocks.ready.settings.title.label" },
+        { "type": "text", "id": "feature", "label": "t:sections.tool-store-link.blocks.ready.settings.feature.label", "info": "t:sections.tool-store-link.blocks.ready.settings.feature.info" }
+      ]
+    },
+    {
+      "type": "more",
+      "name": "t:sections.tool-store-link.blocks.more.name",
+      "settings": [
+        { "type": "text", "id": "title", "default": "Something it can have", "label": "t:sections.tool-store-link.blocks.more.settings.title.label" }
       ]
     }
   ],

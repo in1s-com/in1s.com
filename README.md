@@ -58,10 +58,10 @@ of it is hidden from screen readers, which hear the card's title and sentence in
 
 - **The in1s design system:** black type and black pill buttons on white panels over a soft grey ground, one pink
   accent, Outfit throughout, 28px panel corners.
-- **Motion with care:** the scroll stories, marquees, count-ups and animated borders all honour
+- **Motion with care:** the scroll stories, marquees, count-ups and border lights all honour
   `prefers-reduced-motion`.
-- **No framework:** plain Liquid, CSS and small scripts. The animations are ports of
-  [Border Beam and Thinking Orbs](THIRD_PARTY_NOTICES.md) without React.
+- **No framework:** plain Liquid, CSS and small scripts. The moving orbs are a port of
+  [Thinking Orbs](THIRD_PARTY_NOTICES.md) without React.
 
 <img src=".github/images/pricing.webp" alt="The pricing section: Free, Pro at 19 dollars a month (highlighted in pink) and Business at 49 dollars a month" width="100%">
 

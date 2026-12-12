@@ -388,7 +388,10 @@
         "failures": "Build failures",
         "errors": "Request errors",
         "new_form": "Not published yet: the form",
-        "new_checks": "Not published yet: checks"
+        "new_checks": "Not published yet: checks",
+        "address": "Website address",
+        "included": "What the website comes with",
+        "after": "Under the result"
       },
       "presets": {
         "preset_1": "App link tool"
@@ -415,6 +418,37 @@
               "options__2": {
                 "label": "My app isn't published yet"
               }
+            }
+          }
+        },
+        "included": {
+          "name": "Comes with",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "ready": {
+          "name": "Already on the website",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "feature": {
+              "label": "Feature code",
+              "info": "Shows the item only when the visitor asked for this feature: blog, contact_form, search, faq, testimonials or launch_signup. Empty: always shown."
+            }
+          }
+        },
+        "more": {
+          "name": "Can be added",
+          "settings": {
+            "title": {
+              "label": "Title"
             }
           }
         }
@@ -846,6 +880,78 @@
         },
         "how_link": {
           "label": "How it works page"
+        },
+        "address_label": {
+          "label": "Address label"
+        },
+        "address_optional": {
+          "label": "Optional mark"
+        },
+        "address_hint": {
+          "label": "Address hint"
+        },
+        "address_placeholder": {
+          "label": "Address placeholder"
+        },
+        "address_checking": {
+          "label": "While checking"
+        },
+        "address_free": {
+          "label": "Address is free",
+          "info": "{address} becomes the full address, like tidy-habits.in1s.com."
+        },
+        "address_taken": {
+          "label": "Address is taken",
+          "info": "{address} becomes the full address, like tidy-habits.in1s.com."
+        },
+        "address_reserved": {
+          "label": "Address is reserved"
+        },
+        "address_long": {
+          "label": "More than two words"
+        },
+        "address_short": {
+          "label": "Too short"
+        },
+        "address_letters": {
+          "label": "Other letters"
+        },
+        "address_unchecked": {
+          "label": "The check did not answer"
+        },
+        "address_domain": {
+          "label": "Domain after the address",
+          "info": "The domain every address ends in, without a dot before it."
+        },
+        "address_check_url": {
+          "label": "Address check",
+          "info": "Where the page asks whether an address is free. {address} becomes the full address. Leave empty to ask nowhere."
+        },
+        "address_result": {
+          "label": "Address under the result's headline",
+          "info": "{address} becomes the full address, like tidy-habits.in1s.com. Leave empty to hide."
+        },
+        "included_heading": {
+          "label": "Headline beside the form",
+          "info": "Over the \"Comes with\" blocks. Without such a block the form stands alone."
+        },
+        "all_label": {
+          "label": "Features link"
+        },
+        "all_link": {
+          "label": "Features page"
+        },
+        "ready_heading": {
+          "label": "Headline of the first list"
+        },
+        "ready_text": {
+          "label": "Text of the first list"
+        },
+        "more_heading": {
+          "label": "Headline of the second list"
+        },
+        "more_text": {
+          "label": "Text of the second list"
         }
       }
     },

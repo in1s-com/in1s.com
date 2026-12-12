@@ -82,6 +82,137 @@
             "label": "Launch signup (Coming soon)",
             "checked": true
           }
+        },
+        "included-1": {
+          "type": "included",
+          "settings": {
+            "title": "A home page made for your app",
+            "text": "Your screenshots, your words, your colours"
+          }
+        },
+        "included-2": {
+          "type": "included",
+          "settings": {
+            "title": "Search titles and a share image",
+            "text": "Ready for Google and social posts"
+          }
+        },
+        "included-3": {
+          "type": "included",
+          "settings": {
+            "title": "Blog, questions and a contact form",
+            "text": "Only the ones you tick"
+          }
+        },
+        "included-4": {
+          "type": "included",
+          "settings": {
+            "title": "Analytics without cookies",
+            "text": "See who visits and from where"
+          }
+        },
+        "included-5": {
+          "type": "included",
+          "settings": {
+            "title": "Room to grow",
+            "text": "Languages, bookings, events, a store"
+          }
+        },
+        "ready-1": {
+          "type": "ready",
+          "settings": {
+            "title": "Home page made for your app"
+          }
+        },
+        "ready-2": {
+          "type": "ready",
+          "settings": {
+            "title": "Blog",
+            "feature": "blog"
+          }
+        },
+        "ready-3": {
+          "type": "ready",
+          "settings": {
+            "title": "Questions and answers",
+            "feature": "faq"
+          }
+        },
+        "ready-4": {
+          "type": "ready",
+          "settings": {
+            "title": "Contact form",
+            "feature": "contact_form"
+          }
+        },
+        "ready-5": {
+          "type": "ready",
+          "settings": {
+            "title": "Reviews",
+            "feature": "testimonials"
+          }
+        },
+        "ready-6": {
+          "type": "ready",
+          "settings": {
+            "title": "Site search",
+            "feature": "search"
+          }
+        },
+        "ready-7": {
+          "type": "ready",
+          "settings": {
+            "title": "Launch sign-up",
+            "feature": "launch_signup"
+          }
+        },
+        "ready-8": {
+          "type": "ready",
+          "settings": {
+            "title": "Search titles and share image"
+          }
+        },
+        "ready-9": {
+          "type": "ready",
+          "settings": {
+            "title": "Analytics without cookies"
+          }
+        },
+        "more-1": {
+          "type": "more",
+          "settings": {
+            "title": "Your own domain"
+          }
+        },
+        "more-2": {
+          "type": "more",
+          "settings": {
+            "title": "More languages"
+          }
+        },
+        "more-3": {
+          "type": "more",
+          "settings": {
+            "title": "Newsletter and popups"
+          }
+        },
+        "more-4": {
+          "type": "more",
+          "settings": {
+            "title": "Bookings and events"
+          }
+        },
+        "more-5": {
+          "type": "more",
+          "settings": {
+            "title": "An online store"
+          }
+        },
+        "more-6": {
+          "type": "more",
+          "settings": {
+            "title": "Your AI agent, to help you run it"
+          }
         }
       },
       "block_order": [
@@ -93,7 +224,27 @@
         "new_blog",
         "new_contact_form",
         "new_faq",
-        "new_launch_signup"
+        "new_launch_signup",
+        "included-1",
+        "included-2",
+        "included-3",
+        "included-4",
+        "included-5",
+        "ready-1",
+        "ready-2",
+        "ready-3",
+        "ready-4",
+        "ready-5",
+        "ready-6",
+        "ready-7",
+        "ready-8",
+        "ready-9",
+        "more-1",
+        "more-2",
+        "more-3",
+        "more-4",
+        "more-5",
+        "more-6"
       ]
     }
   },

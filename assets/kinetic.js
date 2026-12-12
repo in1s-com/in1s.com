@@ -1,9 +1,9 @@
 /**
  * The kinetic sections' motion: the orb in a note (`[data-kx-orb]`), numbers that count up (`[data-kx-count]`), and the
  * played tool demo (`[data-kx-demo]`). Each `[data-kx]` section is set up at load and again when the theme editor
- * re-renders it (`shopify:section:load`), and torn down on `shopify:section:unload`, so no timer, orb or beam outlives
+ * re-renders it (`shopify:section:load`), and torn down on `shopify:section:unload`, so no timer, orb or light outlives
  * its section. Under reduced motion nothing moves: numbers show their value, the demo shows its finished state.
- * Uses `window.in1sThinkingOrbs` and `window.in1sBorderBeam` when they are loaded, and does without them otherwise.
+ * Uses `window.in1sThinkingOrbs` and `window.in1sBorderLight` when they are loaded, and does without them otherwise.
  */
 (function () {
   if (window.in1sKinetic) return;
@@ -73,8 +73,8 @@
     var build = $('[data-kx-build]'), buildText = $('[data-kx-build-text]'), steps = $('[data-kx-steps]');
     var pointer = $('.kx-demo__pointer'), site = $('[data-kx-site]'), viewport = $('[data-kx-viewport]');
     var placeholder = typed.innerHTML, buildLabel = buildText.textContent;
-    var beamStart = window.in1sBorderBeam ? window.in1sBorderBeam.attach(tool, 'tool-start') : null;
-    var beamResult = window.in1sBorderBeam ? window.in1sBorderBeam.attach($('[data-kx-laptop]'), 'tool-result') : null;
+    var lightStart = window.in1sBorderLight ? window.in1sBorderLight.attach(tool) : null;
+    var lightResult = window.in1sBorderLight ? window.in1sBorderLight.attach($('[data-kx-laptop]')) : null;
     var buildOrb = mountOrb($('[data-kx-build-orb]'), 'working', 20, true);
     var stepOrb = null, alive = true, visible = true, timers = new Set();
 
@@ -200,7 +200,7 @@
     async function play(index) {
       var sample = samples[index];
       fill(sample);
-      if (beamStart) beamStart.on();
+      if (lightStart) lightStart.on();
       await sleep(900); await whenShown(); if (!alive) return;
       var d = demo.getBoundingClientRect();
       pointer.style.transition = 'none';
@@ -219,7 +219,7 @@
       if (!alive) return;
       build.classList.add('is-busy');
       buildText.textContent = data.building || buildLabel;
-      if (beamStart) beamStart.off();
+      if (lightStart) lightStart.off();
       await sleep(500);
       pointer.classList.remove('is-shown');
       tool.classList.add('is-running');
@@ -242,7 +242,7 @@
       build.classList.remove('is-busy');
       demo.classList.add('is-ready');
       $('[data-kx-ready]').textContent = sample.host + '.in1s.com ' + (data.ready || '');
-      if (beamResult) beamResult.flash(4000);
+      if (lightResult) lightResult.flash(4000);
       await sleep(900);
       site.style.transform = 'translateY(-' + Math.max(0, site.scrollHeight - viewport.clientHeight) + 'px)';
       await sleep(6200);
@@ -271,8 +271,8 @@
       if (observer) observer.disconnect();
       if (stepOrb) stepOrb.destroy();
       if (buildOrb) buildOrb.destroy();
-      if (beamStart) beamStart.destroy();
-      if (beamResult) beamResult.destroy();
+      if (lightStart) lightStart.destroy();
+      if (lightResult) lightResult.destroy();
     });
   }
 
@@ -302,7 +302,7 @@
     root.querySelectorAll('[data-kx]').forEach(fn);
   }
 
-  /* The orb and beam scripts are deferred like this one and may come later in the page, so setup waits for
+  /* The orb and light scripts are deferred like this one and may come later in the page, so setup waits for
      DOMContentLoaded, which fires after every deferred script has run (deferred scripts run while the state is still
      `interactive`). `load` is the fallback for a script that arrives after it; setup is once per section either way. */
   function start() { each(document, setup); }

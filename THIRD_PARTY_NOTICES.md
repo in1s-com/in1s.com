@@ -1,11 +1,10 @@
 # Third-party notices
 
-## Border Beam and Thinking Orbs
+## Thinking Orbs
 
-`assets/border-beam.js`, `assets/border-beam.css` and `assets/thinking-orbs.js` are ported, without React, from
-[Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) (packages `border-beam` and `thinking-orbs`, commit
-`371b324a`). MIT License, Copyright (c) 2026 Jakub Antalik. Each file keeps the full notice in its header, and
-`assets/LICENSE.txt` repeats it.
+`assets/thinking-orbs.js` is ported, without React, from [Libraries.dev](https://github.com/Jakubantalik/Libraries.dev)
+(package `thinking-orbs`, commit `371b324a`). MIT License, Copyright (c) 2026 Jakub Antalik. The file keeps the full
+notice in its header, and `assets/LICENSE.txt` repeats it.
 
 ## Fonts
 

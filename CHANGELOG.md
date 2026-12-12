@@ -3,6 +3,15 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.10.0 - 2026-12-12
+
+- The app tool asks for the website's address: one or two words, checked as it is typed, with a mark and words for every
+  answer. It is optional, and the result shows the address the website got.
+- Beside the form, a list of what the website comes with; under the result, what it already has and what it can have,
+  with a second Keep button. Each is a list of blocks (`included`, `ready`, `more`) in `tool-store-link`.
+- The light along the border of the app tool and of its demo on the home page passes once and stays still
+  (`border-light`). The animation it replaces redrew everything inside the border on every frame.
+
 ## 1.9.1 - 2026-12-12
 
 - The README links the [Features page](https://in1s.com/features), which is now live.

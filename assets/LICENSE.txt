@@ -22,9 +22,9 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-assets/border-beam.js, assets/border-beam.css and assets/thinking-orbs.js are
-ported from Libraries.dev (https://github.com/Jakubantalik/Libraries.dev,
-commit 371b324a) under the MIT License:
+assets/thinking-orbs.js is ported from Libraries.dev
+(https://github.com/Jakubantalik/Libraries.dev, commit 371b324a) under the MIT
+License:
 
 MIT License
 

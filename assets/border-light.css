@@ -1,0 +1,40 @@
+/* A light along an element's border: it sweeps across once, then stays as a still tint. `border-light.js` adds the
+   element and turns it on and off. Only the sweep moves, by `transform`, and it ends: a light that is on costs nothing
+   once it has passed, whatever is inside the element. */
+
+[data-border-light] { position: relative; }
+
+.border-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 3px;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #ff90e8, transparent 38%, transparent 62%, #b9a5ff);
+  transition: opacity 0.5s ease;
+  /* Only the padding shows: the ring. */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.border-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 15%, #ff90e8 42%, #ffb38a 55%, transparent 82%);
+  transform: translateX(-100%);
+}
+
+.border-light.is-on { opacity: 1; }
+.border-light.is-on::before { animation: border-light-sweep 1.8s cubic-bezier(0.3, 0.6, 0.3, 1) 0.3s both; }
+
+@keyframes border-light-sweep { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .border-light.is-on::before { animation: none; }
+}
