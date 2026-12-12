@@ -1,0 +1,115 @@
+{%- comment -%}
+  The Contact page: the headline and the ways to reach the company on one side, a form on the other. The form is one of
+  the site's own forms. Once it is sent, its card says so in place of the fields, with the address the reply goes to.
+  Everything works without the script (assets/contact.js), which shows a missing answer beside its field before the form
+  is sent, moves focus to the answer once it is, and drops a second press of the button.
+{%- endcomment -%}
+{%- assign details = section.blocks | where: 'type', 'detail' -%}
+<section class="kx ct color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+  {{ 'contact.css' | asset_url | stylesheet_tag }}
+  <div class="kx__in ct__grid">
+    <div class="ct__intro">
+      {%- render 'kx-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, heading_outline: section.settings.heading_outline, text: section.settings.text, tag: 'h1' -%}
+    </div>
+    <div class="ct__card" data-contact>
+      {%- form section.settings.form, section-id: section.id -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ct-sent" role="status" tabindex="-1" data-contact-sent>
+            <span class="ct-sent__mark">{%- render 'icon', icon: 'check' -%}</span>
+            <h2 class="ct-sent__title">{{ 'forms.sent_title' | t }}</h2>
+            {%- if form.success_message != blank -%}<p class="ct-sent__text">{{ form.success_message | escape }}</p>{%- endif -%}
+            {%- if form.submission.email != blank -%}<p class="ct-sent__to">{{ 'forms.reply_to' | t }} <strong>{{ form.submission.email | escape }}</strong></p>{%- endif -%}
+            <a class="btn btn--outline" href="{{ request.path | escape }}">{{ 'forms.send_another' | t }}</a>
+          </div>
+        {%- else -%}
+          {%- if section.settings.form_heading != blank -%}<h2 class="ct__card-title" data-setting-id="form_heading" data-setting-type="text">{{ section.settings.form_heading | escape }}</h2>{%- endif -%}
+          {%- if form.errors -%}
+            <div class="ct-errors" role="alert" tabindex="-1" data-form-error-summary>
+              <p class="ct-errors__title">{{ 'forms.errors_heading' | t }}</p>
+              <ul>{%- for error in form.errors -%}<li>{{ error | escape }}</li>{%- endfor -%}</ul>
+            </div>
+          {%- endif -%}
+          <div class="ct-form">{%- render 'contact-fields', form: form -%}</div>
+          <button type="submit" class="btn btn--primary btn--large ct__submit">
+            <span class="ct__submit-label">{% if form.submit_label != blank %}{{ form.submit_label | escape }}{% else %}{{ 'forms.default_submit_label' | t }}{% endif %}</span>{%- render 'icon', icon: 'arrow-end' -%}
+            <span class="ct__submit-busy">{{ 'forms.sending' | t }}</span>
+          </button>
+          {%- if section.settings.note != blank -%}<div class="ct__note" data-setting-id="note" data-setting-type="richtext">{{ section.settings.note }}</div>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+    {%- if details.size > 0 -%}
+      <ul class="ct__details">
+        {%- for block in details -%}
+          <li class="ct-detail" {{ block.in1s_attributes }}>
+            <span class="ct-detail__icon">{%- render 'icon', icon: block.settings.icon -%}</span>
+            <div class="ct-detail__body">
+              {%- if block.settings.title != blank -%}<h2 class="ct-detail__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</h2>{%- endif -%}
+              {%- if block.settings.link != blank and block.settings.link_label != blank -%}<a class="ct-detail__link" href="{{ block.settings.link | escape }}" data-setting-id="link_label" data-setting-type="text">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p class="ct-detail__text" data-setting-id="text" data-setting-type="textarea">{{ block.settings.text | escape | newline_to_br }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+  <script src="{{ 'contact.js' | asset_url }}" defer></script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.contact.name",
+  "tag": "div",
+  "class": "section-wrap",
+  "limit": 1,
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.kx.eyebrow.label" },
+    { "type": "text", "id": "heading", "default": "Talk to us.", "label": "t:sections.all.heading.label" },
+    { "type": "text", "id": "heading_outline", "label": "t:sections.kx.heading_outline.label", "info": "t:sections.kx.heading_outline.info" },
+    { "type": "textarea", "id": "text", "label": "t:sections.all.subheading.label" },
+    { "type": "header", "content": "t:sections.contact.settings.form_header.content" },
+    { "type": "form", "id": "form", "default": "contact", "label": "t:sections.contact.settings.form.label", "info": "t:sections.contact.settings.form.info" },
+    { "type": "text", "id": "form_heading", "label": "t:sections.contact.settings.form_heading.label" },
+    { "type": "richtext", "id": "note", "label": "t:sections.contact.settings.note.label", "info": "t:sections.contact.settings.note.info" },
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
+    { "type": "header", "content": "t:sections.all.text.spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 56, "label": "t:sections.all.padding_top.label", "info": "t:sections.all.padding_top.info" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 8, "unit": "px", "default": 72, "label": "t:sections.all.padding_bottom.label" }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "t:sections.contact.blocks.detail.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "default": "mail",
+          "label": "t:sections.contact.blocks.detail.settings.icon.label",
+          "options": [
+            { "value": "mail", "label": "t:sections.contact.blocks.detail.settings.icon.options__1.label" },
+            { "value": "flag", "label": "t:sections.contact.blocks.detail.settings.icon.options__2.label" },
+            { "value": "pin", "label": "t:sections.contact.blocks.detail.settings.icon.options__3.label" }
+          ]
+        },
+        { "type": "text", "id": "title", "default": "Email", "label": "t:sections.contact.blocks.detail.settings.title.label" },
+        { "type": "text", "id": "link_label", "label": "t:sections.contact.blocks.detail.settings.link_label.label" },
+        { "type": "url", "id": "link", "label": "t:sections.contact.blocks.detail.settings.link.label" },
+        { "type": "textarea", "id": "text", "label": "t:sections.contact.blocks.detail.settings.text.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact.presets.preset_1",
+      "blocks": [
+        { "type": "detail" }
+      ]
+    }
+  ]
+}
+{% endschema %}

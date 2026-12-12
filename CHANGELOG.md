@@ -3,6 +3,16 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.11.0 - 2026-12-12
+
+- New Contact page at `/contact-us`, linked from the main and footer menus: the ways to reach us beside a form, then
+  links to the answers people look for most.
+- New section `contact` with its form (`forms/contact.json`). It works without a script; with it, a missing answer is
+  named beside its field before the form is sent, and a second press of the button is dropped. Once sent, the card says
+  so and shows the address the reply goes to.
+- New snippets `contact-fields` (the simple field types) and `captcha-field`, and a `forms` group in the translations.
+- The privacy policy names the new form.
+
 ## 1.10.0 - 2026-12-12
 
 - The app tool asks for the website's address: one or two words, checked as it is typed, with a mark and words for every

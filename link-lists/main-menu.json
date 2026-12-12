@@ -27,6 +27,13 @@
     },
     {
       "title": {
+        "en": "Contact"
+      },
+      "type": "http_link",
+      "value": "/contact-us"
+    },
+    {
+      "title": {
         "en": "Sign in"
       },
       "type": "http_link",

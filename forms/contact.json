@@ -1,0 +1,87 @@
+{
+  "handle": "contact",
+  "name": {
+    "en": "Contact"
+  },
+  "description": {
+    "en": "Messages from the Contact page."
+  },
+  "fields": [
+    {
+      "id": "topic",
+      "type": "radio",
+      "label": {
+        "en": "What is it about?"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "before_starting",
+          "label": {
+            "en": "Before I start"
+          }
+        },
+        {
+          "value": "my_website",
+          "label": {
+            "en": "My website"
+          }
+        },
+        {
+          "value": "billing",
+          "label": {
+            "en": "Plans and billing"
+          }
+        },
+        {
+          "value": "other",
+          "label": {
+            "en": "Other"
+          }
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "label": {
+        "en": "Name"
+      },
+      "required": true
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": {
+        "en": "Email"
+      },
+      "required": true
+    },
+    {
+      "id": "website",
+      "type": "text",
+      "label": {
+        "en": "Website address"
+      },
+      "required": false,
+      "placeholder": {
+        "en": "your-site.in1s.com"
+      }
+    },
+    {
+      "id": "message",
+      "type": "textarea",
+      "label": {
+        "en": "Message"
+      },
+      "required": true
+    }
+  ],
+  "success_message": {
+    "en": "Thank you for writing to us. Our team will read your message."
+  },
+  "submit_label": {
+    "en": "Send message"
+  },
+  "captcha_enabled": true
+}

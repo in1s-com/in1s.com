@@ -43,6 +43,7 @@ demos and data-driven pricing, with no front-end framework.
 | `steps`, `card-grid`, `faq`, `rich-text` | The plainer building blocks |
 | `pricing` | One card per plan, read from the **Pricing** data list |
 | `pipeline`, `engine-chapter`, `cta-band` | The How it works page: the process line, one explainer chapter per stage, the closing band |
+| `contact` | The Contact page: the ways to reach us beside a form that says in its place when the message was sent |
 | `feature-rows` | Full-width rows that fill with pink on hover; not on the site today, ready for any page |
 | `main-route`, `main-tools`, `tool-store-link`, `main-search`, `main-404` | Legal pages, the tools page, the app-link tool, search and not found |
 
@@ -87,7 +88,7 @@ Download the ZIP (**Code → Download ZIP**, or the ZIP of a
 
 ```
 layout/        theme.liquid, password.liquid
-sections/      the home and Features page sections, the header and footer groups, legal pages, tools, search, 404
+sections/      the home, Features and Contact page sections, the header and footer groups, legal pages, tools, search, 404
 blocks/        heading, text, button, image and group blocks
 snippets/      fonts, icons, feature drawings, SEO tags, structured data, the language switcher
 templates/     home, route pages, the tools list and entry, search, 404
@@ -95,7 +96,8 @@ assets/        base.css and base.js, the section styles and scripts, the in1s lo
 config/        theme settings and the in1s style
 locales/       English text and the theme editor's labels
 data-lists/    Tools and Pricing, with their entries
-routes/        features, terms, policy, cookies, and How it works (under the tools list's App entry: /tools/app/how-it-works)
+forms/         the contact form
+routes/        features, contact-us, terms, policy, cookies, and How it works (under the tools list's App entry: /tools/app/how-it-works)
 link-lists/    the main and footer menus
 ```
 

@@ -1,0 +1,168 @@
+/* The Contact page: the headline and the ways to reach us beside the form's card. On a narrow screen the form comes right
+   after the headline, and the other ways follow it. Logical directions throughout. */
+
+.ct__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+.ct .kx-title { font-size: clamp(2.75rem, 5.6vw, 4.75rem); line-height: 0.96; }
+.ct .kx-outline { -webkit-text-stroke-width: clamp(1.5px, 0.032em, 3px); }
+.ct .kx-lead { max-width: 42ch; margin-block-end: 0; font-size: 1.1875rem; line-height: 1.5; }
+
+/* ── The ways to reach us ── */
+
+.ct__details { margin: 24px 0 0; padding: 0; list-style: none; }
+
+.ct-detail {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 20px;
+  border-block-start: 1.5px solid var(--color-text);
+}
+
+.ct-detail__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.ct-detail__icon svg { width: 22px; height: 22px; }
+.ct-detail__title { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; }
+.ct-detail__link { display: inline-block; padding-block: 4px; font-weight: 500; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ct-detail__title + .ct-detail__text { margin-block-start: 4px; }
+.ct-detail__text { font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+
+/* ── The form's card ── */
+
+.ct__card {
+  align-self: start;
+  min-width: 0;
+  margin-inline-end: 8px;
+  padding: 24px 20px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-shell, 28px);
+  background: var(--color-background);
+  box-shadow: 8px 8px 0 var(--color-accent);
+}
+
+[dir="rtl"] .ct__card { box-shadow: -8px 8px 0 var(--color-accent); }
+/* A sent form comes back to its own fragment: leave the card's edge in view under the header. */
+.ct__card form { scroll-margin-block-start: 48px; }
+.ct__card-title { margin-block-end: 20px; font-size: 1.5rem; }
+
+.ct-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+.form-field { min-width: 0; }
+.ct-form .form-field__label { margin-block-end: 8px; padding: 0; line-height: 1.4; }
+.form-field__optional { font-size: 0.875rem; font-weight: 400; color: var(--color-text-secondary); }
+.form-field__info { margin-block-start: 6px; font-size: 0.875rem; color: var(--color-text-secondary); }
+
+/* The line around a control is dark enough to be found on its ground (3:1), which the theme's hairline grey is not. */
+.form-field__control {
+  display: block;
+  width: 100%;
+  border-color: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
+  transition: border-color 0.15s ease;
+}
+
+.form-field__control:hover { border-color: var(--color-text); }
+.form-field__control::placeholder { color: var(--color-text-secondary); opacity: 1; }
+textarea.form-field__control { min-height: 140px; line-height: 1.5; resize: vertical; }
+
+.form-field__group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.form-field__options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.form-option { position: relative; display: inline-flex; }
+.form-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.form-option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 50%, var(--color-background));
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.form-option:hover span { border-color: var(--color-text); }
+.form-option input:focus-visible + span { outline: 2px solid var(--color-text); outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-accent); }
+
+.form-field__check { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.form-field__check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-text); }
+
+.form-field__error { margin-block-start: 6px; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--color-error); }
+.form-field__error:empty { display: none; }
+.form-field__control[aria-invalid="true"],
+.form-field__group[aria-invalid="true"] .form-option span { border-color: var(--color-error); }
+
+.form-option input:checked + span { border-color: var(--color-text); background: var(--color-text); color: var(--color-background); }
+
+.ct-errors { margin-block-end: 20px; padding: 16px 18px; border: 1.5px solid var(--color-error); border-radius: var(--radius-field, 14px); }
+.ct-errors__title { font-weight: 600; color: var(--color-error); }
+.ct-errors ul { margin: 6px 0 0; padding-inline-start: 20px; font-size: 0.9375rem; }
+
+.ct__submit { width: 100%; margin-block-start: 24px; }
+.ct__submit svg { transition: translate 0.2s ease; }
+.ct__submit:hover svg { translate: 3px 0; }
+[dir="rtl"] .ct__submit svg { transform: scaleX(-1); }
+[dir="rtl"] .ct__submit:hover svg { translate: -3px 0; }
+.ct__submit-busy { display: none; }
+form[data-submitting] .ct__submit { opacity: 0.7; cursor: progress; }
+form[data-submitting] .ct__submit-label,
+form[data-submitting] .ct__submit svg { display: none; }
+form[data-submitting] .ct__submit-busy { display: inline; }
+
+.ct__note { margin-block-start: 14px; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-secondary); }
+.ct__note a { color: var(--color-text); text-underline-offset: 3px; }
+
+/* ── Sent ── */
+
+.ct-sent { display: grid; justify-items: start; gap: 14px; padding-block: 16px; }
+
+/* Focus comes here by script, to be read out; it is not a control, so it draws no ring. */
+.ct-sent:focus,
+.ct-errors:focus { outline: none; box-shadow: none; }
+
+.ct-sent__mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.ct-sent__mark svg { width: 32px; height: 32px; }
+.ct-sent__title { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; letter-spacing: -0.035em; }
+.ct-sent__text { max-width: 44ch; font-size: 1.0625rem; }
+.ct-sent__to { color: var(--color-text-secondary); }
+.ct-sent__to strong { font-weight: 600; color: var(--color-text); overflow-wrap: anywhere; }
+.ct-sent .btn { margin-block-start: 10px; }
+
+@media (min-width: 600px) {
+  .ct__card { padding: 32px; }
+  .ct-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .ct-form .form-field { grid-column: 1 / -1; }
+  .ct-form .form-field--id-name,
+  .ct-form .form-field--id-email { grid-column: auto; }
+  .ct__submit { width: auto; }
+}
+
+@media (min-width: 960px) {
+  .ct__grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 40px 72px; }
+  .ct__card { grid-column: 2; grid-row: 1 / span 2; }
+  .ct__details { grid-column: 1; align-self: start; margin-block-start: 0; }
+}
+
+/* A forced palette (Windows contrast themes) drops the fill that marks the chosen topic: mark it with the palette's own. */
+@media (forced-colors: active) {
+  .form-option input:checked + span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+}

@@ -17,6 +17,13 @@
       },
       "type": "http_link",
       "value": "https://github.com/in1s-com"
+    },
+    {
+      "title": {
+        "en": "Contact us"
+      },
+      "type": "http_link",
+      "value": "/contact-us"
     }
   ]
 }

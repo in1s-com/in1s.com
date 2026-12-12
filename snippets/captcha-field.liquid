@@ -1,0 +1,58 @@
+{%- comment -%}
+  CAPTCHA widget and token, for a form that hand-rolls its own fields.
+
+  A section that builds its own inputs (rather than rendering `form-fields`) renders this for the CAPTCHA alone;
+  `form-fields.liquid` renders the same partial, so there is one implementation.
+
+  Everything is scoped to THIS form. The script is emitted once per include, so a document-wide lookup would make
+  every copy bind to the first form on the page and leave the other forms without a token.
+
+  Only reCAPTCHA v3 needs a token input and a submit hook. Turnstile and hCaptcha render a div and
+  load `async defer`, so the provider discovers its own widgets after parse.
+
+  Usage: {% render 'captcha-field', form: form %}
+{%- endcomment -%}
+{%- if form.captcha_required? -%}
+  {{ form.captcha_script }}
+  {%- if form.captcha_provider == 'turnstile' -%}
+    <div class="cf-turnstile" data-sitekey="{{ form.captcha_site_key }}"></div>
+  {%- elsif form.captcha_provider == 'hcaptcha' -%}
+    <div class="h-captcha" data-sitekey="{{ form.captcha_site_key }}"></div>
+  {%- elsif form.captcha_provider == 'recaptcha_v3' -%}
+    <input type="hidden" name="_captcha_token" value="" />
+    <script>
+    (function() {
+      var f = (document.currentScript && document.currentScript.closest('form')) || document;
+      var t = f.querySelector('input[name="_captcha_token"]');
+      if (!t || typeof grecaptcha === 'undefined') { return; }
+
+      var siteKey = (f.getAttribute && f.getAttribute('data-recaptcha-sitekey')) || '{{ form.captcha_site_key }}';
+      {%- comment -%}
+        One token request at a time, and the token's submit goes back through the submit event (`requestSubmit()`), so
+        contact.js's submit lock marks the form in flight and releases it as it does any other. `f.submit()` fires no
+        event, so the fallback for a browser without `requestSubmit()` marks the form itself.
+      {%- endcomment -%}
+      var pending = false;
+      f.addEventListener('submit', function(e) {
+        if (t.value) { return; }
+        e.preventDefault();
+        if (pending) { return; }
+        pending = true;
+        grecaptcha.ready(function() {
+          grecaptcha.execute(siteKey, { action: 'submit' }).then(function(token) {
+            t.value = token;
+            if (typeof f.requestSubmit === 'function') {
+              f.requestSubmit();
+            } else {
+              f.setAttribute('data-submitting', 'true');
+              f.submit();
+            }
+          }, function() {
+            pending = false;
+          });
+        });
+      });
+    })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

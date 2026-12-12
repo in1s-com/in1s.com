@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact",
+      "settings": {
+        "heading": "Talk to us.",
+        "heading_outline": "We write back.",
+        "text": "A question before you start, a problem with your website, or something about your plan: tell us here, and the team that makes in1s will reply by email.",
+        "form": "contact",
+        "form_heading": "Send a message",
+        "note": "<p>We use what you send to answer you and to keep this form free of abuse. See our <a href=\"/policy\">Privacy Policy</a>.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "email": {
+          "type": "detail",
+          "settings": {
+            "icon": "mail",
+            "title": "Email",
+            "link_label": "info@in1s.com",
+            "link": "mailto:info@in1s.com",
+            "text": "Questions, billing, and anything about your data."
+          }
+        },
+        "abuse": {
+          "type": "detail",
+          "settings": {
+            "icon": "flag",
+            "title": "Report a website",
+            "link_label": "abuse@in1s.com",
+            "link": "mailto:abuse@in1s.com",
+            "text": "If a website made with in1s breaks our terms, send us its address."
+          }
+        },
+        "office": {
+          "type": "detail",
+          "settings": {
+            "icon": "pin",
+            "title": "The company behind in1s",
+            "text": "Evolution Key for Information Technology Inc.\nKing Abdullah II Street, Dabouq Complex, 1st Floor\nAmman, Jordan"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "abuse",
+        "office"
+      ]
+    },
+    "answers": {
+      "type": "feature-cards",
+      "settings": {
+        "heading": "Need an answer now?",
+        "size": "compact",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Common questions",
+            "text": "Short answers about sites, domains and plans",
+            "art": "none",
+            "color_scheme": "scheme-4",
+            "link": "https://docs.in1s.com/docs/faq"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Documentation",
+            "text": "Guides for every part of in1s",
+            "art": "none",
+            "color_scheme": "scheme-2",
+            "link": "https://docs.in1s.com"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Plans and billing",
+            "text": "Change a plan, find an invoice, cancel",
+            "art": "none",
+            "color_scheme": "scheme-2",
+            "link": "https://docs.in1s.com/docs/plans-and-billing"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "System status",
+            "text": "See whether in1s is working right now",
+            "art": "none",
+            "color_scheme": "scheme-3",
+            "link": "https://status.in1s.com"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "answers"
+  ]
+}

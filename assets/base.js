@@ -100,3 +100,35 @@
 
   onReady('[data-site-menu]', setupSiteMenu);
 })();
+
+/**
+ * A refused {% form %} POST renders the page again with that form's error summary in it, wherever the form sits on
+ * the page: focus moves to the summary, so a keyboard or screen-reader visitor starts at the errors (WCAG 3.3.1). The
+ * summary has tabindex="-1", so it takes focus without joining the tab order. A {% form %} posts to its own id
+ * (`#form_<handle>_<section>`), so with several forms showing errors the submitted one's summary wins, else the first.
+ */
+function submittedForm() {
+  try {
+    return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch (error) {
+    return null;
+  }
+}
+
+const formWithErrors = submittedForm();
+const formErrorSummary = (formWithErrors && formWithErrors.querySelector('[data-form-error-summary]'))
+  || document.querySelector('[data-form-error-summary]');
+if (formErrorSummary) {
+  const focusFormErrorSummary = function () {
+    const active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement) {
+      formErrorSummary.focus();
+    }
+  };
+  focusFormErrorSummary();
+  /* The browser scrolls to the page's fragment (the submitted form) after this deferred script has run, and moves focus
+     to the page as it does (Chromium, measured): focus again once it has, and at load, while the visitor has focused
+     nothing else. */
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(focusFormErrorSummary, 0); });
+  window.addEventListener('load', focusFormErrorSummary);
+}

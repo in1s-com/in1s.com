@@ -1,0 +1,63 @@
+{%- comment -%}
+  The fields of the Contact page's form, each with its label, hint and error, then the CAPTCHA when the site has one.
+  It draws the simple field types: text, email, telephone, web address, number, date, time, textarea, select, radio,
+  checkbox, checkbox group, hidden, heading and paragraph. A form with uploads, repeating rows, booked times or fields
+  shown by a condition needs a fuller snippet than this one.
+  Most fields are required, so the optional ones are the ones marked. An error's line is always in the page, empty until
+  there is one: the server fills it after a refused submission, and contact.js before the form is sent.
+  Usage: render 'contact-fields', form: form
+{%- endcomment -%}
+{%- for field in form.fields -%}
+  {%- if field.type == 'header' -%}
+    <h3 class="form-field form-field__header">{{ field.label | escape }}</h3>
+    {%- continue -%}
+  {%- elsif field.type == 'paragraph' -%}
+    <p class="form-field form-field__info">{{ field.info | default: field.label | escape }}</p>
+    {%- continue -%}
+  {%- elsif field.type == 'hidden' or field.type == 'entity_reference' or field.type == 'submission_reference' -%}
+    <input type="hidden" name="{{ field.name }}" value="{{ field.resolved_value | default: field.value | default: field.default | escape }}">
+    {%- continue -%}
+  {%- endif -%}
+  {%- capture label_text -%}{{ field.label | escape }}{% unless field.required? %} <span class="form-field__optional">{{ 'forms.optional' | t }}</span>{% endunless %}{%- endcapture -%}
+  {%- capture state -%}aria-describedby="{% if field.info != blank %}{{ field.html_id }}-info {% endif %}{{ field.html_id }}-error"{% if field.error != blank %} aria-invalid="true"{% endif %}{%- endcapture -%}
+  {%- assign autocomplete = '' -%}
+  {%- if field.type == 'email' or field.type == 'tel' -%}{%- assign autocomplete = field.type -%}{%- elsif field.type == 'text' and field.id == 'name' -%}{%- assign autocomplete = 'name' -%}{%- endif -%}
+  <div class="form-field form-field--{{ field.type }} form-field--id-{{ field.id | handleize }}" data-form-field>
+    {%- if field.type == 'radio' or field.type == 'checkbox_group' -%}
+      {%- assign option_type = 'radio' -%}
+      {%- assign option_name = field.name -%}
+      {%- if field.type == 'checkbox_group' -%}{%- assign option_type = 'checkbox' -%}{%- assign option_name = field.name | append: '[]' -%}{%- endif -%}
+      <fieldset class="form-field__group" id="{{ field.html_id }}" {{ state }}>
+        <legend class="form-field__label">{{ label_text }}</legend>
+        <div class="form-field__options">
+          {%- for option in field.options -%}
+            {%- assign is_checked = false -%}
+            {%- if option_type == 'radio' -%}
+              {%- if field.value == option.value -%}{%- assign is_checked = true -%}{%- endif -%}
+            {%- elsif field.values contains option.value -%}
+              {%- assign is_checked = true -%}
+            {%- endif -%}
+            <label class="form-option"><input type="{{ option_type }}" name="{{ option_name }}" value="{{ option.value | escape }}"{% if is_checked %} checked{% endif %}{% if option_type == 'radio' and field.required? %} required{% endif %}><span>{{ option.label | escape }}</span></label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- elsif field.type == 'checkbox' -%}
+      <label class="form-field__check"><input type="checkbox" id="{{ field.html_id }}" name="{{ field.name }}" value="1" {{ state }}{% if field.value %} checked{% endif %}{% if field.required? %} required{% endif %}><span>{{ label_text }}</span></label>
+    {%- else -%}
+      <label class="form-field__label" for="{{ field.html_id }}">{{ label_text }}</label>
+      {%- if field.type == 'textarea' -%}
+        <textarea class="field form-field__control" id="{{ field.html_id }}" name="{{ field.name }}" rows="5" placeholder="{{ field.placeholder | escape }}" {{ state }}{% if field.required? %} required{% endif %}>{{ field.value | escape }}</textarea>
+      {%- elsif field.type == 'select' -%}
+        <select class="field form-field__control" id="{{ field.html_id }}" name="{{ field.name }}" {{ state }}{% if field.required? %} required{% endif %}>
+          <option value="">{% if field.placeholder != blank %}{{ field.placeholder | escape }}{% else %}{{ 'forms.select_placeholder' | t }}{% endif %}</option>
+          {%- for option in field.options -%}<option value="{{ option.value | escape }}"{% if field.value == option.value %} selected{% endif %}>{{ option.label | escape }}</option>{%- endfor -%}
+        </select>
+      {%- else -%}
+        <input class="field form-field__control" type="{{ field.html_type | default: 'text' }}" id="{{ field.html_id }}" name="{{ field.name }}" value="{{ field.value | escape }}" placeholder="{{ field.placeholder | escape }}" {{ state }}{% if autocomplete != blank %} autocomplete="{{ autocomplete }}"{% endif %}{% if field.min %} min="{{ field.min }}"{% endif %}{% if field.max %} max="{{ field.max }}"{% endif %}{% if field.step %} step="{{ field.step }}"{% endif %}{% if field.required? %} required{% endif %}>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if field.info != blank -%}<p class="form-field__info" id="{{ field.html_id }}-info">{{ field.info | escape }}</p>{%- endif -%}
+    <p class="form-field__error" id="{{ field.html_id }}-error" data-form-field-error>{{ field.error | escape }}</p>
+  </div>
+{%- endfor -%}
+{%- render 'captcha-field', form: form -%}

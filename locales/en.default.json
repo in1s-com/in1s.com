@@ -17,6 +17,16 @@
       "youtube": "YouTube"
     }
   },
+  "forms": {
+    "default_submit_label": "Send",
+    "errors_heading": "Check these answers and send again.",
+    "optional": "(optional)",
+    "reply_to": "We will reply to",
+    "select_placeholder": "Choose one",
+    "send_another": "Send another message",
+    "sending": "Sending…",
+    "sent_title": "Message sent."
+  },
   "general": {
     "pagination": {
       "label": "Pagination",

@@ -1837,6 +1837,59 @@
         }
       }
     },
+    "contact": {
+      "name": "Contact",
+      "presets": {
+        "preset_1": "Contact"
+      },
+      "settings": {
+        "form_header": {
+          "content": "Form"
+        },
+        "form": {
+          "label": "Form",
+          "info": "Simple fields only: no uploads, repeating rows, booked times or conditions."
+        },
+        "form_heading": {
+          "label": "Headline above the form"
+        },
+        "note": {
+          "label": "Small print under the button",
+          "info": "What happens to what a visitor sends."
+        }
+      },
+      "blocks": {
+        "detail": {
+          "name": "Way to reach you",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Envelope"
+              },
+              "options__2": {
+                "label": "Flag"
+              },
+              "options__3": {
+                "label": "Map pin"
+              }
+            },
+            "title": {
+              "label": "Title"
+            },
+            "link_label": {
+              "label": "Link text"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
     "feature-index": {
       "name": "Feature index",
       "presets": {
