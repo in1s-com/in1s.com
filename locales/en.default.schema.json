@@ -1737,6 +1737,10 @@
         "more": {
           "label": "Closing list",
           "info": "One name to a line, shown under the cards. Leave empty to hide."
+        },
+        "scroll_drop": {
+          "label": "Drop in with the scroll",
+          "info": "Each card sits lifted on its shadow as it scrolls in, and glides down flat once it is fully on screen."
         }
       },
       "blocks": {

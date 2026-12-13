@@ -3,6 +3,11 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.12.0 - 2026-12-13
+
+- Feature cards can drop onto their shadow as they scroll in (`scroll_drop`, on for the Features page).
+- The agent band's played chat is set up again in a section the theme editor re-renders.
+
 ## 1.11.2 - 2026-12-12
 
 - The Features page: a freed place is offered to the next person waiting.

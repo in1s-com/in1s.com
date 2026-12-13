@@ -3,6 +3,8 @@
   Two sizes of the same card. "Compact" is a short row of small cards for a home page, two in a row on a phone; "large" is
   a page of cards of different widths on a twelve-column grid, with optional tags under the drawing. A card with a link is
   the link. Without a headline above them (a page whose opening is another section) the cards' titles are second-level.
+  With "Drop in with the scroll" each card sits lifted on its accent shadow as it scrolls in (assets/scroll-story.js)
+  and glides down flat once it is fully on screen. Without the script, or under reduced motion, the cards simply sit.
 {%- endcomment -%}
 {%- assign card_heading = 'h3' -%}
 {%- if section.settings.heading == blank and section.settings.heading_outline == blank -%}{%- assign card_heading = 'h2' -%}{%- endif -%}
@@ -10,8 +12,9 @@
 {%- if section.settings.size == 'compact' -%}{%- assign compact = true -%}{%- endif -%}
 {%- assign has_button = false -%}
 {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}{%- assign has_button = true -%}{%- endif -%}
-<section class="kx color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}>
+<section class="kx color-{{ section.settings.color_scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize | escape }}"{% endif %} style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" {{ section.in1s_attributes }}{% if section.settings.scroll_drop %} data-sx{% endif %}>
   {{ 'features.css' | asset_url | stylesheet_tag }}
+  {%- if section.settings.scroll_drop -%}{{ 'scroll-story.css' | asset_url | stylesheet_tag }}{%- endif -%}
   <div class="kx__in">
     {%- if card_heading == 'h3' or section.settings.eyebrow != blank or section.settings.text != blank or has_button -%}
       <div class="ft-head">
@@ -24,9 +27,9 @@
       </div>
     {%- endif -%}
     {%- if section.blocks.size > 0 -%}
-      <ul class="ft-cards ft-cards--{{ section.settings.size }}">
+      <ul class="ft-cards ft-cards--{{ section.settings.size }}{% if section.settings.scroll_drop %} ft-cards--sx{% endif %}">
         {%- for block in section.blocks -%}
-          <li class="ft-cards__item ft-cards__item--{{ block.settings.width }}"{% if block.settings.anchor != blank %} id="{{ block.settings.anchor | handleize | escape }}"{% endif %} {{ block.in1s_attributes }}>
+          <li class="ft-cards__item ft-cards__item--{{ block.settings.width }}"{% if section.settings.scroll_drop %} data-sx-p="enter"{% endif %}{% if block.settings.anchor != blank %} id="{{ block.settings.anchor | handleize | escape }}"{% endif %} {{ block.in1s_attributes }}>
             {%- if block.settings.link != blank -%}<a class="ft-card color-{{ block.settings.color_scheme }}" href="{{ block.settings.link | escape }}">{%- else -%}<div class="ft-card color-{{ block.settings.color_scheme }}">{%- endif -%}
               <div class="ft-card__text">
                 {%- if block.settings.title != blank -%}<{{ card_heading }} class="ft-card__title" data-setting-id="title" data-setting-type="text">{{ block.settings.title | escape }}</{{ card_heading }}>{%- endif -%}
@@ -51,6 +54,7 @@
       </div>
     {%- endif -%}
   </div>
+  {%- if section.settings.scroll_drop -%}<script src="{{ 'scroll-story.js' | asset_url }}" defer></script>{%- endif -%}
 </section>
 
 {% schema %}
@@ -82,6 +86,7 @@
     },
     { "type": "text", "id": "more_label", "label": "t:sections.feature-cards.settings.more_label.label" },
     { "type": "textarea", "id": "more", "label": "t:sections.feature-cards.settings.more.label", "info": "t:sections.feature-cards.settings.more.info" },
+    { "type": "checkbox", "id": "scroll_drop", "default": false, "label": "t:sections.feature-cards.settings.scroll_drop.label", "info": "t:sections.feature-cards.settings.scroll_drop.info" },
     { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info" },
     { "type": "color_scheme", "id": "color_scheme", "default": "scheme-1", "label": "t:sections.all.color_scheme.label", "info": "t:sections.all.color_scheme.info" },
     { "type": "header", "content": "t:sections.all.text.spacing" },

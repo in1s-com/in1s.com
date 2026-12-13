@@ -53,6 +53,7 @@
       "type": "feature-cards",
       "settings": {
         "size": "large",
+        "scroll_drop": true,
         "color_scheme": "scheme-1",
         "padding_top": 24,
         "padding_bottom": 0

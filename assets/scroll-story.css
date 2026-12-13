@@ -253,6 +253,34 @@
   .plans--sx .plan { transform: translateY(calc((1 - clamp(0, calc((var(--sx, 1) - var(--sx-d, 0)) / (1 - var(--sx-d, 0))), 1)) * 160px)); }
 }
 
+/* ── Feature cards: each sits lifted on its accent shadow as it scrolls in, and settles flat once fully on screen. The
+   lift stays inside the gap between rows, nothing fades, and the shadow is its own layer so the hover is untouched.
+   Once the script is running (.sx-live) each step eases, so a wheel's jumps become one slow glide. ── */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ft-cards--sx { --ft-sx-dir: 1; }
+  [dir="rtl"] .ft-cards--sx { --ft-sx-dir: -1; }
+  .ft-cards--sx .ft-cards__item {
+    --ft-sx-up: calc(1 - var(--sx, 1));
+    position: relative;
+    transform: translate(calc(var(--ft-sx-up) * -8px * var(--ft-sx-dir)), calc(var(--ft-sx-up) * -10px));
+  }
+  .ft-cards--sx .ft-cards__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-card, 20px);
+    background: var(--color-accent);
+    opacity: clamp(0, calc(var(--ft-sx-up) * 12), 1);
+    transform: translate(calc(var(--ft-sx-up) * 14px * var(--ft-sx-dir)), calc(var(--ft-sx-up) * 16px));
+  }
+  .sx-live .ft-cards--sx .ft-cards__item,
+  .sx-live .ft-cards--sx .ft-cards__item::before {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 @media (max-width: 899px) {
   .sx-build__stage { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 56px; }
   .sx-mock { box-shadow: 8px 8px 0 var(--color-text); }

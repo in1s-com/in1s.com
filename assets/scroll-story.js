@@ -8,8 +8,9 @@
  *          which the last element always reaches;
  *   pin    progress through a tall wrapper whose child sticks below the header.
  * Sections are set up at load and again when the theme editor re-renders them (`shopify:section:load`), torn down on
- * `shopify:section:unload`. One scroll listener serves the page. Under reduced motion nothing moves: the stylesheet
- * shows every finished state, and no behaviour arms its "before" states.
+ * `shopify:section:unload`. Once a section's first values are in place it gets `sx-live`, so a stylesheet can ease the
+ * changes that follow without animating the first measure. One scroll listener serves the page. Under reduced motion
+ * nothing moves: the stylesheet shows every finished state, and no behaviour arms its "before" states.
  */
 (function () {
   if (window.in1sScrollStory) return;
@@ -205,6 +206,8 @@
     listen(true);
     measureAll();
     frame();
+    void root.offsetWidth;
+    root.classList.add('sx-live');
   }
 
   function teardown(root) {
@@ -212,7 +215,7 @@
     if (!state) return;
     roots.delete(root);
     if (state.behaviour && state.behaviour.teardown) state.behaviour.teardown(root, state);
-    root.classList.remove('sx-armed');
+    root.classList.remove('sx-armed', 'sx-live');
     if (!roots.size) listen(false);
   }
 

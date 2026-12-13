@@ -2,9 +2,10 @@
  * The agent band's played chat (`[data-kx-agent-demo]`, sections/agent-showcase.liquid). The markup is the finished
  * state; this script hides the steps (`is-armed`) and lets them in one by one (`is-play`, timed in
  * assets/agent-showcase.css) the first time the demo is seen. Under reduced motion, or with no IntersectionObserver,
- * it does nothing, so the finished state stays. Each demo is set up once at load and its observer is dropped as soon as
- * it has played. The section does not load this script in the theme editor, where the demo stays as ordinary content
- * to click and edit, so there is no editor re-render to follow.
+ * it does nothing, so the finished state stays. Each demo is set up at load, and again in a section the theme editor
+ * re-renders (`in1s:section:load`); its observer is dropped as soon as it has played, or when its section goes
+ * (`in1s:section:unload`). The section does not load this script in the theme editor, where the demo stays as ordinary
+ * content to click and edit; the events keep it right wherever it is loaded.
  */
 (function () {
   if (window.in1sAgentShowcase) return;
@@ -35,4 +36,10 @@
   }
 
   document.querySelectorAll('[data-kx-agent-demo]').forEach(setup);
+  document.addEventListener('in1s:section:load', function (event) {
+    event.target.querySelectorAll('[data-kx-agent-demo]').forEach(setup);
+  });
+  document.addEventListener('in1s:section:unload', function (event) {
+    event.target.querySelectorAll('[data-kx-agent-demo]').forEach(teardown);
+  });
 })();
