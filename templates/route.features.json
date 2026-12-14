@@ -75,11 +75,11 @@
           "type": "card",
           "settings": {
             "title": "Made to be found.",
-            "text": "Write a title and a description for each page in every language, and choose its share image. The technical half is done for you.",
+            "text": "Write a title and a description for each page in every language, and choose its share image. The technical half is done for you, for search engines and AI answers alike.",
             "art": "seo",
             "color_scheme": "scheme-4",
             "width": "five",
-            "tags": "Sitemaps\nStructured data\nShare images\nLanguage links\nAutomatic redirects",
+            "tags": "Sitemaps\nStructured data\nShare images\nLanguage links\nAutomatic redirects\nAI search ready",
             "anchor": "seo"
           }
         },
@@ -167,19 +167,20 @@
             "text": "Start from a ready-made form for quotes, surveys, applications or messages. Choose what happens after someone presses send.",
             "art": "forms",
             "color_scheme": "scheme-4",
-            "width": "two-thirds",
+            "width": "five",
             "anchor": "forms"
           }
         },
         "card-11": {
           "type": "card",
           "settings": {
-            "title": "Readable by AI assistants.",
-            "text": "Pages get a plain-text copy, and an index that assistants can follow.",
+            "title": "Ready for AI agents and AI search.",
+            "text": "AI assistants read every page as plain text and follow your site's llms.txt, so they can answer with your words and link back to you. AI agents in a visitor's browser can search your site and fill in your forms, with your CAPTCHA and spam protection still on. Nothing to install: every site has it.",
             "art": "agents",
             "color_scheme": "scheme-2",
-            "width": "third",
-            "anchor": "ai-readable"
+            "width": "seven",
+            "anchor": "ai-readable",
+            "tags": "llms.txt\nPlain-text pages\nForms agents can fill (WebMCP)\nAgent tools\nAgent discovery file (ARD)\nAI content signals"
           }
         },
         "card-12": {
@@ -313,11 +314,19 @@
             "link": "/#pricing",
             "style": "outline"
           }
+        },
+        "row-9": {
+          "type": "row",
+          "settings": {
+            "title": "AI agents and AI search",
+            "items": "llms.txt and llms-full.txt\nA plain-text copy of every page\nForms AI agents can fill (WebMCP)\nSearch and read tools for agents\nAgent discovery file (ARD)\nYour site's own agent skill\nAI content signals in robots.txt\nSubmissions sent by an agent are marked\nManage your site with any AI agent (MCP)"
+          }
         }
       },
       "block_order": [
         "row-1",
         "row-2",
+        "row-9",
         "row-3",
         "row-4",
         "row-5",

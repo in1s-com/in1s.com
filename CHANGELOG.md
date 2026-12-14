@@ -3,6 +3,14 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.13.0 - 2026-12-14
+
+- The Features page shows sites as ready for AI agents and AI search: a wide card (llms.txt, plain-text pages, forms AI
+  agents can fill, agent tools, the agent discovery file, AI content signals) and its own row in the full list.
+- The home page's SEO card becomes "SEO and AI search", and the list of parts names llms.txt and forms AI agents can fill.
+- When a form's reCAPTCHA v3 check runs for an AI agent in the browser, the agent hears that the form was sent.
+- Repeater fields' labels are tied to their inputs.
+
 ## 1.12.0 - 2026-12-13
 
 - Feature cards can drop onto their shadow as they scroll in (`scroll_drop`, on for the Features page).

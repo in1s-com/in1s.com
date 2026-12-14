@@ -38,6 +38,14 @@
         e.preventDefault();
         if (pending) { return; }
         pending = true;
+        {%- comment -%}
+          A browser assistant that sends the form for the visitor waits on `respondWith()`: it hears the form was sent
+          once the token is set and the form submitted again, and that it failed when no token came.
+        {%- endcomment -%}
+        var reply = null;
+        if (e.agentInvoked && typeof e.respondWith === 'function') {
+          e.respondWith(new Promise(function(resolve, reject) { reply = { resolve: resolve, reject: reject }; }));
+        }
         grecaptcha.ready(function() {
           grecaptcha.execute(siteKey, { action: 'submit' }).then(function(token) {
             t.value = token;
@@ -47,8 +55,10 @@
               f.setAttribute('data-submitting', 'true');
               f.submit();
             }
+            if (reply) { reply.resolve(); }
           }, function() {
             pending = false;
+            if (reply) { reply.reject(new Error('The CAPTCHA check failed.')); }
           });
         });
       });

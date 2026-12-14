@@ -221,6 +221,18 @@
           "settings": {
             "text": "AI agent access (MCP)"
           }
+        },
+        "item-ai-llms": {
+          "type": "item",
+          "settings": {
+            "text": "llms.txt for AI"
+          }
+        },
+        "item-ai-webmcp": {
+          "type": "item",
+          "settings": {
+            "text": "Forms AI agents can fill"
+          }
         }
       },
       "block_order": [
@@ -234,6 +246,8 @@
         "item-7",
         "item-8",
         "item-9",
+        "item-ai-llms",
+        "item-ai-webmcp",
         "item-10"
       ]
     },
@@ -432,11 +446,11 @@
         "card-6": {
           "type": "card",
           "settings": {
-            "title": "SEO",
-            "text": "Sitemaps, share images, redirects",
+            "title": "SEO and AI search",
+            "text": "Found by search engines and AI",
             "art": "seo",
             "color_scheme": "scheme-2",
-            "link": "/features#seo"
+            "link": "/features#ai-readable"
           }
         },
         "card-7": {
