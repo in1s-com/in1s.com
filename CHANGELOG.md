@@ -3,6 +3,16 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.13.2 - 2026-12-18
+
+- A search result with a very long word wraps instead of widening the page on a phone.
+- The shorter AI card and full-list row that 1.13.1 describes are in this copy now; 1.13.1 was published without them.
+
+## 1.13.1 - 2026-12-14
+
+- The Features page's AI card and its row in the full list are shorter, in the same voice as the other cards.
+- The home page's list of parts says "Agent-ready forms".
+
 ## 1.13.0 - 2026-12-14
 
 - The Features page shows sites as ready for AI agents and AI search: a wide card (llms.txt, plain-text pages, forms AI

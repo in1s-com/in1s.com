@@ -231,7 +231,7 @@
         "item-ai-webmcp": {
           "type": "item",
           "settings": {
-            "text": "Forms AI agents can fill"
+            "text": "Agent-ready forms"
           }
         }
       },

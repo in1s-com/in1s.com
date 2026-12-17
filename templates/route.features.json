@@ -175,12 +175,12 @@
           "type": "card",
           "settings": {
             "title": "Ready for AI agents and AI search.",
-            "text": "AI assistants read every page as plain text and follow your site's llms.txt, so they can answer with your words and link back to you. AI agents in a visitor's browser can search your site and fill in your forms, with your CAPTCHA and spam protection still on. Nothing to install: every site has it.",
+            "text": "AI assistants read every page as plain text, so they answer with your words and link back to you. AI agents in a visitor's browser can search your site and fill in your forms, with your spam protection still on.",
             "art": "agents",
             "color_scheme": "scheme-2",
             "width": "seven",
             "anchor": "ai-readable",
-            "tags": "llms.txt\nPlain-text pages\nForms agents can fill (WebMCP)\nAgent tools\nAgent discovery file (ARD)\nAI content signals"
+            "tags": "llms.txt\nPlain-text pages\nAgent-ready forms\nAgent tools\nAI discovery file\nAI content signals"
           }
         },
         "card-12": {
@@ -319,7 +319,7 @@
           "type": "row",
           "settings": {
             "title": "AI agents and AI search",
-            "items": "llms.txt and llms-full.txt\nA plain-text copy of every page\nForms AI agents can fill (WebMCP)\nSearch and read tools for agents\nAgent discovery file (ARD)\nYour site's own agent skill\nAI content signals in robots.txt\nSubmissions sent by an agent are marked\nManage your site with any AI agent (MCP)"
+            "items": "llms.txt and llms-full.txt\nPlain-text copy of every page\nAgent-ready forms (WebMCP)\nSite search for agents\nAI discovery file (ARD)\nAgent-sent submissions marked\nAny AI agent can manage it (MCP)"
           }
         }
       },
