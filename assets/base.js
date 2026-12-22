@@ -43,7 +43,8 @@
     });
   });
 
-  /* The menu drawer is a <details>, so it opens with no script. This adds Escape, closing on a link, and a correct label. */
+  /* The menu drawer is a <details>, so it opens with no script. This adds Escape, closing on a link or when the
+     focus leaves it (it covers the page), and a correct label. */
   function setupDrawer(drawer) {
     const summary = drawer.querySelector('summary');
 
@@ -61,6 +62,9 @@
 
     document.addEventListener('keydown', onKey);
     drawer.addEventListener('toggle', syncLabel);
+    drawer.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !drawer.contains(event.relatedTarget)) drawer.open = false;
+    });
     drawer.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () { drawer.open = false; });
     });

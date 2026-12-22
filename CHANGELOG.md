@@ -3,6 +3,12 @@
 This repository follows [Semantic Versioning](https://semver.org). Each version is published from the in1s platform,
 where the theme is developed.
 
+## 1.14.0 - 2026-12-22
+
+- The phone menu fills the screen: large links first, the tools in their own card, and the button held at the foot. The
+  menu icon becomes a close icon, and the page behind does not scroll.
+- On a phone the header's logo and menu icon line up with the page's content.
+
 ## 1.13.2 - 2026-12-18
 
 - A search result with a very long word wraps instead of widening the page on a phone.

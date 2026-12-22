@@ -370,46 +370,82 @@ body > :has(> .site-header) {
 .drawer > summary::-webkit-details-marker { display: none; }
 .drawer:not([open]) .drawer__panel { display: none; }
 
+/* The phone menu: a sheet that fills the screen under the header bar. Large links first, the list menu in a card, and
+   the button held at the foot. */
 .drawer__panel {
   position: absolute;
-  inset-block-start: calc(100% + 8px);
+  inset-block-start: 100%;
   inset-inline: 0;
   display: flex;
   flex-direction: column;
-  padding: 12px 16px 16px;
-  border-radius: var(--radius-card, 20px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  height: calc(100vh - 72px);
+  height: calc(100dvh - 72px);
+  padding: 8px 20px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-background);
+  animation: site-menu-in 0.2s ease-out;
 }
 
 .drawer__link {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  min-height: 48px;
-  border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
-  font-size: 1.0625rem;
-  font-weight: 500;
+  min-height: 60px;
+  border-block-end: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking, -0.02em);
   text-decoration: none;
 }
 
-.drawer__panel .btn { margin-block-start: 16px; }
+.drawer__link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.drawer__tools {
+  flex-shrink: 0;
+  margin-block: 24px 8px;
+  padding: 16px 8px 4px;
+  border-radius: var(--radius-card, 20px);
+  background: var(--color-card-background);
+}
 
 .drawer__group {
-  margin-block-start: 8px;
-  font-size: 0.75rem;
+  padding-inline: 10px;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
-.drawer__panel .list-menu { margin-block: 4px 0; }
-.drawer__panel .list-menu__all { border-block-start: 0; padding-inline: 10px; }
+.drawer__tools .list-menu__all { margin-inline: 10px; padding-inline: 0; }
+
+.drawer__foot {
+  position: sticky;
+  inset-block-end: 0;
+  margin-block-start: auto;
+  padding-block: 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-background);
+}
+
+.drawer__foot .btn { min-height: 52px; }
+
+.drawer__icon { display: inline-flex; }
+.drawer[open] .drawer__icon--open,
+.drawer:not([open]) .drawer__icon--close { display: none; }
 
 @media (max-width: 899px) {
   .site-nav { display: none; }
   .site-nav + .site-header__actions { margin-inline-start: auto; }
-  .drawer { display: block; }
+  /* The icon, not its 44px touch area, ends on the page's edge. */
+  .drawer { display: block; margin-inline-end: -11px; }
   .site-header__cta { display: none; }
+  .site-header__bar:has(.drawer[open]) { background: var(--color-background); }
+  html:not(:has(.is-editing)):has(.drawer[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -1348,7 +1384,7 @@ figure.block { margin: 0; }
 }
 
 @media (max-width: 599px) {
-  .site-header__bar { gap: 12px; padding-inline-start: 16px; }
+  .site-header__bar { gap: 12px; }
   .hero__actions .btn { width: 100%; }
 }
 
